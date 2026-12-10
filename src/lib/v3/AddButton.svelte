@@ -55,6 +55,7 @@
 
 <a
   {href}
+  rel="nofollow"
   onclick={handleClick}
   class="group inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-bold transition-[background-color,transform] active:translate-y-px {SIZES[size]} {TONES[tone]} {className}"
 >
