@@ -28,6 +28,8 @@ export interface Post {
 	/** Emoji du bot (`static/ktb/`). */
 	icon: string;
 	pinned: boolean;
+	/** Épinglé en tête de « À la une » sur l'index du blog, devant le billet le plus récent. */
+	featured?: boolean;
 	/** Jour de publication (AAAA-MM-JJ), quand il est connu : billets et notes de version. */
 	date?: string;
 	/** Pour un billet : les modules qu'il couvre, d'où la page fonctionnalité le propose en lecture. */
@@ -119,6 +121,7 @@ export const BLOG_POSTS: Post[] = BLOG.map((b) => {
 		path: { fr: blogPath(blogSlug(b, 'fr'), 'fr'), en: blogPath(blogSlug(b, 'en'), 'en') },
 		icon: b.modules?.length ? featureIcon(b.modules[0]) : 'msg',
 		pinned: false,
+		featured: b.pinned,
 		date: b.date,
 		modules: b.modules,
 		cover: blogSlug(b, 'fr'),

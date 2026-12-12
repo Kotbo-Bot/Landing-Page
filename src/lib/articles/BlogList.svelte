@@ -83,7 +83,7 @@
   const featuredPosts = $derived(
     [...BLOG_POSTS]
       .filter((p) => p.date)
-      .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+      .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || (b.date ?? '').localeCompare(a.date ?? ''))
       .slice(0, 4),
   );
   const leadPost = $derived(featuredPosts[0]);
