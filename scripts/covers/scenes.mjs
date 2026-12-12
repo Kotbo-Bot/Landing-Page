@@ -192,6 +192,19 @@ export const GROUPS = {
     stat: [L('Correctifs', 'Fixes'), '15', C.accent],
   },
 
+  release102: {
+    type: 'list',
+    title: L('Nouveautés', 'What’s new'),
+    count: L('Version 10.2', 'Version 10.2'),
+    rows: [
+      { n: 'Wrapped', s: L('Ton année en stories', 'Your year in stories'), chip: L('25 déc.', 'Dec 25'), color: C.accent },
+      { n: 'Tournois', s: L('Phases, tirage, pronostics', 'Phases, draw, predictions'), chip: L('Nouveau', 'New'), color: C.green },
+      { n: 'Loteries', s: L('Roue animée', 'Animated wheel'), chip: L('Nouveau', 'New'), color: C.green },
+      { n: 'Kotoxi Fast', s: L('Toxicité en ~5 µs', 'Toxicity in ~5 µs'), chip: L('Nouveau', 'New'), color: C.green },
+    ],
+    stat: [L('Nouveautés', 'Changes'), '259', C.accent],
+  },
+
   automod: {
     type: 'toggles',
     title: L('AutoMod', 'AutoMod'),
@@ -651,6 +664,7 @@ export const SCENE_OF = {
   'kotbo-10-1-1': 'release1011',
   'kotbo-10-1-2': 'release1012',
   'kotbo-10-1-3': 'release1013',
+  'kotbo-10-2': 'release102',
   'organigramme-staff': 'org',
   'automatisations-tester-et-corriger': 'flow',
   'roles-a-boutons-refaits': 'roles',

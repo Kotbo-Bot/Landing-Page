@@ -25,7 +25,7 @@ import { parisDay } from './paris-day.js';
  * @typedef {{ caption?: string, headers: string[], rows: string[][] }} BlogTable
  * @typedef {{ h2: string, body: string, points?: string[], items?: BlogItem[], steps?: BlogItem[], commands?: BlogCommand[], table?: BlogTable, links?: { href: string, label: string }[], figure?: { screen: 'tickets' | 'sanctions' | 'staff' | 'members', caption: string } }} BlogSection
  * @typedef {{ title?: string, h1: string, description: string, lead: string, tldr?: string, teaser?: string, sections: BlogSection[], faq?: { q: string, a: string }[] }} BlogText
- * @typedef {{ slug: string | { fr: string, en: string }, date: string, updated?: string, author: string, modules?: string[], series?: 'alts' | 'discord' | 'community' | 'staff' | 'security' | 'growth', text: { fr: BlogText, en: BlogText } }} BlogPost
+ * @typedef {{ slug: string | { fr: string, en: string }, date: string, updated?: string, author: string, pinned?: boolean, modules?: string[], series?: 'alts' | 'discord' | 'community' | 'staff' | 'security' | 'growth', text: { fr: BlogText, en: BlogText } }} BlogPost
  */
 
 /**
@@ -50,6 +50,189 @@ const TODAY =
 /** Tous les billets, programmés compris. Le site lit `BLOG`. @type {BlogPost[]} */
 export const ALL_BLOG = [
   ...GUIDES,
+  {
+    slug: 'kotbo-10-2',
+    date: '2026-12-12',
+    pinned: true,
+    author: 'Klaynight',
+    modules: [
+      'analytics',
+      'tickets',
+      'settings',
+    ],
+    text: {
+      fr: {
+        h1: 'Kotbo 10.2 : le Wrapped 2026, des tournois, des loteries et Kotoxi Fast',
+        description: 'Kotbo 10.2 : Kotbo Wrapped 2026 le 25 décembre, tournois, loteries, tickets et planning refaits, Analytics qui répond à tes questions avec Ctrl J, et Kotoxi Fast, la détection de toxicité en environ 5 µs.',
+        teaser: 'Kotbo 10.2 : Wrapped 2026, tournois, loteries et Kotoxi Fast',
+        lead: 'Kotbo 10.2 te donne de quoi fêter l’année de ta communauté : un Wrapped façon Spotify le 25 décembre, puis des tournois et des loteries à organiser sans quitter Discord. Les tickets, le planning et Analytics sont aussi refaits, et AegisAI accueille Kotoxi Fast, qui répond en environ 5 microsecondes',
+        sections: [
+          {
+            h2: 'Kotbo Wrapped 2026 : l’année de ton serveur en stories',
+            body: 'Disponible le 25 décembre, le Wrapped raconte l’année 2026 en quelques écrans plein format, avec un gros chiffre et de la musique libre de droits. Chacun partage ce qu’il veut : un Wrapped membre reste privé tant que son auteur ne l’a pas partagé. Les données se comptent à partir du déploiement de cette version : plus tôt tu mets Kotbo à jour, plus il sera riche',
+            points: [
+              'Pour chaque membre : ses messages, son temps en vocal et ses moments forts, par serveur et sur tous les serveurs Kotbo qu’il fréquente',
+              'Pour ton serveur : l’année de la communauté, avec des réactions emoji',
+              'Pour ton staff : un bilan d’équipe, avec un résumé que tu peux rendre public',
+              'Kotbo en 2026 : un retour sur les nouveautés de l’année',
+              'Partage en image, par lien public révocable, ou directement dans un salon ou en message privé',
+            ],
+          },
+          {
+            h2: 'Tournois : des compétitions complètes sur ton serveur',
+            body: 'Compose les phases dans un studio visuel (poules, élimination directe, formats prêts à l’emploi) et organise ton tournoi de A à Z depuis le dashboard',
+            points: [
+              'Inscription par bouton, seul ou en équipe, avec forfaits et liste d’attente',
+              'Tirage en direct, pronostics avec le module Paris et page publique mise à jour en direct',
+              'Résultats saisis depuis Discord par les rôles de ton choix',
+              'Un événement Discord créé et suivi automatiquement, et le tournoi dans ton planning',
+            ],
+          },
+          {
+            h2: 'Loteries : des tirages organisés par ton staff',
+            body: 'Choisis les règles (tickets gratuits ou payants, rôles requis, plafond, limite par membre), personnalise l’annonce avec un aperçu Discord, et laisse une roue animée désigner les gagnants',
+            points: [
+              'Les membres partis du serveur sont écartés du tirage',
+              'Un bilan des ventes réservé aux administrateurs',
+              'Une page publique avec l’historique, et la possibilité de dupliquer une loterie pour la relancer',
+            ],
+          },
+          {
+            h2: 'Kotoxi Fast : la détection de toxicité en quelques microsecondes',
+            body: 'AegisAI, l’IA qui repère la toxicité dans les messages, accueille Kotoxi Fast. Ce nouveau modèle répond en environ 5 microsecondes, hors trajet réseau. Il passe en premier ; quand il doute, il appelle Kotoxi, le modèle plus avancé, un peu plus long',
+            links: [
+              { href: '/blog/modeles-aegisai-kotoxi', label: 'Lire l’article sur les modèles AegisAI' },
+            ],
+          },
+          {
+            h2: 'Tickets : un centre de support plus rapide',
+            body: 'La boîte de réception, la conversation et le panneau du ticket sont repensés',
+            points: [
+              'La recherche couvre le contenu des messages dans les transcriptions, y compris les anciennes',
+              'Un onglet Satisfaction et un onglet Performance pour mesurer la qualité',
+              'Plusieurs rôles staff, message d’accueil et apparence propres à chaque type de ticket',
+              'Reprise des tickets d’un autre bot depuis une fenêtre d’import',
+              'Conversation plein écran et feuilles à retirer au doigt sur téléphone',
+            ],
+          },
+          {
+            h2: 'Planning et anniversaires',
+            body: 'Le planning passe à une grille par semaine, une frise d’équipe pour une journée et une liste, avec glisser-déposer. Les anniversaires gagnent des cadeaux (rôle, objet), des dons de pièces entre membres sans message public, un calendrier du mois en image et un message privé personnalisé',
+          },
+          {
+            h2: 'Analytics : pose ta question avec Ctrl J',
+            body: 'Appuie sur Ctrl J et écris ta question comme tu la dirais : Kotbo comprend le français et l’anglais, règle la période et la vue, puis ouvre un petit rapport commenté qui mène à la statistique complète',
+            points: [
+              'Des périodes précises : « en janvier », « du 3 au 10 », « hier »',
+              'Un salon ou un membre, avec #salon ou « de @pseudo », sans changer les filtres de la page',
+              '« Pourquoi » montre ce qui a le plus bougé, « vs » compare à la période d’avant, et le rapport se copie en texte',
+              '« Préviens-moi si les messages baissent de 30 % » ouvre le formulaire d’alerte déjà rempli : rien n’est créé sans toi',
+              'En gratuit, 3 questions par mois sans période précise ; l’offre Plus lève cette limite',
+              'Une seule fenêtre pour exporter, programmer des alertes et des rapports, avec des modèles prêts',
+            ],
+          },
+          {
+            h2: 'Et aussi',
+            body: 'De quoi simplifier le quotidien de ton équipe',
+            points: [
+              'Recrutement : étapes, grade et période d’essai propres à chaque formulaire',
+              'Staff : pôles hors staff, habilitations personnalisées et validation des absences par le supérieur de ton choix',
+              'Workflows : de nombreux modèles prêts et des déclencheurs partageables par code',
+              'Événements : calendrier de l’avent et chasse aux œufs',
+              'Bump : French.gg est reconnu comme bot de bump',
+              'Paiement : une alerte et trois jours de grâce si un prélèvement échoue',
+              'Dashboard : bien plus à l’aise sur téléphone',
+            ],
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo 10.2: Wrapped 2026, tournaments, lotteries and Kotoxi Fast',
+        description: 'Kotbo 10.2: Kotbo Wrapped 2026 on December 25, reworked tournaments, lotteries, tickets and planning, Analytics that answers your questions with Ctrl J, and Kotoxi Fast, toxicity detection in about 5 µs.',
+        teaser: 'Kotbo 10.2: Wrapped 2026, tournaments, lotteries and Kotoxi Fast',
+        lead: 'Kotbo 10.2 helps you celebrate your community’s year: a Spotify-style Wrapped on December 25, then tournaments and lotteries you can run without leaving Discord. Tickets, planning and Analytics are reworked too, and AegisAI welcomes Kotoxi Fast, which answers in about 5 microseconds',
+        sections: [
+          {
+            h2: 'Kotbo Wrapped 2026: your server’s year in stories',
+            body: 'Available on December 25, the Wrapped tells the story of 2026 in a few full-screen slides, with a big number and royalty-free music. Everyone shares what they want: a member’s Wrapped stays private until its author shares it. Data is counted from the deployment of this version, so the sooner you update Kotbo, the richer it will be',
+            points: [
+              'For each member: messages, voice time and highlights, per server and across all the Kotbo servers they are in',
+              'For your server: the community’s year, with emoji reactions',
+              'For your staff: a team recap, with a summary you can make public',
+              'Kotbo in 2026: a look back at the year’s new features',
+              'Share as an image, by a revocable public link, or straight into a channel or a direct message',
+            ],
+          },
+          {
+            h2: 'Tournaments: full competitions on your server',
+            body: 'Build the phases in a visual studio (groups, knockout, ready-made formats) and run your tournament from start to finish in the dashboard',
+            points: [
+              'Sign-up by button, solo or in teams, with forfeits and a waiting list',
+              'Live draw, predictions with the Bets module and a public page updated live',
+              'Results entered from Discord by the roles you choose',
+              'A Discord event created and tracked automatically, and the tournament in your planning',
+            ],
+          },
+          {
+            h2: 'Lotteries: draws run by your staff',
+            body: 'Pick the rules (free or paid tickets, required roles, cap, per-member limit), customize the announcement with a Discord preview, and let an animated wheel pick the winners',
+            points: [
+              'Members who left the server are left out of the draw',
+              'A sales report reserved for administrators',
+              'A public page with the history, and the option to duplicate a lottery to run it again',
+            ],
+          },
+          {
+            h2: 'Kotoxi Fast: toxicity detection in microseconds',
+            body: 'AegisAI, the AI that spots toxicity in messages, welcomes Kotoxi Fast. This new model answers in about 5 microseconds, excluding network latency. It runs first; when it is unsure, it calls Kotoxi, the more advanced model, slightly slower',
+            links: [
+              { href: '/en/blog/modeles-aegisai-kotoxi', label: 'Read the article on the AegisAI models' },
+            ],
+          },
+          {
+            h2: 'Tickets: a faster support center',
+            body: 'The inbox, the conversation and the ticket panel are redesigned',
+            points: [
+              'Search covers message content in transcripts, including older ones',
+              'A Satisfaction tab and a Performance tab to measure quality',
+              'Several staff roles, welcome message and look per ticket type',
+              'Import tickets from another bot with an import window',
+              'Full-screen conversation and swipe-away sheets on mobile',
+            ],
+          },
+          {
+            h2: 'Planning and birthdays',
+            body: 'Planning moves to a weekly grid, a team timeline for one day and a list, with drag and drop. Birthdays gain gifts (role, item), coin gifts between members with no public message, a monthly calendar image and a personalized direct message',
+          },
+          {
+            h2: 'Analytics: ask your question with Ctrl J',
+            body: 'Press Ctrl J and write your question the way you would say it: Kotbo understands French and English, sets the period and the view, then opens a short commented report leading to the full statistic',
+            points: [
+              'Exact periods: “in January”, “from the 3rd to the 10th”, “yesterday”',
+              'A channel or a member, with #channel or “of @name”, without changing the page filters',
+              '“Why” shows what moved the most, “vs” compares with the previous period, and the report can be copied as text',
+              '“Warn me if messages drop by 30%” opens the alert form already filled in: nothing is created without you',
+              'On the free plan, 3 questions per month without an exact period; the Plus plan lifts the limit',
+              'One window to export and schedule alerts and reports, with ready-made templates',
+            ],
+          },
+          {
+            h2: 'Also new',
+            body: 'To make your team’s daily work simpler',
+            points: [
+              'Recruitment: steps, rank and trial period for each form',
+              'Staff: non-staff poles, custom permissions and absence approval by the superior of your choice',
+              'Workflows: many ready-made templates and triggers you can share by code',
+              'Events: advent calendar and egg hunt',
+              'Bump: French.gg is recognized as a bump bot',
+              'Billing: an alert and three days of grace if a payment fails',
+              'Dashboard: much more comfortable on mobile',
+            ],
+          },
+        ],
+      },
+    },
+  },
   {
     slug: 'kotbo-10-1-3',
     date: '2026-11-30',
