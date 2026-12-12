@@ -1,2 +1,2 @@
-/demo    /demo/index.html  200
-/demo/*  /demo/index.html  200
+# Routes de la démo (SPA) : on réécrit vers /demo/, pas /demo/index.html que Cloudflare Pages redirige (→ 404).
+/demo/*  /demo/  200
