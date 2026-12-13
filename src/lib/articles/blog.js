@@ -186,7 +186,7 @@ export const ALL_BLOG = [
             h2: 'Kotoxi Fast: toxicity detection in microseconds',
             body: 'AegisAI, the AI that spots toxicity in messages, welcomes Kotoxi Fast. This new model answers in about 5 microseconds, excluding network latency. It runs first; when it is unsure, it calls Kotoxi, the more advanced model, slightly slower',
             links: [
-              { href: '/en/blog/modeles-aegisai-kotoxi', label: 'Read the article on the AegisAI models' },
+              { href: '/en/blog/aegisai-models-kotoxi', label: 'Read the article on the AegisAI models' },
             ],
           },
           {
