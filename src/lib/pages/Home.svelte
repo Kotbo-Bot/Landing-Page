@@ -19,7 +19,6 @@
    * chiffres viennent de l'API ou disparaissent).
    */
   import { onMount } from 'svelte';
-  import { homeJsonLd } from '$lib/seo/jsonld.js';
   import { track } from '$lib/funnel';
   import { getLocale } from '$lib/i18n/state.svelte';
   import Seo from '$lib/seo/Seo.svelte';
@@ -58,6 +57,9 @@
       skip: 'Skip to content',
     },
   };
+  // Calculé au prérendu (`+page.server.ts`) : `jsonld.js` importe tous les billets.
+  let { jsonLd }: { jsonLd: object } = $props();
+
   const t = $derived(TEXT[getLocale()]);
 
   onMount(() => {
@@ -67,7 +69,7 @@
   });
 </script>
 
-<Seo title={t.title} description={t.description} path={t.path} jsonLd={homeJsonLd(getLocale())} />
+<Seo title={t.title} description={t.description} path={t.path} {jsonLd} />
 
 <div id="top" class="v3 tafac-ui relative min-h-screen bg-night font-sans text-ink antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-night">{t.skip}</a>

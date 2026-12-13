@@ -5,19 +5,11 @@
  */
 import type { Locale } from '$lib/i18n/state.svelte';
 import { SITE_URL } from '$lib/product';
-import { BLOG_ROUTE, UPDATES_ROUTE, blogPath, releasePath } from '$lib/i18n/routes';
+import { BLOG_ROUTE, BLOG_RSS_ROUTE, UPDATES_ROUTE, UPDATES_RSS_ROUTE, blogPath, releasePath } from '$lib/i18n/routes';
 import { BLOG, blogSlug } from '$lib/articles/blog.js';
 import { RELEASES } from '$lib/articles/releases.js';
 
-export const BLOG_RSS_ROUTE: Record<Locale, string> = {
-	fr: '/blog/rss.xml',
-	en: '/en/blog/rss.xml',
-};
-
-export const UPDATES_RSS_ROUTE: Record<Locale, string> = {
-	fr: '/nouveautes/rss.xml',
-	en: '/en/whats-new/rss.xml',
-};
+export { BLOG_RSS_ROUTE, UPDATES_RSS_ROUTE };
 
 interface RssItem {
 	title: string;

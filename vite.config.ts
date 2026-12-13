@@ -3,7 +3,13 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
+import { BLOG, blogSlug } from './src/lib/articles/blog.js';
 import { parisDay } from './src/lib/articles/paris-day.js';
+import { RELEASES } from './src/lib/articles/releases.js';
+
+// Le billet annoncé sous les boutons du héros : changer ce slug pour en mettre un autre en avant.
+const hero = BLOG.find((b) => blogSlug(b, 'fr') === 'kotbo-10-1-3')!;
+const slugs = (b: (typeof BLOG)[number]) => ({ fr: blogSlug(b, 'fr'), en: blogSlug(b, 'en') });
 
 /**
  * Proxy local vers l'API, en développement et en preview seulement.
@@ -60,7 +66,15 @@ function demoSpaPlugin(): Plugin {
 export default defineConfig({
 	plugins: [demoSpaPlugin(), tailwindcss(), sveltekit()],
 	// Publication programmée des billets (`lib/articles/blog.js`).
-	define: { __BUILD_DAY__: JSON.stringify(process.env.BLOG_TODAY ?? parisDay()) },
+	// L'accueil et le routage n'ont besoin que de ces valeurs, pas du texte des billets.
+	define: {
+		__BUILD_DAY__: JSON.stringify(process.env.BLOG_TODAY ?? parisDay()),
+		__ARTICLE_SLUGS__: JSON.stringify({ releases: RELEASES.map((r) => r.slug), blog: BLOG.map(slugs) }),
+		__HERO_POST__: JSON.stringify({
+			slug: slugs(hero),
+			teaser: { fr: hero.text.fr.teaser ?? hero.text.fr.h1, en: hero.text.en.teaser ?? hero.text.en.h1 }
+		})
+	},
 	// `motion/` est le projet du film (Remotion), hors du site.
 	server: { proxy: apiProxy, watch: { ignored: ['**/motion/**'] } },
 	preview: { proxy: apiProxy },

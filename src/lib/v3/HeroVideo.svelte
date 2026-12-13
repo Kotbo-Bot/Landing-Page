@@ -110,6 +110,8 @@
     <div aria-hidden="true" class="absolute inset-0 transition-opacity duration-500 {ready ? 'opacity-0' : 'opacity-100'}">
       <img
         src="{base}/media/kotbo-film-{locale}-poster.jpg"
+        srcset="{base}/media/kotbo-film-{locale}-poster-720.webp 720w, {base}/media/kotbo-film-{locale}-poster-1280.webp 1280w"
+        sizes="(min-width: 80rem) 77rem, 100vw"
         alt={t.title}
         width="1280"
         height="720"

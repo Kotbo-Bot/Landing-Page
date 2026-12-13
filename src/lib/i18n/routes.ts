@@ -8,8 +8,6 @@
  */
 import type { Locale } from './state.svelte';
 import { FEATURES } from '$lib/data/features';
-import { RELEASES } from '$lib/articles/releases.js';
-import { BLOG, blogSlug } from '$lib/articles/blog.js';
 import { ALTERNATIVES } from '$lib/comparisons/data.js';
 import { TOOLS } from '$lib/tools/data.js';
 
@@ -29,6 +27,17 @@ export const UPDATES_ROUTE: Pair = { fr: '/nouveautes', en: '/en/whats-new' };
 
 /** L'index du blog (`pages/BlogHub.svelte`). */
 export const BLOG_ROUTE: Pair = { fr: '/blog', en: '/en/blog' };
+
+// Ici et non dans `seo/rss.ts` : `Seo.svelte` les lit sur toutes les pages, sans les billets.
+export const BLOG_RSS_ROUTE: Record<Locale, string> = {
+	fr: '/blog/rss.xml',
+	en: '/en/blog/rss.xml',
+};
+
+export const UPDATES_RSS_ROUTE: Record<Locale, string> = {
+	fr: '/nouveautes/rss.xml',
+	en: '/en/whats-new/rss.xml',
+};
 
 /** La page qui rassemble les articles (`pages/FeaturesHub.svelte`). */
 export const FEATURES_ROUTE: Pair = { fr: '/fonctionnalites', en: '/en/features' };
@@ -53,8 +62,9 @@ export const BILINGUAL: Pair[] = [
 	TOOLS_ROUTE,
 	ABOUT_ROUTE,
 	...FEATURES.map((f) => ({ fr: featurePath(f.slug, 'fr'), en: featurePath(f.slug, 'en') })),
-	...RELEASES.map((r) => ({ fr: releasePath(r.slug, 'fr'), en: releasePath(r.slug, 'en') })),
-	...BLOG.map((b) => ({ fr: blogPath(blogSlug(b, 'fr'), 'fr'), en: blogPath(blogSlug(b, 'en'), 'en') })),
+	// Slugs seuls, posés au build : importer les billets les enverrait à chaque page.
+	...__ARTICLE_SLUGS__.releases.map((slug) => ({ fr: releasePath(slug, 'fr'), en: releasePath(slug, 'en') })),
+	...__ARTICLE_SLUGS__.blog.map((b) => ({ fr: blogPath(b.fr, 'fr'), en: blogPath(b.en, 'en') })),
 	...ALTERNATIVES.map((a) => ({ fr: alternativePath(a.slug, 'fr'), en: alternativePath(a.slug, 'en') })),
 	...TOOLS.map((t) => ({ fr: toolPath(t.slug, 'fr'), en: toolPath(t.slug, 'en') })),
 ];

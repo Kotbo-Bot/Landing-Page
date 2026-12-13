@@ -21,7 +21,6 @@
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
   import { blogPath } from '$lib/i18n/routes';
-  import { BLOG, blogSlug } from '$lib/articles/blog.js';
   import { publicStats } from '$lib/data/stats.svelte';
   import { TOPGG_RATING, TOPGG_URL } from '$lib/product';
   import AddButton from './AddButton.svelte';
@@ -59,9 +58,8 @@
 
   const t = $derived(TEXT[getLocale()]);
   const locale = $derived(getLocale());
-  // Le billet annoncé sous les boutons : changer ce slug pour en mettre un autre en avant.
-  const featured = BLOG.find((b) => blogSlug(b, 'fr') === 'kotbo-10-1-3')!;
-  const teaser = $derived(featured.text[locale].teaser ?? featured.text[locale].h1);
+  // Le billet annoncé sous les boutons se choisit dans `vite.config.ts`.
+  const teaser = $derived(__HERO_POST__.teaser[locale]);
   const servers = $derived((publicStats.data?.servers ?? []).slice(0, 3));
   const fmt = (n: number) => n.toLocaleString(getLocale() === 'fr' ? 'fr-FR' : 'en-US').replace(/\u202f/g, '\u00a0');
 
@@ -93,7 +91,7 @@
         </div>
 
         <a
-          href="{base}{blogPath(blogSlug(featured, locale), locale)}"
+          href="{base}{blogPath(__HERO_POST__.slug[locale], locale)}"
           class="group mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-2xl border border-line bg-night-2/80 px-3.5 py-2 text-sm transition-colors hover:border-line-2 hover:bg-night-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow sm:rounded-full"
         >
           <span class="shrink-0 rounded-full border border-line-2 bg-night-3 px-2 py-0.5 text-[11px] font-semibold text-glow">{t.blogLabel}</span>

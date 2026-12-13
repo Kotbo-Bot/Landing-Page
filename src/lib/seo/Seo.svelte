@@ -17,8 +17,8 @@
   import { getLocale, type Locale } from '$lib/i18n/state.svelte';
   import { pairOf } from '$lib/i18n/routes';
   import { SITE_URL } from '$lib/product';
-  import { jsonLdString } from './jsonld.js';
-  import { BLOG_RSS_ROUTE, UPDATES_RSS_ROUTE } from './rss';
+  import { jsonLdString } from './jsonld-string.js';
+  import { BLOG_RSS_ROUTE, UPDATES_RSS_ROUTE } from '$lib/i18n/routes';
 
   interface Props {
     title: string;

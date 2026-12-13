@@ -133,3 +133,10 @@
     </div>
   </div>
 </section>
+
+<style>
+  /* Le gris d'origine tombe à 4,4:1 sur le fond « ash » à 12 px : sous le seuil AA. */
+  section :global(.arcscord-discord-ui[data-theme='ash']) {
+    --discord-ui-muted: #a8aeb6;
+  }
+</style>
