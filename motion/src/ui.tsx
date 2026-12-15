@@ -311,14 +311,14 @@ export const Logo: React.FC<{ size: number; delay?: number }> = ({ size, delay =
       <g transform="translate(65, 60)" fill="white">
         <rect x="0" y="0" width="14" height="80" rx="7" style={{ transformOrigin: '7px 80px', transform: `scaleY(${bar})` }} />
         <path
-          d="M14 25 C 30 25, 55 10, 55 10 C 55 10, 60 20, 45 35 C 35 45, 14 50, 14 50 Z"
-          style={{ transformOrigin: '14px 37px', transform: `rotate(${(1 - top) * -40}deg) scale(${top})`, opacity: top }}
+          d="M20 41C34 37 46 23 60 8C68 25 52 47 22 49C18 49 17 42 20 41Z"
+          style={{ transformOrigin: '20px 45px', transform: `rotate(${(1 - top) * -40}deg) scale(${top})`, opacity: top }}
         />
         <path
-          d="M14 55 C 30 55, 60 70, 60 70 C 60 70, 55 85, 40 80 C 30 75, 14 65, 14 65 Z"
-          style={{ transformOrigin: '14px 60px', transform: `rotate(${(1 - bottom) * 40}deg) scale(${bottom})`, opacity: bottom }}
+          d="M22 55C38 54 54 62 64 72C60 83 48 83 40 78C32 73 25 67 20 62C17 58 18 55 22 55Z"
+          style={{ transformOrigin: '21px 58px', transform: `rotate(${(1 - bottom) * 40}deg) scale(${bottom})`, opacity: bottom }}
         />
-        <circle cx="70" cy="40" r="7" style={{ transformOrigin: '70px 40px', transform: `scale(${dot})` }} />
+        <circle cx="73" cy="40" r="8" style={{ transformOrigin: '73px 40px', transform: `scale(${dot})` }} />
       </g>
     </svg>
   );
