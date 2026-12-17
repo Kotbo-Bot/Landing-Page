@@ -464,6 +464,12 @@ export const GROUPS = {
     title: L('Bienvenue chez les Phénix', 'Welcome to the Phoenix crew'),
     blocks: [L('Actualités', 'News'), L('Wiki', 'Wiki'), L('Forum', 'Forum'), L('Classement', 'Leaderboard')],
   },
+  domaine: {
+    type: 'browser',
+    url: 'panel.monserveur.fr',
+    title: L('Ton dashboard, à ton adresse', 'Your dashboard, your address'),
+    blocks: [L('Modération', 'Moderation'), L('Tickets', 'Tickets'), L('Staff', 'Staff'), L('Identité', 'Identity')],
+  },
   docs: {
     type: 'browser',
     url: 'kotbo.fr/docs',
@@ -665,6 +671,7 @@ export const SCENE_OF = {
   'kotbo-10-1-2': 'release1012',
   'kotbo-10-1-3': 'release1013',
   'kotbo-10-2': 'release102',
+  'kotbo-dashboard-ton-domaine': 'domaine',
   'organigramme-staff': 'org',
   'automatisations-tester-et-corriger': 'flow',
   'roles-a-boutons-refaits': 'roles',

@@ -51,6 +51,84 @@ const TODAY =
 export const ALL_BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-dashboard-ton-domaine',
+    date: '2026-12-17',
+    author: 'Klaynight',
+    modules: ['settings'],
+    text: {
+      fr: {
+        h1: 'Ton dashboard Kotbo sur ton propre domaine, et nulle part ailleurs',
+        description: 'Avec l’offre Plus, mets le dashboard Kotbo sur ton domaine, comme panel.monserveur.fr, et réserve ton serveur à cette adresse.',
+        teaser: 'Ton dashboard sur ton domaine, et nulle part ailleurs',
+        lead: 'Avec l’offre Plus, ton dashboard peut vivre à ton adresse, par exemple panel.monserveur.fr, aux couleurs de ton bot. Et si tu le veux, il ne s’ouvre plus que là',
+        sections: [
+          {
+            h2: 'Mettre le dashboard sur ton domaine',
+            body: 'Tout se passe sur la page Identité, bloc « Dashboard sur ton domaine »',
+            points: [
+              'Saisis l’adresse voulue et enregistre',
+              'Ajoute chez ton registrar les deux enregistrements DNS affichés (un CNAME et un TXT), puis clique sur Vérifier. Si tu passes par Cloudflare, laisse le proxy désactivé (nuage gris)',
+              'Colle le Client ID et le Client Secret de ton application Discord, et ajoute l’URL de retour indiquée dans « Redirects » sur le portail développeur',
+              'Quand le certificat HTTPS est émis, la page affiche que le domaine est en ligne. Tes membres s’y connectent avec Discord et arrivent directement sur ton serveur',
+            ],
+          },
+          {
+            h2: 'Le réserver à ce domaine',
+            body: 'L’interrupteur « Dashboard réservé à ce domaine » apparaît une fois le domaine en ligne. Activé, ton serveur disparaît de kotbo.fr : il ne se gère plus qu’à ton adresse. Il s’active seulement depuis ton domaine. C’est voulu : ça prouve que ton adresse fonctionne avant de fermer l’autre porte',
+          },
+          {
+            h2: 'Avant de l’activer',
+            body: 'Trois choses à savoir',
+            points: [
+              'Préviens ton staff : sur kotbo.fr, le serveur n’est plus dans la liste, et un ancien favori affichera un refus d’accès',
+              'Pour revenir en arrière, désactive l’interrupteur depuis ton domaine',
+              'Si ton domaine n’est plus servi (fin de l’offre Plus, par exemple), l’accès par kotbo.fr revient. Changer de domaine désactive l’option',
+            ],
+            links: [
+              { href: 'https://docs.kotbo.fr/dashboard/configuration/custom-bot/', label: 'La documentation de la page Identité' },
+              { href: 'https://dash.kotbo.fr/custom-bot', label: 'Ouvrir Identité' },
+            ],
+          },
+        ],
+      },
+      en: {
+        h1: 'Your Kotbo dashboard on your own domain, and nowhere else',
+        description: 'On the Plus plan, serve the Kotbo dashboard from your own domain, such as panel.myserver.com, and restrict your server to that address.',
+        teaser: 'Your dashboard on your domain, and nowhere else',
+        lead: 'On the Plus plan, your dashboard can live at your own address, for instance panel.myserver.com, with your bot’s colours. And if you want, it opens nowhere else',
+        sections: [
+          {
+            h2: 'Put the dashboard on your domain',
+            body: 'It all happens on the Identity page, in the “Dashboard on your domain” block',
+            points: [
+              'Enter the address you want and save',
+              'At your registrar, add the two DNS records shown (a CNAME and a TXT), then click Verify. If you use Cloudflare, keep the proxy off (grey cloud)',
+              'Paste your Discord application’s Client ID and Client Secret, and add the return URL shown under “Redirects” in the developer portal',
+              'Once the HTTPS certificate is issued, the page shows the domain is live. Your members sign in there with Discord and land straight on your server',
+            ],
+          },
+          {
+            h2: 'Restrict it to that domain',
+            body: 'The “Dashboard restricted to this domain” switch appears once the domain is live. With it on, your server disappears from kotbo.fr: it is only managed at your address. It can only be turned on from your domain. That is on purpose: it proves your address works before the other door closes',
+          },
+          {
+            h2: 'Before you turn it on',
+            body: 'Three things to know',
+            points: [
+              'Warn your staff: on kotbo.fr the server is no longer listed, and an old bookmark will show access denied',
+              'To go back, turn the switch off from your domain',
+              'If your domain stops being served (the Plus plan ending, for instance), access through kotbo.fr comes back. Changing domain turns the option off',
+            ],
+            links: [
+              { href: 'https://docs.kotbo.fr/dashboard/configuration/custom-bot/', label: 'The Identity page documentation' },
+              { href: 'https://dash.kotbo.fr/custom-bot', label: 'Open Identity' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'kotbo-10-2',
     date: '2026-12-12',
     pinned: true,

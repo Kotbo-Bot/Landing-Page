@@ -433,7 +433,7 @@
                 <ul class="mt-2 space-y-1">
                   {#each section.links as link (link.href)}
                     <li>
-                      <a href="{base}{link.href}" class="inline-flex min-h-11 items-center font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{link.label}</a>
+                      <a href={link.href.startsWith('https://') ? link.href : `${base}${link.href}`} class="inline-flex min-h-11 items-center font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{link.label}</a>
                     </li>
                   {/each}
                 </ul>
