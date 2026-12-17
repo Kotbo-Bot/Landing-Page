@@ -340,6 +340,23 @@
             <h2 id="section-{i + 1}-title" class="text-balance font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">{section.h2}</h2>
             <p class="mt-4 text-lg leading-relaxed text-mist">{section.body}</p>
 
+            {#if section.media}
+              <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {#each section.media as m (m.src)}
+                  <figure class={m.wide ? 'col-span-full' : ''}>
+                    {#if m.src.endsWith('.mp4')}
+                      <video controls muted loop playsinline preload="none" poster={m.poster ? `${base}${m.poster}` : undefined} aria-label={m.alt} class="block h-auto w-full rounded-2xl border border-line-2">
+                        <source src="{base}{m.src}" type="video/mp4" />
+                      </video>
+                    {:else}
+                      <img src="{base}{m.src}" alt={m.alt} loading="lazy" class="block h-auto w-full rounded-2xl border border-line-2" />
+                    {/if}
+                    {#if m.caption}<figcaption class="mt-2 text-sm text-fog">{m.caption}</figcaption>{/if}
+                  </figure>
+                {/each}
+              </div>
+            {/if}
+
             {#if section.points}
               <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-mist marker:text-[var(--accent)]">
                 {#each section.points as point (point)}
