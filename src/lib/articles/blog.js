@@ -52,6 +52,160 @@ const TODAY =
 export const ALL_BLOG = [
   ...GUIDES,
   {
+    slug: 'nouveau-logo-kotbo',
+    date: '2026-12-17',
+    pinned: true,
+    author: 'Kotbo',
+    text: {
+      fr: {
+        h1: 'Nouveau logo Kotbo : le même K, en plus net',
+        description: 'Pourquoi Kotbo change de logo, les pistes qu’on a écartées, l’animation, et ce que ça annonce pour le dashboard.',
+        teaser: 'Kotbo change de logo, sans changer de K',
+        lead: 'Pour Noël et l’arrivée du Wrapped, on s’offre un renouveau. Pas un nouveau logo sorti de nulle part : le même K, plus moderne, plus aéré et enfin déclinable',
+        tldr: 'Le K et son point restent. Les branches se détachent, l’effet verre et le contour disparaissent. Le site l’affiche déjà, le dashboard et le bot suivront',
+        sections: [
+          {
+            h2: 'Au départ, un π retourné',
+            body: 'L’ancien logo vient d’une forme qu’on aime bien : π. En la retournant et en la stylisant, à la main dans un fichier SVG, on a vu apparaître un K. On a ajouté un point, et c’est devenu le logo de Kotbo. Penche la tête, le π est toujours là',
+            media: [
+              { src: '/blog/logo/ancien.svg', alt: 'Ancien logo Kotbo : un K blanc et un point sur un carré bleu à reflet et contour cyan', caption: 'Avant' },
+              { src: '/blog/logo/nouveau.svg', alt: 'Nouveau logo Kotbo : un K blanc aux branches détachées et un point sur un dégradé bleu', caption: 'Après' },
+            ],
+          },
+          {
+            h2: 'Pourquoi en changer',
+            body: 'Il avait pris de l’âge. Le reflet et le fondu lui donnaient un air un peu cassé, le contour lumineux l’enfermait dans sa tuile, et il n’existait dans aucune déclinaison. Impossible de le sortir de ce décor. On ne voulait pas rompre avec lui pour autant : le faire évoluer, oui, le remplacer, non',
+          },
+          {
+            h2: 'Les pistes qu’on a écartées',
+            body: 'La recherche a duré un bon mois. On a essayé un K géométrique sur fond vert, un rendu à la craie, des K en miroir ou retournés. Le vert nous sortait complètement de notre identité, le K géométrique n’était pas très joli, et les K retournés étaient surtout là pour explorer',
+            media: [
+              { src: '/blog/logo/piste-meme-signe.svg', alt: 'Piste : le même signe sur fond bleu nuit avec un point cyan', caption: 'Le même signe, à plat' },
+              { src: '/blog/logo/piste-k-vert.svg', alt: 'Piste : un K géométrique noir sur fond vert avec un point blanc', caption: 'Le K vert' },
+              { src: '/blog/logo/piste-craie.svg', alt: 'Piste : le K dessiné à la craie avec un point jaune', caption: 'La craie' },
+              { src: '/blog/logo/piste-k-retourne.svg', alt: 'Piste : un K retourné sur fond indigo', caption: 'Le K retourné' },
+            ],
+          },
+          {
+            h2: 'La longue queue, qu’on a failli garder',
+            body: 'Une typographie dont le K descend sous les lettres, puis file sous tout le mot : on l’a travaillée sur Figma et elle nous plaisait vraiment. Son problème, c’est qu’elle n’avait pas d’icône. Le K seul n’était pas beau, et le mot entier devenait illisible en petit, comme n’importe quel bout de texte. Un logo de bot Discord doit se reconnaître dans un rond de quelques pixels',
+            media: [{ src: '/blog/logo/piste-longue-queue.svg', alt: 'Piste : le mot Kotbo dont le K se prolonge en une longue ligne sous les lettres', wide: true }],
+          },
+          {
+            h2: 'Des branches détachées, et toujours le point',
+            body: 'On a comparé trois dessins des branches. Les branches détachées ont gagné : plus modernes, plus aérées, tout en restant un K qu’on reconnaît. Le point reste parce qu’un K tout seul ne dit rien : c’est lui qui fait le lien avec l’ancien logo. On aime aussi y voir une idée : là où un serveur Discord empile les bots, un seul point pour tout gérer',
+            media: [
+              { src: '/blog/logo/branches-pleines.svg', alt: 'K aux branches pleines, reliées à la barre', caption: 'Branches pleines' },
+              { src: '/blog/logo/branches-un-geste.svg', alt: 'K dont les branches sont tracées en un seul geste', caption: 'En un seul geste' },
+              { src: '/blog/logo/branches-detachees.svg', alt: 'K aux branches détachées de la barre', caption: 'Détachées : retenues' },
+            ],
+          },
+          {
+            h2: 'Blanc et bleu, sans tout brusquer',
+            body: 'Le point aurait pu être cyan. Dans l’interface, ça ne rendait pas bien : le blanc est plus sobre. Le dégradé bleu de l’ancien logo reste, parce qu’on préfère avancer par étapes. Peut-être qu’un jour on passera à l’uni. On a aussi exploré l’indigo, qu’on retrouve derrière l’animation du site : il évoque un ciel de nuit et se décline facilement, du violet clair au cyan',
+          },
+          {
+            h2: 'L’animation',
+            body: 'Elle devait dire qu’on est un bot de nouvelle génération, moderne et sérieux. On a écarté le rebond, trop enfantin, la capsule, trop lourde, et l’écriture, qui compliquait la lecture. D’autres essais ne nous semblaient pas assez justes. La version retenue est la plus sobre : le point survole le tout, puis le bleu glisse et vient poser le logo. On l’a construite surtout sur Figma, avec un coup de main de l’IA, et elle conclut notre page d’accueil : après avoir montré tout ce que fait Kotbo, on signe',
+            media: [{ src: '/media/kotbo-logo.mp4', poster: '/media/kotbo-logo-final.webp', alt: 'Animation du nouveau logo Kotbo', wide: true }],
+            links: [{ href: '/', label: 'La voir sur la page d’accueil' }],
+          },
+          {
+            h2: 'Un changement en douceur',
+            body: 'Oui, on s’est demandé si toucher au logo n’allait pas tout casser. On pense que c’est la bonne chose à faire, mais à petits pas. Le site l’affiche en premier, pour habituer l’œil. Il arrivera ensuite dans le dashboard, sur le bot et sur l’application Discord',
+          },
+          {
+            h2: 'Une étape, pas une arrivée',
+            body: 'Ce logo accompagne un chantier plus gros : la refonte du dashboard. On travaille à simplifier l’usage sans retirer de fonctionnalités. Voici quatre vues d’aujourd’hui, sur notre serveur de démonstration, pour que tu puisses comparer le moment venu',
+            media: [
+              { src: '/blog/logo/dashboard-accueil.png', alt: 'Accueil actuel du dashboard : liste des sujets à traiter et chiffres du serveur', caption: 'L’accueil', wide: true },
+              { src: '/blog/logo/dashboard-tickets.png', alt: 'Page Tickets actuelle avec ses onglets et la liste des tickets en cours', caption: 'Les tickets', wide: true },
+              { src: '/blog/logo/dashboard-planning.png', alt: 'Planning actuel en vue semaine avec le panneau Ma journée', caption: 'Le planning', wide: true },
+              { src: '/blog/logo/dashboard-stats.png', alt: 'Page de statistiques actuelle avec activité en direct et courbe des messages', caption: 'Les statistiques', wide: true },
+            ],
+          },
+          {
+            h2: 'Ce que ça dit de Kotbo',
+            body: 'Ce changement de logo, c’est notre volonté d’être premium : un bot sérieux, qui accompagne les serveurs avec une expérience agréable, là où trop d’outils se reposent sur leurs lauriers. Et on tient à le garder accessible au plus grand nombre : gratuit pour commencer, et une offre Plus à 5 € HT par mois',
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo’s new logo: the same K, only sharper',
+        description: 'Why Kotbo is changing its logo, the directions we dropped, the animation, and what it means for the dashboard.',
+        teaser: 'Kotbo gets a new logo and keeps its K',
+        lead: 'For Christmas and the arrival of Wrapped, we are treating ourselves to a fresh start. Not a logo out of nowhere: the same K, more modern, airier and finally adaptable',
+        tldr: 'The K and its dot stay. The arms come loose, the glass effect and outline go. The website already shows it, the dashboard and the bot will follow',
+        sections: [
+          {
+            h2: 'It started as an upside-down π',
+            body: 'The old logo comes from a shape we like: π. Flipping it and styling it by hand in an SVG file, we saw a K appear. We added a dot, and it became the Kotbo logo. Tilt your head and the π is still there',
+            media: [
+              { src: '/blog/logo/ancien.svg', alt: 'Old Kotbo logo: a white K and a dot on a glossy blue square with a cyan outline', caption: 'Before' },
+              { src: '/blog/logo/nouveau.svg', alt: 'New Kotbo logo: a white K with detached arms and a dot on a blue gradient', caption: 'After' },
+            ],
+          },
+          {
+            h2: 'Why change it',
+            body: 'It had aged. The gloss and the fade made it look a bit broken, the glowing outline locked it inside its tile, and it came in no variations. There was no taking it out of that setting. We did not want to break with it either: evolve it, yes, replace it, no',
+          },
+          {
+            h2: 'The directions we dropped',
+            body: 'The research took a good month. We tried a geometric K on green, a chalk rendering, mirrored and flipped Ks. Green took us right out of our identity, the geometric K was not very pretty, and the flipped Ks were mostly there to explore',
+            media: [
+              { src: '/blog/logo/piste-meme-signe.svg', alt: 'Draft: the same sign on night blue with a cyan dot', caption: 'Same sign, flat' },
+              { src: '/blog/logo/piste-k-vert.svg', alt: 'Draft: a black geometric K on green with a white dot', caption: 'The green K' },
+              { src: '/blog/logo/piste-craie.svg', alt: 'Draft: the K drawn in chalk with a yellow dot', caption: 'Chalk' },
+              { src: '/blog/logo/piste-k-retourne.svg', alt: 'Draft: a flipped K on indigo', caption: 'The flipped K' },
+            ],
+          },
+          {
+            h2: 'The long tail we nearly kept',
+            body: 'A typeface where the K drops below the letters, then runs under the whole word: we worked on it in Figma and really liked it. The catch is that it had no icon. The K alone did not look good, and the full word became unreadable at small sizes, like any piece of text. A Discord bot logo has to be recognised in a circle a few pixels wide',
+            media: [{ src: '/blog/logo/piste-longue-queue.svg', alt: 'Draft: the word Kotbo with the K extending into a long line under the letters', wide: true }],
+          },
+          {
+            h2: 'Detached arms, and still the dot',
+            body: 'We compared three drawings of the arms. The detached ones won: more modern, more open, and still a K you recognise. The dot stays because a K on its own says nothing: it is what links back to the old logo. We also like to read an idea in it: where a Discord server piles up bots, a single dot to run everything',
+            media: [
+              { src: '/blog/logo/branches-pleines.svg', alt: 'K with solid arms joined to the stem', caption: 'Solid arms' },
+              { src: '/blog/logo/branches-un-geste.svg', alt: 'K whose arms are drawn in one stroke', caption: 'One stroke' },
+              { src: '/blog/logo/branches-detachees.svg', alt: 'K with arms detached from the stem', caption: 'Detached: the pick' },
+            ],
+          },
+          {
+            h2: 'White and blue, without rushing',
+            body: 'The dot could have been cyan. In the interface it did not look good: white is quieter. The blue gradient of the old logo stays, because we would rather move step by step. Maybe one day we will go flat. We also explored indigo, which you can see behind the animation on the website: it evokes a night sky and adapts easily, from light violet to cyan',
+          },
+          {
+            h2: 'The animation',
+            body: 'It had to say we are a new generation bot, modern and serious. We dropped the bounce, too childish, the capsule, too heavy, and the handwriting one, which made it harder to read. Other tries did not feel quite right. The one we kept is the most restrained: the dot flies over everything, then the blue slides in and settles the logo. We built it mostly in Figma, with some help from AI, and it closes our home page: after showing everything Kotbo does, we sign',
+            media: [{ src: '/media/kotbo-logo.mp4', poster: '/media/kotbo-logo-final.webp', alt: 'Animation of the new Kotbo logo', wide: true }],
+            links: [{ href: '/en', label: 'See it on the home page' }],
+          },
+          {
+            h2: 'A gentle switch',
+            body: 'Yes, we wondered whether touching the logo would break everything. We think it is the right call, taken in small steps. The website shows it first, to get the eye used to it. The dashboard, the bot and the Discord app come next',
+          },
+          {
+            h2: 'A step, not the finish line',
+            body: 'This logo goes with a bigger project: the dashboard redesign. We are working to make it simpler without removing features. Here are four views as they are today, in French, on our demo server, so you can compare when the time comes',
+            media: [
+              { src: '/blog/logo/dashboard-accueil.png', alt: 'Current dashboard home: items to handle and server figures', caption: 'Home', wide: true },
+              { src: '/blog/logo/dashboard-tickets.png', alt: 'Current Tickets page with its tabs and the list of open tickets', caption: 'Tickets', wide: true },
+              { src: '/blog/logo/dashboard-planning.png', alt: 'Current planning in week view with the My day panel', caption: 'Planning', wide: true },
+              { src: '/blog/logo/dashboard-stats.png', alt: 'Current statistics page with live activity and the message curve', caption: 'Statistics', wide: true },
+            ],
+          },
+          {
+            h2: 'What it says about Kotbo',
+            body: 'This logo change is our ambition to be premium: a serious bot that supports servers with a pleasant experience, where too many tools rest on their laurels. And we want to keep it within reach of as many people as possible: free to start, with a Plus plan at €5 a month excl. VAT',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'kotbo-dashboard-ton-domaine',
     date: '2026-12-17',
     author: 'Klaynight',
@@ -132,7 +286,6 @@ export const ALL_BLOG = [
   {
     slug: 'kotbo-10-2',
     date: '2026-12-12',
-    pinned: true,
     author: 'Klaynight',
     modules: [
       'analytics',
