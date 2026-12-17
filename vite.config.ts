@@ -8,7 +8,7 @@ import { parisDay } from './src/lib/articles/paris-day.js';
 import { RELEASES } from './src/lib/articles/releases.js';
 
 // Le billet annoncé sous les boutons du héros : changer ce slug pour en mettre un autre en avant.
-const hero = BLOG.find((b) => blogSlug(b, 'fr') === 'kotbo-10-1-3')!;
+const hero = BLOG.find((b) => blogSlug(b, 'fr') === 'nouveau-logo-kotbo')!;
 const slugs = (b: (typeof BLOG)[number]) => ({ fr: blogSlug(b, 'fr'), en: blogSlug(b, 'en') });
 
 /**
