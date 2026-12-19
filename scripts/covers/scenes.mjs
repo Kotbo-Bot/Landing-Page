@@ -286,6 +286,12 @@ export const GROUPS = {
     embed: { color: C.green, title: L('Bienvenue sur le serveur, léa !', 'Welcome to the server, léa!'), lines: [L('Tu es notre 1 248e membre.', 'You are our 1,248th member.'), L('Lis le règlement dans #règlement, puis présente-toi.', 'Read #rules, then introduce yourself.')] },
     buttons: [[L('Choisir mes rôles', 'Pick my roles'), C.accent], [L('Règlement', 'Rules'), '#9a96ad']],
   },
+  support: {
+    type: 'chat',
+    bot: 'Kotbo',
+    embed: { color: C.accent, title: L('Le nouveau serveur de support', 'The new support server'), lines: [L('Questions, bugs, idées : on te répond.', 'Questions, bugs, ideas: we answer.'), L('discord.gg/Anh9ed9WRz', 'discord.gg/Anh9ed9WRz')] },
+    buttons: [[L('Rejoindre', 'Join'), C.green], [L('Documentation', 'Docs'), '#9a96ad']],
+  },
   giveaway: {
     type: 'chat',
     bot: 'Kotbo',
@@ -665,6 +671,7 @@ export const SCENE_OF = {
   'choisir-bot-detection-doubles-comptes-discord': 'alt',
   'annonces-actualites-rss-discord': 'news',
   'aegisai-espace-developpeur-discord-organisations': 'aegisKeys',
+  'kotbo-serveur-support': 'support',
   'kotbo-10-0': 'release',
   'kotbo-10-1': 'release101',
   'kotbo-10-1-1': 'release1011',

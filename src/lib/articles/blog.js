@@ -52,9 +52,82 @@ const TODAY =
 export const ALL_BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-serveur-support',
+    date: '2026-12-19',
+    pinned: true,
+    author: 'Kotbo',
+    text: {
+      fr: {
+        h1: 'Kotbo ouvre un tout nouveau serveur de support',
+        description: 'Le support de Kotbo a un nouveau serveur Discord : comment le rejoindre, quoi y poster et comment obtenir une réponse rapidement.',
+        teaser: 'Le nouveau serveur de support est ouvert',
+        lead: 'Le support de Kotbo change d’adresse : un tout nouveau serveur Discord est ouvert. C’est là qu’on répond à tes questions désormais',
+        tldr: 'Rejoins discord.gg/Anh9ed9WRz. Les liens du site, de la documentation, du dashboard et de la commande /help y mènent',
+        sections: [
+          {
+            h2: 'Pour quoi venir',
+            body: 'Que tu découvres Kotbo ou que tu l’utilises depuis des mois',
+            points: [
+              'Poser une question sur la configuration d’un module',
+              'Signaler un bug',
+              'Proposer une idée ou donner ton avis',
+            ],
+            links: [{ href: 'https://discord.gg/Anh9ed9WRz', label: 'Rejoindre le serveur de support' }],
+          },
+          {
+            h2: 'Pour avoir une réponse vite',
+            body: 'Plus ton message est précis, moins on aura à te relancer',
+            points: [
+              'Le module concerné et ce que tu voulais faire',
+              'Ce qui s’est passé à la place, avec une capture d’écran',
+              'L’identifiant de ton serveur',
+              'Jamais de token de bot, de mot de passe ni de clé d’API : personne de l’équipe n’en a besoin',
+            ],
+          },
+          {
+            h2: 'Et l’ancien lien ?',
+            body: 'Si tu l’avais partagé dans un salon, un message épinglé ou un site, remplace-le par le nouveau. Pour une demande liée à tes données ou à la facturation, contact@kotbo.fr reste ouvert',
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo opens a brand new support server',
+        description: 'Kotbo support has a new Discord server: how to join, what to post there and how to get an answer quickly.',
+        teaser: 'Our new support server is open',
+        lead: 'Kotbo support has moved: a brand new Discord server is open. That is where we answer your questions from now on',
+        tldr: 'Join discord.gg/Anh9ed9WRz. The links on the website, the docs, the dashboard and the /help command all lead there',
+        sections: [
+          {
+            h2: 'What to come for',
+            body: 'Whether you are just discovering Kotbo or have used it for months',
+            points: [
+              'Ask a question about setting up a module',
+              'Report a bug',
+              'Suggest an idea or share your feedback',
+            ],
+            links: [{ href: 'https://discord.gg/Anh9ed9WRz', label: 'Join the support server' }],
+          },
+          {
+            h2: 'How to get a quick answer',
+            body: 'The more precise your message, the fewer follow-up questions',
+            points: [
+              'The module involved and what you were trying to do',
+              'What happened instead, with a screenshot',
+              'Your server ID',
+              'Never a bot token, a password or an API key: nobody on the team needs them',
+            ],
+          },
+          {
+            h2: 'What about the old link?',
+            body: 'If you shared it in a channel, a pinned message or a website, replace it with the new one. For requests about your data or billing, contact@kotbo.fr is still open',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'nouveau-logo-kotbo',
     date: '2026-12-17',
-    pinned: true,
     author: 'Kotbo',
     text: {
       fr: {

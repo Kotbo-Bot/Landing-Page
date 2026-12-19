@@ -16,7 +16,7 @@ export const CONTACT_EMAIL = 'contact@kotbo.fr';
 export const DOCS_URL = 'https://kotbo.fr/docs';
 export const DASHBOARD_URL = 'https://dash.kotbo.fr';
 export const STATUS_URL = 'https://status.kotbo.fr';
-export const DISCORD_URL = 'https://nathaan.me/u/discord';
+export const DISCORD_URL = 'https://discord.gg/Anh9ed9WRz';
 export const STATS_ENDPOINT = 'https://api.kotbo.fr/api/public/stats';
 
 /** Origine publique du site, pour les URL absolues (canonique, Open Graph). */

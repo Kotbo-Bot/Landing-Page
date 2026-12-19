@@ -1,4 +1,4 @@
-import { SITE_URL, CONTACT_EMAIL, TOPGG_URL } from '$lib/product';
+import { SITE_URL, CONTACT_EMAIL, DISCORD_URL, TOPGG_URL } from '$lib/product';
 import { BLOG, blogSlug } from '$lib/articles/blog.js';
 import { RELEASES } from '$lib/articles/releases.js';
 import { FEATURES } from '$lib/data/features';
@@ -91,6 +91,7 @@ export function GET(): Response {
 		'## Contact et sources officielles',
 		'',
 		`- E-mail : ${CONTACT_EMAIL}`,
+		`- Serveur de support Discord : ${DISCORD_URL}`,
 		`- Top.gg : ${TOPGG_URL}`,
 		'- GitHub : https://github.com/Kotbo-Bot/Kotbo',
 		'- AegisAI : https://aegisai.kotbo.fr',
