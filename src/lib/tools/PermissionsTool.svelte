@@ -210,7 +210,7 @@
         <legend class="px-1 text-xs font-semibold uppercase tracking-wider text-fog">{group.label[locale]}</legend>
         <ul class="mt-2 space-y-1">
           {#each group.perms as perm (perm.key)}
-            {@const checked = hasBit(perm.bit)}
+            {const checked = $derived(hasBit(perm.bit))}
             <li>
               <label class="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-night-4">
                 <input

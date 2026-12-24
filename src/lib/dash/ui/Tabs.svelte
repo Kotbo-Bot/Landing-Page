@@ -80,7 +80,7 @@
   {onkeydown}
 >
   {#each tabs as tab (tab.id)}
-    {@const selected = tab.id === active}
+    {const selected = $derived(tab.id === active)}
     <button
       type="button"
       role="tab"

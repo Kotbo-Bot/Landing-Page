@@ -10,6 +10,7 @@
   confirmation comme là-bas.
 -->
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { Button, Modal, Papicon, FormInput } from '$lib/dash/ui';
   import { getLocale } from '$lib/i18n/state.svelte';
   import { buildMacros, MACRO_ROLES, MACRO_TICKET_TYPES, type DemoMacro } from '$lib/dash/fixtures/tickets';
@@ -325,7 +326,7 @@
 
 <!-- Création / modification d'une macro -->
 {#if macroModalOpen}
-  <div class="contents" use:dialog={() => (macroModalOpen = false)}>
+  <div class="contents" {@attach fromAction(dialog, () => (() => (macroModalOpen = false)))}>
     <Modal bind:open={macroModalOpen} title={editingMacroId ? t.editTitle : t.newMacro} subtitle={t.subtitle} size="lg">
       <div class="space-y-4">
         <div class="grid grid-cols-[1fr_140px_80px] gap-3">

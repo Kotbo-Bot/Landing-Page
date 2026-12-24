@@ -149,8 +149,8 @@
   {:else}
     <ul class="section-card divide-y divide-outline-variant overflow-hidden">
       {#each visible as warning (warning.id)}
-        {@const member = memberOf(warning)}
-        <li class="warn-row" class:warn-row--expired={!warning.isActive}>
+        {const member = $derived(memberOf(warning))}
+        <li class={['warn-row', { 'warn-row--expired': !warning.isActive }]}>
           <button
             type="button"
             class="flex w-56 min-w-0 shrink-0 items-center gap-3 rounded-lg text-left"

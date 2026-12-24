@@ -684,8 +684,8 @@
       </thead>
       <tbody class="divide-y divide-slate-800">
         {#each filteredAndSortedSanctions as entry (entry.id)}
-          {@const linkedReport = sanctionReports.find((report) => report.sanctionId === entry.id)}
-          {@const reportAction = getReportActionState(entry, linkedReport)}
+          {const linkedReport = $derived(sanctionReports.find((report) => report.sanctionId === entry.id))}
+          {const reportAction = $derived(getReportActionState(entry, linkedReport))}
           <tr class="hover:bg-white/5 transition-colors {entry.archivedAt ? 'opacity-60' : ''}">
             <td class="px-4 py-3">
               <input type="checkbox" checked={selectedIds.includes(entry.id)} onchange={() => toggleSelection(entry.id)} aria-label={t.selectRow} class="accent-primary w-4 h-4" />

@@ -161,9 +161,9 @@
   {:else}
     <div class="grid grid-cols-2 gap-4">
       {#each visible as poll (poll.id)}
-        {@const closed = isPollClosed(poll)}
-        {@const r = results(poll)}
-        {@const reveal = closed || !!r.mine}
+        {const closed = $derived(isPollClosed(poll))}
+        {const r = $derived(results(poll))}
+        {const reveal = $derived(closed || !!r.mine)}
         <article class="section-card flex flex-col p-5">
           <header class="flex items-start justify-between gap-3">
             <div class="min-w-0">
@@ -187,13 +187,11 @@
 
           <div class="mt-4 space-y-2" role="group" aria-label={poll.title}>
             {#each r.options as option (option.id)}
-              {@const isMine = r.mine?.optionId === option.id}
-              {@const isTop = reveal && option.weight > 0 && option.weight === r.top}
+              {const isMine = $derived(r.mine?.optionId === option.id)}
+              {const isTop = $derived(reveal && option.weight > 0 && option.weight === r.top)}
               <button
                 type="button"
-                class="poll-option"
-                class:poll-option--mine={isMine}
-                class:poll-option--revealed={reveal}
+                class={['poll-option', { 'poll-option--mine': isMine, 'poll-option--revealed': reveal }]}
                 disabled={closed || !!r.mine}
                 onclick={() => staff.vote(poll.id, option.id)}
                 style="--fill: {reveal ? option.percent : 0}%"

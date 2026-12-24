@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   /**
    * Le QG : ce qui distingue Kotbo des bots de modération.
    *
@@ -168,7 +169,7 @@
       <div
         id="hq-panel"
         role="tabpanel"
-        use:swipe={{ onNext: () => stepTab(1), onPrev: () => stepTab(-1) }}
+        {@attach fromAction(swipe, () => ({ onNext: () => stepTab(1), onPrev: () => stepTab(-1) }))}
         class="touch-pan-y rounded-3xl border border-line-2 bg-night-3 p-3 sm:p-3"
       >
         <p id="hq-cap" class="hidden px-3 pb-3 pt-1 text-base text-mist sm:block">{t.tabs[active].caption}</p>

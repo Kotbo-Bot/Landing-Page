@@ -203,7 +203,7 @@
           />
         {/each}
         {#each placed as node (node.id)}
-          {@const active = hoveredId === node.id || selectedId === node.id}
+          {const active = $derived(hoveredId === node.id || selectedId === node.id)}
           <!-- svelte-ignore a11y_mouse_events_have_key_events -->
           <g
             transform="translate({node.x}, {node.y})"
@@ -229,7 +229,7 @@
               <image href={node.avatar} x={-node.radius} y={-node.radius} width={node.radius * 2} height={node.radius * 2} clip-path="url(#it-clip-{node.id})" preserveAspectRatio="xMidYMid slice" />
             {/if}
             {#if active || node.isCenter}
-              {@const half = Math.max(40, node.label.length * 3.5) + 8}
+              {const half = $derived(Math.max(40, node.label.length * 3.5) + 8)}
               <g transform="translate(0, {node.radius + 14})">
                 <rect x={-half} y="-9" width={half * 2} height="18" rx="9" class="label-bg" />
                 <text text-anchor="middle" dy="0.35em" class="label-text" font-size="9" font-weight="600">{node.label}</text>

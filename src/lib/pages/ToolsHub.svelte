@@ -68,7 +68,7 @@
     <section aria-label={t.h1} class="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:pb-28 lg:pt-20">
       <ul class="grid gap-5 md:grid-cols-2">
         {#each TOOLS as tool (tool.key)}
-          {@const text = tool.text[locale]}
+          {const text = $derived(tool.text[locale])}
           <li class="flex">
             <a
               href="{base}{toolPath(tool.slug, locale)}"

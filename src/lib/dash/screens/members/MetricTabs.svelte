@@ -80,11 +80,11 @@
 
 <div class="metric-tabs" role="tablist" aria-label={label}>
   {#each metrics as metric, index (metric.id)}
-    {@const selected = metric.id === active}
-    {@const verdict = good(metric)}
-    {@const points = sparkPoints(metric.spark ?? [])}
-    {@const line = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}
-    {@const color = selected ? 'var(--metric-color)' : 'var(--series-neutral)'}
+    {const selected = $derived(metric.id === active)}
+    {const verdict = $derived(good(metric))}
+    {const points = $derived(sparkPoints(metric.spark ?? []))}
+    {const line = $derived(points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '))}
+    {const color = $derived(selected ? 'var(--metric-color)' : 'var(--series-neutral)')}
     <button
       type="button"
       role="tab"

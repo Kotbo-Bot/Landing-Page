@@ -50,7 +50,7 @@
   });
 </script>
 
-<div class:root-node={isRoot} class="hierarchy-node flex flex-col items-center relative w-full" style="--node-color: {node.color || 'var(--color-primary)'};">
+<div class={['hierarchy-node flex flex-col items-center relative w-full', { 'root-node': isRoot }]} style="--node-color: {node.color || 'var(--color-primary)'};">
   <div class="hierarchy-card group w-full max-w-[320px] p-6 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col items-center text-center relative" style="border-top: 4px solid var(--node-color)">
     <div
       class="node-icon-wrapper flex items-center justify-center w-14 h-14 rounded-2xl mb-4 transition-all duration-300 group-hover:scale-110"
@@ -86,7 +86,7 @@
       {#each groupedRolesByLevel as group (group.level)}
         <div class="flex flex-nowrap gap-4 justify-center w-full">
           {#each group.roles as role (role.id)}
-            {@const roleMembers = getMembersForRole(node.members, role.name)}
+            {const roleMembers = $derived(getMembersForRole(node.members, role.name))}
             <div
               class="role-card group/role flex-1 min-w-[210px] max-w-[260px] p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-xs flex flex-col relative text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
               style="--role-color: {role.color || node.color || 'var(--outline)'}; border-left: 3px solid var(--role-color);"
@@ -108,7 +108,7 @@
                       {#if member.avatarUrl}
                         <img src={member.avatarUrl} alt="" class="w-6 h-6 rounded-full object-cover shadow-xs border border-outline-variant/10" />
                       {:else}
-                        {@const initials = member.displayName?.charAt(0).toUpperCase() || member.username.charAt(0).toUpperCase()}
+                        {const initials = $derived(member.displayName?.charAt(0).toUpperCase() || member.username.charAt(0).toUpperCase())}
                         <div class="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] font-bold flex items-center justify-center border border-primary/20">{initials}</div>
                       {/if}
                       <div class="flex flex-col min-w-0">

@@ -328,7 +328,7 @@
   </div>
 
   {#if tab === 'queue' || tab === 'history'}
-    {@const list = tab === 'queue' ? queue : history}
+    {const list = $derived(tab === 'queue' ? queue : history)}
     {#if list.length === 0}
       <div class="text-center py-16 text-on-surface-variant flex flex-col items-center justify-center">
         <div class="mb-4 text-on-surface-variant/30">
@@ -339,8 +339,8 @@
     {:else}
       <div class="space-y-3">
         {#each list as appeal (appeal.id)}
-          {@const statusLabel = t.status[appeal.status] ?? t.status.PENDING}
-          {@const statusClasses = STATUS_CLASSES[appeal.status] ?? STATUS_CLASSES.PENDING}
+          {const statusLabel = $derived(t.status[appeal.status] ?? t.status.PENDING)}
+          {const statusClasses = $derived(STATUS_CLASSES[appeal.status] ?? STATUS_CLASSES.PENDING)}
           <div class="rounded-xl border border-outline-variant/20 bg-surface overflow-hidden">
             <button
               onclick={() => openDetail(appeal.id)}
@@ -363,7 +363,7 @@
             </button>
 
             {#if detail && detail.id === appeal.id}
-              {@const decided = detail.status !== 'PENDING' && detail.status !== 'NEEDS_INFO'}
+              {const decided = $derived(detail.status !== 'PENDING' && detail.status !== 'NEEDS_INFO')}
               <div class="border-t border-outline-variant/10 p-5 bg-surface-container-low/30 grid grid-cols-3 gap-5">
                 <!-- Trois colonnes (une pile dans le dashboard) : sanctions contestées et
                      discussion ; réponses et casier ; appels précédents et décision. -->

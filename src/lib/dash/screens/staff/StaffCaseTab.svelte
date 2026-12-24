@@ -195,7 +195,7 @@
           {#if member.hierarchyGrades?.length}
             <ul class="space-y-2 px-4 pb-4 pt-1">
               {#each member.hierarchyGrades as grade (grade.id)}
-                {@const hierarchy = staff.hierarchyById(grade.hierarchyId)}
+                {const hierarchy = $derived(staff.hierarchyById(grade.hierarchyId))}
                 <li class="flex items-center gap-3">
                   <HierarchyIcon icon={hierarchy?.icon} color={hierarchy?.color} size={28} />
                   <span class="min-w-0 flex-1">

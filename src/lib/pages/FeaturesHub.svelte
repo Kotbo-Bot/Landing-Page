@@ -122,7 +122,7 @@
             </h3>
             <ul class="mt-4 flex flex-wrap gap-2">
               {#each cat.modules as mod (mod.key)}
-                {@const href = moduleHref(mod.key, mod.name.fr)}
+                {const href = $derived(moduleHref(mod.key, mod.name.fr))}
                 <li>
                   {#if href}
                     <a {href} class="inline-block rounded-lg border border-glow/40 px-2.5 py-1 text-sm font-medium text-glow transition-colors hover:border-glow hover:bg-glow/10">{mod.name[locale]}</a>

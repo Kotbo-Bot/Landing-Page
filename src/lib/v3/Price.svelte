@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   /**
    * Le prix, en une phrase : Kotbo est gratuit, l'offre complète a un seul
    * prix, quelle que soit la taille du serveur. Le sélecteur ne change que la
@@ -114,7 +115,7 @@
   }
 </script>
 
-<section id="prix" aria-labelledby="price-title" use:trackOnView={'pricing_viewed'} class="mobile-sheet bg-night pb-16 sm:pb-20 lg:pb-32">
+<section id="prix" aria-labelledby="price-title" {@attach fromAction(trackOnView, () => 'pricing_viewed' as const)} class="mobile-sheet bg-night pb-16 sm:pb-20 lg:pb-32">
   <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="prix" /></div>
   </div>

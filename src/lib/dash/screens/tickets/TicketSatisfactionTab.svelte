@@ -9,6 +9,7 @@
   cadre.
 -->
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { Papicon } from '$lib/dash/ui';
   import { getLocale } from '$lib/i18n/state.svelte';
   import { castById } from '$lib/dash/cast';
@@ -167,10 +168,10 @@
     <h3 class="sat-card-title">{t.byStaff}</h3>
     <div class="sat-staff-list">
       {#each satisfactionData.byStaff as staff (staff.staffId)}
-        {@const isExpanded = expandedStaffId === staff.staffId}
-        {@const commentCount = staff.commentCount}
-        {@const previews = staff.recentComments}
-        <div class="sat-staff-item" class:sat-staff-item--open={isExpanded}>
+        {const isExpanded = $derived(expandedStaffId === staff.staffId)}
+        {const commentCount = $derived(staff.commentCount)}
+        {const previews = $derived(staff.recentComments)}
+        <div class={['sat-staff-item', { 'sat-staff-item--open': isExpanded }]}>
           <div class="sat-staff-row">
             <button type="button" class="sat-person-main sat-clickable-person" onclick={() => onopenmember(staff.staffId)}>
               {#if staff.staff?.avatarUrl}
@@ -190,8 +191,7 @@
             <div class="sat-staff-actions">
               <button
                 type="button"
-                class="sat-staff-chip"
-                class:sat-staff-chip-muted={commentCount === 0}
+                class={['sat-staff-chip', { 'sat-staff-chip-muted': commentCount === 0 }]}
                 disabled={commentCount === 0}
                 aria-expanded={isExpanded}
                 title={commentCount === 0 ? t.noComment : t.commentsCount(commentCount)}
@@ -266,7 +266,7 @@
 
 <!-- Avis d'un membre du staff -->
 {#if reviewsModalStaff}
-  <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="sat-reviews-title" use:dialog={closeStaffReviews}>
+  <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="sat-reviews-title" {@attach fromAction(dialog, () => (closeStaffReviews))}>
     <div class="bg-surface border border-outline-variant/30 rounded-xl w-full max-w-2xl max-h-[85%] flex flex-col shadow-sm animate-in zoom-in-95 duration-300">
       <div class="flex items-center gap-3 p-6 border-b border-outline-variant/20">
         {#if reviewsModalStaff.staff?.avatarUrl}
@@ -280,7 +280,7 @@
           <h3 id="sat-reviews-title" class="text-base font-semibold truncate">{t.reviewsOf(getSatisfactionPersonName(reviewsModalStaff.staff, reviewsModalStaff.staffId))}</h3>
           <p class="text-2xs text-on-surface-variant">{t.reviewsCount(reviewsModalTotal)}</p>
         </div>
-        <button type="button" class="sat-staff-chip" class:sat-chip-active={reviewsModalCommentsOnly} aria-pressed={reviewsModalCommentsOnly} onclick={() => (reviewsModalCommentsOnly = !reviewsModalCommentsOnly)}>
+        <button type="button" class={['sat-staff-chip', { 'sat-chip-active': reviewsModalCommentsOnly }]} aria-pressed={reviewsModalCommentsOnly} onclick={() => (reviewsModalCommentsOnly = !reviewsModalCommentsOnly)}>
           <Papicon icon="message-square" size={13} />
           {t.commentsOnly}
         </button>

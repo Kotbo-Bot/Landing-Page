@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   /**
    * Un article : l'article staff (`articles/staff.ts`), une page de la
    * console (`data/features.ts`), une note de version (`articles/releases.js`)
@@ -292,8 +293,7 @@
             width="1200"
             height="630"
             onplaying={() => (coverPlaying = true)}
-            class="absolute inset-0 h-full w-full transition-opacity duration-300"
-            class:opacity-0={!coverPlaying}
+            class={['absolute inset-0 h-full w-full transition-opacity duration-300', { 'opacity-0': !coverPlaying }]}
           >
             <source src="{base}{coverPath.replace(/\.png$/, '.mp4')}" type="video/mp4" />
           </video>
@@ -368,7 +368,7 @@
             {#if section.items}
               <ul class="mt-8 grid gap-4 sm:grid-cols-2">
                 {#each section.items as item (item.title)}
-                  {@const href = item.link ? linkOf(item.link.feature) : null}
+                  {const href = $derived(item.link ? linkOf(item.link.feature) : null)}
                   <li class="tf-card p-5">
                     <span aria-hidden="true" class="mb-3 block h-1.5 w-8 rounded-full bg-[var(--accent)]"></span>
                     <h3 class="font-display text-lg font-bold text-ink">{item.title}</h3>
@@ -384,7 +384,7 @@
             {#if section.steps}
               <ol class="mt-8 space-y-3">
                 {#each section.steps as step, n (step.title)}
-                  <li use:reveal class="step tf-card grid grid-cols-[2.5rem_1fr] gap-x-4 p-5">
+                  <li {@attach fromAction(reveal)} class="step tf-card grid grid-cols-[2.5rem_1fr] gap-x-4 p-5">
                     <span aria-hidden="true" class="num grid h-10 w-10 place-items-center rounded-full border-2 border-[var(--accent)] font-display text-lg font-black text-[var(--accent)]">{n + 1}</span>
                     <div>
                       <h3 class="font-display text-lg font-bold text-ink">{step.title}</h3>
@@ -466,8 +466,8 @@
           <p id="toc-title" class="text-sm font-semibold text-ink">{t.toc}</p>
           <ol class="mt-3 border-l border-line text-sm">
             {#each sections as section, i (section.h2)}
-              {@const id = `section-${i + 1}`}
-              {@const active = activeId === id}
+              {const id = $derived(`section-${i + 1}`)}
+              {const active = $derived(activeId === id)}
               <li>
                 <a
                   href="#{id}"
@@ -479,7 +479,7 @@
               </li>
             {/each}
             {#if faq.length}
-              {@const active = activeId === 'faq'}
+              {const active = $derived(activeId === 'faq')}
               <li>
                 <a
                   href="#faq"
@@ -502,7 +502,7 @@
           <p class="mt-2 text-fog">{seriesMeta.description}</p>
           <ol class="mt-5 divide-y divide-line border-t border-line text-sm sm:text-base">
             {#each seriesPosts as sp, idx (sp.key)}
-              {@const current = sp.key === postKey}
+              {const current = $derived(sp.key === postKey)}
               <li class="flex items-baseline gap-3 py-3">
                 <span class="w-6 shrink-0 font-mono text-xs text-fog">{String(idx + 1).padStart(2, '0')}</span>
                 {#if current}

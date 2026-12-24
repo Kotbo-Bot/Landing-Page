@@ -294,11 +294,9 @@
 <svelte:window onkeydown={onWindowKeydown} />
 
 {#snippet roleRow(role: StaffRole)}
-  {@const holders = staff.membersWithGrade(role.name)}
+  {const holders = $derived(staff.membersWithGrade(role.name))}
   <li
-    class="role-row"
-    class:role-row--over={overRole === role.id && dragged !== role.id}
-    class:role-row--dragging={dragged === role.id}
+    class={['role-row', { 'role-row--over': overRole === role.id && dragged !== role.id, 'role-row--dragging': dragged === role.id }]}
     ondragover={(e) => {
       if (!dragged) return;
       e.preventDefault();
@@ -369,8 +367,7 @@
 
 {#snippet dropZone(id: string, hierarchyId: string | null, roles: StaffRole[], emptyText: string)}
   <ul
-    class="role-list"
-    class:role-list--over={overZone === id && !!dragged}
+    class={['role-list', { 'role-list--over': overZone === id && !!dragged }]}
     aria-label={emptyText}
     ondragover={(e) => {
       if (!dragged) return;
@@ -421,7 +418,7 @@
       </div>
       <ol class="mt-3 flex flex-wrap items-center gap-y-2">
         {#each ladder as role, i (role.id)}
-          {@const count = staff.membersWithGrade(role.name).length}
+          {const count = $derived(staff.membersWithGrade(role.name).length)}
           <li class="flex items-center">
             <span class="ladder-step" style="--step: {staff.gradeColor(role.name) || 'var(--outline)'}">
               <span class="ladder-step__dot" aria-hidden="true"></span>
@@ -444,9 +441,9 @@
   {:else}
     <div class="grid gap-4 {showUnlinked || staff.orderedHierarchies.length > 3 ? 'grid-cols-4' : 'grid-cols-3'}">
       {#each staff.orderedHierarchies as h (h.id)}
-        {@const roles = staff.rolesInHierarchy(h.id)}
-        {@const parent = staff.hierarchyById(h.parentHierarchyId)}
-        {@const responsable = h.responsableUserId ? staff.memberByUserId(h.responsableUserId) : undefined}
+        {const roles = $derived(staff.rolesInHierarchy(h.id))}
+        {const parent = $derived(staff.hierarchyById(h.parentHierarchyId))}
+        {const responsable = $derived(h.responsableUserId ? staff.memberByUserId(h.responsableUserId) : undefined)}
         <section class="section-card flex flex-col" aria-labelledby="h-{h.id}">
           <header class="flex items-start gap-3 px-4 pt-4">
             <HierarchyIcon icon={h.icon} color={h.color} size={36} />

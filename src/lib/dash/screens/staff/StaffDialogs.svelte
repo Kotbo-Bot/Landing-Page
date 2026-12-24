@@ -369,7 +369,7 @@
     {/if}
 
     {#if warnTarget}
-      {@const next = (warnTarget.warnings?.length ?? 0) + 1}
+      {const next = $derived((warnTarget.warnings?.length ?? 0) + 1)}
       <div class="flex items-center justify-between gap-3 rounded-lg bg-surface-container px-3 py-2.5">
         <span class="text-xs text-on-surface-variant">{t.afterThis}</span>
         <WarnMeter count={next} threshold={staff.config.warnsToDemote || 3} />
@@ -443,7 +443,7 @@
         {#if gradesMember.hierarchyGrades?.length}
           <ul class="divide-y divide-outline-variant rounded-lg border border-outline-variant">
             {#each gradesMember.hierarchyGrades as grade (grade.id)}
-              {@const hierarchy = staff.hierarchyById(grade.hierarchyId)}
+              {const hierarchy = $derived(staff.hierarchyById(grade.hierarchyId))}
               <li class="flex items-center gap-3 px-3 py-2.5">
                 <HierarchyIcon icon={hierarchy?.icon} color={hierarchy?.color} size={28} />
                 <span class="min-w-0 flex-1">
@@ -507,8 +507,8 @@
           { value: 'validation' as const, icon: 'user-check', label: t.modeApproval, desc: t.modeValidationDesc },
           { value: 'auto' as const, icon: 'zap', label: t.modeAuto, desc: t.modeAutoDesc },
         ] as option (option.value)}
-          {@const selected = staff.config.actionMode === option.value}
-          <button type="button" role="radio" aria-checked={selected} class="mode-option" class:mode-option--on={selected} onclick={() => staff.saveConfig({ actionMode: option.value })}>
+          {const selected = $derived(staff.config.actionMode === option.value)}
+          <button type="button" role="radio" aria-checked={selected} class={['mode-option', { 'mode-option--on': selected }]} onclick={() => staff.saveConfig({ actionMode: option.value })}>
             <span class="mode-option__icon"><Papicon icon={option.icon} size={16} /></span>
             <span class="min-w-0 text-left">
               <span class="block text-sm font-medium text-on-surface">{option.label}</span>

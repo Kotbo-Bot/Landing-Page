@@ -194,7 +194,7 @@
 <svelte:window onkeydown={onKey} />
 
 {#if showHighlights && leadPost}
-  {@const leadText = leadPost.text[locale]}
+  {const leadText = $derived(leadPost.text[locale])}
   <section aria-labelledby="featured-title" class="pt-14 lg:pt-16">
     <h2 id="featured-title" class="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.featured}</h2>
     <a
@@ -223,7 +223,7 @@
     {#if nextPosts.length}
       <ul class="mt-4 space-y-3">
         {#each nextPosts as post (post.key)}
-          {@const text = post.text[locale]}
+          {const text = $derived(post.text[locale])}
           <li>
             <a
               href="{base}{post.path[locale]}"
@@ -251,7 +251,7 @@
     <h2 id="series-hub-title" class="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.series}</h2>
     <ul class="mt-5 space-y-3">
       {#each seriesEntries as entry (entry.id)}
-        {@const active = serie === entry.id}
+        {const active = $derived(serie === entry.id)}
         <li class="tf-card p-5 sm:p-6">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0 max-w-2xl">
@@ -328,7 +328,7 @@
         {t.all}<span class="text-xs opacity-70">{serieMatching.length}</span>
       </button>
       {#each themes as item (item.id)}
-        {@const on = theme === item.id}
+        {const on = $derived(theme === item.id)}
         <button
           type="button"
           aria-pressed={on}
@@ -363,7 +363,7 @@
         <h3 class="border-b border-line pb-3 font-display text-2xl font-extrabold tracking-tight text-ink">{group.title}</h3>
         <ul class="mt-6 grid gap-5 lg:grid-cols-2">
           {#each group.items as post (post.key)}
-            {@const text = post.text[locale]}
+            {const text = $derived(post.text[locale])}
             <li class="flex">
               <a
                 href="{base}{post.path[locale]}"

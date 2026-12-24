@@ -301,7 +301,7 @@
               <p class="text-xs text-on-surface-variant">{t.addScaleHint}</p>
             </div>
           {:else}
-            {@const currentTable = tables[selectedTableIndex]}
+            {const currentTable = $derived(tables[selectedTableIndex])}
             {#if currentTable}
               <div class="flex flex-row items-center justify-between gap-4 border-b border-outline-variant/10 pb-3">
                 <div class="flex items-center gap-4">
@@ -354,8 +354,8 @@
                         </td>
                         <td class="py-1.5 px-3 border-r border-outline-variant/10">
                           {#if ['TIMEOUT', 'TEMP_BAN'].includes(tier.action)}
-                            {@const initialVal = getDurationValue(tier.durationSeconds)}
-                            {@const initialUnit = getDurationUnit(tier.durationSeconds)}
+                            {const initialVal = $derived(getDurationValue(tier.durationSeconds))}
+                            {const initialUnit = $derived(getDurationUnit(tier.durationSeconds))}
                             <div class="flex items-center gap-1.5 w-full">
                               <input
                                 type="number"

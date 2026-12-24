@@ -119,7 +119,7 @@
         </thead>
         <tbody class="divide-y divide-line">
           {#each TIERS as lvl (lvl)}
-            {@const kXp = xpForLevel(lvl)}
+            {const kXp = $derived(xpForLevel(lvl))}
             <tr>
               <th scope="row" class="px-4 py-2.5 font-mono font-semibold text-ink">{lvl}</th>
               <td class="px-4 py-2.5 font-mono tabular-nums text-glow">{kXp.toLocaleString(numLocale)}</td>

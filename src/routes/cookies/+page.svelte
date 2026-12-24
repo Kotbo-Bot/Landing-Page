@@ -380,8 +380,7 @@
             aria-label={t.s01.card.switchLabel}
             disabled={browserSignal}
             onclick={() => toggleOptOut(!optedOut)}
-            class="switch"
-            class:switch-on={optedOut || browserSignal}
+            class={['switch', { 'switch-on': optedOut || browserSignal }]}
           >
             <span class="switch-knob"></span>
           </button>
@@ -389,7 +388,7 @@
       </div>
 
       {#if ready}
-        <p class="mt-4 mb-0 text-sm font-bold" class:text-ok={optedOut || browserSignal} class:text-fog={!optedOut && !browserSignal}>
+        <p class={['mt-4 mb-0 text-sm font-bold', { 'text-ok': optedOut || browserSignal, 'text-fog': !optedOut && !browserSignal }]}>
           {#if browserSignal}
             {t.s01.card.statusBrowserSignal}
           {:else if optedOut}

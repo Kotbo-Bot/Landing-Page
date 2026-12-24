@@ -25,7 +25,7 @@
 <span class="warn-meter warn-meter--{tone}" title="{count}/{steps} · {label}">
   <span class="warn-meter__track" aria-hidden="true">
     {#each Array(steps) as _, i (i)}
-      <span class="warn-meter__step" class:on={i < count}></span>
+      <span class={['warn-meter__step', { on: i < count }]}></span>
     {/each}
   </span>
   {#if showLabel}

@@ -22,7 +22,7 @@
 
 <ul class="space-y-3">
   {#each posts as post (post.key)}
-    {@const text = post.text[locale]}
+    {const text = $derived(post.text[locale])}
     <li>
       <!-- La couleur de la famille du module : le pictogramme, l'étiquette et le survol la prennent. -->
       <a

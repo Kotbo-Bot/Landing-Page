@@ -450,8 +450,8 @@
               <div class="space-y-2">
                 {#each tools as tool, i (scene + tool.name)}
                   {#if step >= i + 1}
-                    {@const done = step > i + 1}
-                    {@const id = `${scene}-${tool.name}`}
+                    {const done = $derived(step > i + 1)}
+                    {const id = $derived(`${scene}-${tool.name}`)}
                     <div class="msg rounded-2xl border border-[var(--cl-line)] bg-[var(--cl-surface)]/60">
                       <button
                         type="button"

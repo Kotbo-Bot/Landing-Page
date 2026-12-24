@@ -30,7 +30,7 @@
       <Papicon icon={ICON[item.type]} size={16} class="shrink-0" />
       <p class="flex-1 text-sm">{item.message}</p>
       {#if item.action}
-        {@const action = item.action}
+        {const action = $derived(item.action)}
         <button
           type="button"
           onclick={() => {

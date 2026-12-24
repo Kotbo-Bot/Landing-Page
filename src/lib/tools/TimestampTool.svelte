@@ -141,7 +141,7 @@
 
   <ul class="mt-8 divide-y divide-line border-t border-line">
     {#each t.formats as fmt (fmt.code)}
-      {@const tag = `<t:${unix}:${fmt.code}>`}
+      {const tag = $derived(`<t:${unix}:${fmt.code}>`)}
       <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
           <p class="text-sm font-semibold text-ink">{fmt.label}</p>

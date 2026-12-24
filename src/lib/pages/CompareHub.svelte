@@ -125,7 +125,7 @@
         </div>
         <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {#each ALTERNATIVES as alt (alt.slug)}
-            {@const text = alt.text[locale]}
+            {const text = $derived(alt.text[locale])}
             <li class="flex">
               <a
                 href="{base}{alternativePath(alt.slug, locale)}"

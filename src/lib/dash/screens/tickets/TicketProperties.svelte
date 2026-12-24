@@ -191,11 +191,11 @@
       <span>{t.sla}</span>
       <div class="flex flex-col text-2xs leading-snug">
         {#if ticket.sla.firstResponse}
-          {@const d = describe(ticket.sla.firstResponse)}
+          {const d = $derived(describe(ticket.sla.firstResponse))}
           <span>{t.slaFirst} <strong class="font-medium {d.tone}">{d.text}</strong></span>
         {/if}
         {#if ticket.sla.resolution}
-          {@const d = describe(ticket.sla.resolution)}
+          {const d = $derived(describe(ticket.sla.resolution))}
           <span>{t.slaResolution} <strong class="font-medium {d.tone}">{d.text}</strong></span>
         {/if}
       </div>

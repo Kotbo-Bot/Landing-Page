@@ -246,8 +246,8 @@
   <span class="metric-tab__row">
     <span class="metric-tab__value">{metric.value}</span>
     {#if metric.spark && metric.spark.length > 1}
-      {@const pts = sparkPoints(metric.spark)}
-      {@const color = selected ? 'var(--metric-color)' : 'var(--series-neutral)'}
+      {const pts = $derived(sparkPoints(metric.spark))}
+      {const color = $derived(selected ? 'var(--metric-color)' : 'var(--series-neutral)')}
       <svg class="sparkline" viewBox="0 0 64 22" width="64" height="22" aria-hidden="true" focusable="false">
         <path d="M{pts[0][0]},22 L{pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' L')} L{pts[pts.length - 1][0]},22 Z" style="fill: {color}; opacity: 0.12;" />
         <polyline points={pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ')} style="stroke: {color};" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
@@ -282,7 +282,7 @@
       <div class="flex flex-col gap-4">
         <div class="metric-tabs" role="tablist" aria-label={t.performance}>
           {#each tiles as metric, index (metric.id)}
-            {@const selected = metric.id === active}
+            {const selected = $derived(metric.id === active)}
             <button
               type="button"
               role="tab"

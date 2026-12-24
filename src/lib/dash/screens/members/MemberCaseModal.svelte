@@ -16,6 +16,7 @@
     pas repris : leur cible n'existe pas ici.
 -->
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { tick, untrack, type Snippet } from 'svelte';
   import { Tabs, Button, Callout, SectionCard, EmptyState, Field, Modal } from '$lib/dash/ui';
   import { swipe } from '$lib/swipe';
@@ -1177,7 +1178,7 @@
           </div>
 
           <!-- ── Contenu ────────────────────────────────────────── -->
-          <div class="mc-body touch-pan-y" use:swipe={{ onNext: () => stepCaseTab(1), onPrev: () => stepCaseTab(-1) }}>
+          <div class="mc-body touch-pan-y" {@attach fromAction(swipe, () => ({ onNext: () => stepCaseTab(1), onPrev: () => stepCaseTab(-1) }))}>
             {#if !viewedId}
               {@render quietEmpty('user-x', t.userNotFound, t.userNotFoundDesc)}
             {:else if !caseData}
@@ -1444,7 +1445,7 @@
                                 <div class="mt-2 space-y-2 rounded-lg bg-surface-container px-3 py-2.5 text-sm">
                                   <p class="whitespace-pre-wrap border-l-2 border-primary/40 pl-3 leading-relaxed text-on-surface">{log.details}</p>
                                   {#if log.channelId}
-                                    {@const channelName = caseData.messagesByChannel.find((c) => c.channelId === log.channelId)?.channelName ?? log.channelId}
+                                    {const channelName = $derived(caseData.messagesByChannel.find((c) => c.channelId === log.channelId)?.channelName ?? log.channelId)}
                                     <div class="flex flex-wrap items-center gap-1.5 text-2xs">
                                       <span class="log-chip"><span class="text-on-surface-variant">{t.channelLabel}</span><span class="text-on-surface">#{channelName}</span></span>
                                     </div>
@@ -1469,7 +1470,7 @@
                         {/snippet}
                         <ul class="divide-y divide-outline-variant">
                           {#each crossServer.recent as entry, i (i)}
-                            {@const style = getSanctionTypeStyle(entry.type)}
+                            {const style = $derived(getSanctionTypeStyle(entry.type))}
                             <li class="flex items-center gap-3 px-5 py-3">
                               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {style.tile}"><Papicon icon={style.icon} size={15} /></span>
                               <div class="min-w-0 flex-1">
@@ -1510,8 +1511,8 @@
                           </thead>
                           <tbody>
                             {#each sanctions as sanction (sanction.id)}
-                              {@const style = getSanctionTypeStyle(sanction.type)}
-                              {@const hasReport = caseData.sanctionReports.some((r) => r.sanctionId === sanction.id)}
+                              {const style = $derived(getSanctionTypeStyle(sanction.type))}
+                              {const hasReport = $derived(caseData.sanctionReports.some((r) => r.sanctionId === sanction.id))}
                               <tr>
                                 <td class="whitespace-nowrap text-on-surface-variant">{formatDateShort(sanction.createdAt)}</td>
                                 <td>

@@ -174,13 +174,13 @@
   {#if member.hierarchyGrades?.length}
     <span class="flex items-center -space-x-1.5">
       {#each member.hierarchyGrades.slice(0, 3) as grade (grade.id)}
-        {@const hierarchy = staff.hierarchyById(grade.hierarchyId)}
+        {const hierarchy = $derived(staff.hierarchyById(grade.hierarchyId))}
         <span class="rounded-lg ring-2 ring-surface-container-lowest" title="{hierarchy?.name ?? ''} · {grade.grade}">
           <HierarchyIcon icon={hierarchy?.icon} color={hierarchy?.color} size={24} />
         </span>
       {/each}
       {#if member.hierarchyGrades.length === 1}
-        {@const only = staff.hierarchyById(member.hierarchyGrades[0].hierarchyId)}
+        {const only = $derived(staff.hierarchyById(member.hierarchyGrades[0].hierarchyId))}
         <span class="pl-3 text-sm text-on-surface-variant truncate">{only?.name ?? ''}</span>
       {/if}
     </span>
@@ -266,7 +266,7 @@
   {:else}
     <!-- Sans overflow-hidden (le dashboard l'a) : le menu « ... » s'ouvre en absolu et serait coupé par la carte. -->
     <div class="section-card">
-      <table class="staff-table w-full" class:staff-table--dense={dense}>
+      <table class={['staff-table w-full', { 'staff-table--dense': dense }]}>
         <thead>
           <tr>
             <th scope="col">{t.colMember}</th>
@@ -281,9 +281,7 @@
         <tbody>
           {#each visible as member (member.id)}
             <tr
-              class="staff-row"
-              class:staff-row--suspended={!!member.suspendedAt}
-              class:staff-row--static={!openCase}
+              class={['staff-row', { 'staff-row--suspended': !!member.suspendedAt, 'staff-row--static': !openCase }]}
               tabindex={openCase ? 0 : undefined}
               aria-label={openCase ? t.open(staffName(member)) : undefined}
               onclick={() => open(member)}

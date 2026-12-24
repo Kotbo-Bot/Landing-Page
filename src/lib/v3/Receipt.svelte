@@ -181,7 +181,7 @@
         <legend class="text-sm font-semibold text-fog">{t.pickLabel}</legend>
         <ul class="mt-4 divide-y divide-line rounded-3xl border border-line-2 bg-night-2 shadow-[var(--tf-shadow)]">
           {#each LINES as line (line.key)}
-            {@const on = picked.includes(line.key)}
+            {const on = $derived(picked.includes(line.key))}
             <li class="flex items-center gap-1 pr-1.5 transition-colors first:rounded-t-3xl {on ? 'bg-[#4f46e5]/12' : ''}">
               <label class="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl py-2 pl-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-glow">
                 <input type="checkbox" checked={on} onchange={() => toggle(line.key)} class="sr-only" />
