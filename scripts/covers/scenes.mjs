@@ -205,6 +205,19 @@ export const GROUPS = {
     stat: [L('Nouveautés', 'Changes'), '259', C.accent],
   },
 
+  release103: {
+    type: 'list',
+    title: L('Nouveautés', 'What’s new'),
+    count: L('Version 10.3', 'Version 10.3'),
+    rows: [
+      { n: 'Tickets', s: L('Horaires, base de connaissances', 'Hours, knowledge base'), chip: L('Amélioré', 'Improved'), color: C.blue },
+      { n: 'Journaux', s: L('Page entièrement refaite', 'Page rebuilt'), chip: L('Amélioré', 'Improved'), color: C.blue },
+      { n: 'Studio', s: L('Emojis et stickers', 'Emojis and stickers'), chip: L('Bêta', 'Beta'), color: C.accent },
+      { n: 'Archipel', s: L('Une mer à explorer', 'A sea to explore'), chip: L('Bêta', 'Beta'), color: C.accent },
+    ],
+    stat: [L('Version', 'Version'), '10.3', C.accent],
+  },
+
   automod: {
     type: 'toggles',
     title: L('AutoMod', 'AutoMod'),
@@ -678,6 +691,7 @@ export const SCENE_OF = {
   'kotbo-10-1-2': 'release1012',
   'kotbo-10-1-3': 'release1013',
   'kotbo-10-2': 'release102',
+  'kotbo-10-3': 'release103',
   'kotbo-dashboard-ton-domaine': 'domaine',
   'organigramme-staff': 'org',
   'automatisations-tester-et-corriger': 'flow',
