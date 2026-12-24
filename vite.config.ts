@@ -80,5 +80,15 @@ export default defineConfig({
 	preview: { proxy: apiProxy },
 	// `@arcscord/discord-ui-svelte` expose des fichiers `.svelte` directement ;
 	// le pré-bundling Vite échoue ou renvoie un module vide en dev.
-	optimizeDeps: { exclude: ['@arcscord/discord-ui-svelte'] }
+	optimizeDeps: {
+		exclude: ['@arcscord/discord-ui-svelte'],
+		// Ses dépendances CommonJS doivent, elles, être converties, sinon le navigateur refuse leurs exports.
+		include: [
+			'@arcscord/discord-ui-svelte > @arcscord/discord-ui-core',
+			'@arcscord/discord-ui-svelte > @arcscord/discord-ui-core/emoji',
+			'@arcscord/discord-ui-svelte > @arcscord/discord-ui-core/highlight',
+			'@arcscord/discord-ui-svelte > @arcscord/discord-ui-core/markdown',
+			'@arcscord/discord-ui-svelte > @arcscord/discord-ui-core/themes'
+		]
+	}
 });
