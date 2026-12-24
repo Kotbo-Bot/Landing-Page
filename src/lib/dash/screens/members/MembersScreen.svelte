@@ -23,6 +23,7 @@
   import { getLocale } from '$lib/i18n/state.svelte';
   import { dateLocale } from './format';
   import MemberCaseModal from './MemberCaseModal.svelte';
+  import MemberProfile from './MemberProfile.svelte';
 
   const TEXT = {
     fr: {
@@ -172,29 +173,30 @@
     return new Date(value).toLocaleDateString(dateLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
-  // --- Dossier ouvert ---
-  // Le dossier ouvert au départ ; ensuite, c'est le visiteur qui choisit.
-  let caseUserId = $state<string | null>(untrack(() => initialUserId));
+  // --- Fiche et dossier ---
+  // La fiche ouverte au départ ; ensuite, c'est le visiteur qui choisit. Le
+  // dossier (`MemberCaseModal`) s'ouvre depuis les boutons de la fiche.
+  let profileId = $state<string | null>(untrack(() => initialUserId));
+  let caseUserId = $state<string | null>(null);
+  let caseTab = $state('resume');
   let root = $state<HTMLDivElement>();
-  let opener: HTMLElement | null = null;
 
-  async function openCase(id: string, event: MouseEvent) {
-    opener = event.currentTarget as HTMLElement;
-    caseUserId = id;
+  async function openCase(tab: string) {
+    caseTab = tab;
+    caseUserId = profileId;
     await tick();
     // Le focus passe dans le dossier sans faire défiler la page du site.
     root?.querySelector<HTMLElement>('[data-case-close]')?.focus({ preventScroll: true });
-  }
-
-  function closeCase() {
-    caseUserId = null;
-    opener?.focus({ preventScroll: true });
-    opener = null;
   }
 </script>
 
 <Dash class="relative h-[720px] w-[1180px] overflow-hidden bg-[var(--surface)]">
   <div bind:this={root} class="h-full">
+    {#if profileId}
+      {#key profileId}
+        <MemberProfile userId={profileId} onback={() => (profileId = null)} onopencase={openCase} />
+      {/key}
+    {:else}
     <div class="h-full p-6">
       <ModulePage title={t.title} description={t.desc}>
         {#snippet actions()}
@@ -331,7 +333,7 @@
               {#each members as member (member.id)}
                 <button
                   type="button"
-                  onclick={(event) => openCase(member.id, event)}
+                  onclick={() => (profileId = member.id)}
                   class="group flex flex-col rounded-xl border {member.isOnServer ? 'border-outline-variant/10 bg-surface-container-low/40' : 'border-error/10 bg-error/5'} p-4 text-left transition-all duration-300 hover:border-primary/20 hover:bg-surface-container-low hover:shadow-xl hover:shadow-primary/5"
                 >
                   <div class="flex items-center gap-3">
@@ -376,7 +378,8 @@
         {/if}
       </ModulePage>
     </div>
+    {/if}
 
-    <MemberCaseModal userId={caseUserId} onclose={closeCase} />
+    <MemberCaseModal userId={caseUserId} initialTab={caseTab} onclose={() => (caseUserId = null)} />
   </div>
 </Dash>
