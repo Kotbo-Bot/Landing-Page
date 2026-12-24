@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   /**
    * Le problème, dit comme le fondateur le vit : son téléphone à 2 h 47.
    *
@@ -52,6 +53,7 @@
       logsChannel: 'staff-logs',
       fonda: '@Fonda',
       lockDate: 'samedi 13 juin',
+      torch: 'Lampe torche',
       focus: 'Sommeil',
       sceneChaos: 'Scène fictive : l’écran verrouillé d’un fondateur à 2 h 47, sans Kotbo.',
       sceneCalm: 'Scène fictive : le même écran, avec Kotbo.',
@@ -112,6 +114,7 @@
       logsChannel: 'staff-logs',
       fonda: '@Owner',
       lockDate: 'Saturday, June 13',
+      torch: 'Flashlight',
       focus: 'Sleep',
       sceneChaos: 'Fictional scene: a server owner’s lock screen at 2:47 a.m., without Kotbo.',
       sceneCalm: 'Fictional scene: the same screen, with Kotbo.',
@@ -164,6 +167,8 @@
   const HIDDEN_COUNT = 37;
 
   let calm = $state(false);
+  // Clin d'œil : la lampe de l'écran verrouillé éclaire la page autour du téléphone.
+  let torch = $state(false);
   let mobileView = $state<'phone' | 'chat'>('phone');
   // Combien de notifications de la nuit sont arrivées. Elles arrivent de la
   // plus ancienne à la plus récente, la plus récente en haut.
@@ -337,12 +342,14 @@
     </div>
 
     <div
-      use:swipe={{ onNext: () => setMobileView('chat') }}
+      {@attach fromAction(swipe, () => ({ onNext: () => setMobileView('chat') }))}
       class="touch-pan-y mx-auto w-full max-w-[20rem] sm:max-w-[22.5rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:self-center {mobileView === 'phone' ? (viewSwitched ? 'block night-slide-prev' : 'block') : 'hidden'}"
     >
       <!-- Le téléphone : une scène, annoncée comme telle avant son contenu. -->
-      <figure bind:this={phone} aria-labelledby="night-scene" class="relative">
+      <figure bind:this={phone} aria-labelledby="night-scene" class="relative select-none [-webkit-touch-callout:none]">
         <figcaption id="night-scene" class="sr-only">{calm ? t.sceneCalm : t.sceneChaos}</figcaption>
+
+        <div aria-hidden="true" class="halo pointer-events-none absolute -inset-x-32 -inset-y-24 transition-opacity duration-500 {torch ? 'opacity-100' : 'opacity-0'}"></div>
 
         <!-- Les boutons de la tranche. -->
         <span aria-hidden="true" class="absolute -left-[3px] top-[18%] h-7 w-[3px] rounded-l bg-[#3a3a40]"></span>
@@ -350,7 +357,7 @@
         <span aria-hidden="true" class="absolute -left-[3px] top-[34%] h-12 w-[3px] rounded-l bg-[#3a3a40]"></span>
         <span aria-hidden="true" class="absolute -right-[3px] top-[28%] h-16 w-[3px] rounded-r bg-[#3a3a40]"></span>
 
-          <div bind:this={frame} class="rounded-[3.4rem] bg-gradient-to-b from-[#4a4a50] via-[#2a2a2e] to-[#3a3a3f] p-[3px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
+          <div bind:this={frame} class="relative rounded-[3.4rem] bg-gradient-to-b from-[#4a4a50] via-[#2a2a2e] to-[#3a3a3f] p-[3px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
             <div class="stay-dark rounded-[3.25rem] bg-black p-[10px]">
               <div class="screen relative aspect-[9/19.5] overflow-hidden rounded-[2.6rem] text-ink">
                 <!-- Fonds d'écran : la nuit rouge, puis la nuit calme. -->
@@ -417,11 +424,11 @@
                   </div>
 
                   <!-- Lampe, appareil photo, barre d'accueil. -->
-                  <div aria-hidden="true" class="flex shrink-0 items-center justify-between px-10 pb-2 pt-1">
-                    <span class="grid h-11 w-11 place-items-center rounded-full bg-white/12 backdrop-blur-md">
-                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-white"><path d="M8 2h8v4l-2 3v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9L8 6V2Zm4 9.5a1 1 0 0 0-1 1v1.5a1 1 0 0 0 2 0v-1.5a1 1 0 0 0-1-1Z" /></svg>
-                    </span>
-                    <span class="grid h-11 w-11 place-items-center rounded-full bg-white/12 backdrop-blur-md">
+                  <div class="flex shrink-0 items-center justify-between px-10 pb-2 pt-1">
+                    <button type="button" aria-label={t.torch} aria-pressed={torch} onclick={() => (torch = !torch)} class="grid h-11 w-11 place-items-center rounded-full backdrop-blur-md transition-colors {torch ? 'bg-white' : 'bg-white/12'}">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 {torch ? 'fill-black' : 'fill-white'}"><path d="M8 2h8v4l-2 3v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9L8 6V2Zm4 9.5a1 1 0 0 0-1 1v1.5a1 1 0 0 0 2 0v-1.5a1 1 0 0 0-1-1Z" /></svg>
+                    </button>
+                    <span aria-hidden="true" class="grid h-11 w-11 place-items-center rounded-full bg-white/12 backdrop-blur-md">
                       <svg viewBox="0 0 24 24" class="h-5 w-5 fill-white"><path d="M9.2 4h5.6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.7l1.5-2ZM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /></svg>
                     </span>
                   </div>
@@ -435,7 +442,7 @@
 
     <!-- Le salon du staff, dans Discord : la même nuit, vue de l'intérieur. -->
     <div
-      use:swipe={{ onPrev: () => setMobileView('phone') }}
+      {@attach fromAction(swipe, () => ({ onPrev: () => setMobileView('phone') }))}
       class="touch-pan-y lg:col-start-1 lg:row-start-2 lg:block lg:self-start {mobileView === 'chat' ? (viewSwitched ? 'block night-slide-next' : 'block') : 'hidden'}"
     >
       <Surface class="max-w-xl overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
@@ -465,6 +472,9 @@
 </section>
 
 <style>
+  .halo {
+    background: radial-gradient(closest-side, rgb(255 236 190 / 0.85), rgb(255 226 160 / 0.42) 45%, rgb(255 220 150 / 0.14) 72%, transparent);
+  }
   .thumb {
     transition:
       transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
