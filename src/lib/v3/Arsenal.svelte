@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   /**
    * Les modules : cinq en action, puis le catalogue entier.
    *
@@ -310,7 +311,7 @@
         <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-glow">{t.clickHint}</p>
         <ul class="self-start space-y-1.5">
           {#each KEYS as key (key)}
-            {@const on = active === key}
+            {const on = $derived(active === key)}
             <li class="rounded-3xl border transition-all duration-200 {on ? 'border-line-2 bg-night-3/80 shadow-[var(--tf-shadow)]' : 'border-transparent hover:border-line hover:bg-night-3/40'}">
               <button
                 type="button"
@@ -345,7 +346,7 @@
       </div>
 
       <div class="hidden lg:block">
-        <div class="sticky top-24">
+        <div>
           {#key active}
             <div class="arsenal-in">{@render preview(active)}</div>
           {/key}
@@ -361,7 +362,7 @@
       <a href="{base}{locale === 'fr' ? '/fonctionnalites' : '/en/features'}" class="text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{t.all.hub}</a>
     </p>
   {:else}
-    {@const pages = LINKS[key].map((k) => ({ k, href: pageOf(k) })).filter((p) => p.href)}
+    {const pages = $derived(LINKS[key].map((k) => ({ k, href: pageOf(k) })).filter((p) => p.href))}
     {#if pages.length > 0}
       <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
         {#each pages as p (p.k)}
@@ -410,12 +411,12 @@
   {:else if key === 'giveaways'}
     <GiveawayPreview demo={giveawayDemo} />
   {:else if key === 'logs'}
-    {@const entry = t.logs.entries[log]}
+    {const entry = $derived(t.logs.entries[log])}
     <Surface class="overflow-hidden rounded-3xl">
       <DiscordChannelHeader name={t.logs.channel.replace(/^#\s*/, '')} />
       <div role="group" aria-label={t.logs.listLabel} class="flex flex-col gap-1">
         {#each LOG_KEYS as k (k)}
-          {@const on = log === k}
+          {const on = $derived(log === k)}
           <button
             type="button"
             aria-pressed={on}
@@ -429,7 +430,7 @@
       </div>
       {#key log}
         <div
-          use:swipe={{ onNext: () => stepLog(1), onPrev: () => stepLog(-1) }}
+          {@attach fromAction(swipe, () => ({ onNext: () => stepLog(1), onPrev: () => stepLog(-1) }))}
           class="arsenal-in touch-pan-y mt-4"
         >
           <Message author="Kotbo" bot avatar={KOTBO_AVATAR} time="02:31">
@@ -442,7 +443,7 @@
     <div>
       <div role="group" aria-label={t.all.catsLabel} class="flex flex-wrap gap-2">
         {#each CATALOG as cat (cat.key)}
-          {@const on = category === cat.key}
+          {const on = $derived(category === cat.key)}
           <button
             type="button"
             aria-pressed={on}
@@ -457,7 +458,7 @@
            noms restent lisibles par les moteurs. -->
       {#each CATALOG as cat (cat.key)}
         <div
-          use:swipe={{ onNext: () => stepCategory(1), onPrev: () => stepCategory(-1) }}
+          {@attach fromAction(swipe, () => ({ onNext: () => stepCategory(1), onPrev: () => stepCategory(-1) }))}
           class="arsenal-in touch-pan-y mt-6 rounded-3xl border border-[var(--tf-edge)] bg-night-3/40 p-5 shadow-[var(--tf-shadow)]"
           hidden={cat.key !== category}
         >
@@ -471,7 +472,7 @@
           </h3>
           <ul class="mt-4 flex flex-wrap gap-2">
             {#each cat.modules as mod (mod.key)}
-              {@const href = pageOf(mod.key, mod.name.fr)}
+              {const href = $derived(pageOf(mod.key, mod.name.fr))}
               <li>
                 {#if href}
                   <a {href} class="block rounded-full border border-glow/40 px-3 py-1 text-sm text-glow transition-colors hover:border-glow hover:bg-glow/10">{mod.name[locale]}</a>

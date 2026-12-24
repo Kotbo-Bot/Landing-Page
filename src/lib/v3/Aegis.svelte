@@ -63,7 +63,7 @@
         <li class="rounded-3xl border border-line bg-night-3 p-6 shadow-[var(--tf-shadow)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-line-2">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-2xl font-black text-ink">{model.name}</h3>
-            <span class="font-mono text-xs font-semibold text-ok">/{i === 0 ? 'analyze' : i === 1 ? 'emotion' : 'scan'}</span>
+            <span class="font-mono text-xs font-semibold text-ok">/{i === 0 ? 'analyze' : i === 1 ? 'emotion' : 'topic'}</span>
           </div>
           <p class="mt-3 text-mist text-pretty">{model.text}</p>
         </li>
