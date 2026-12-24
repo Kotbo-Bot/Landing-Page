@@ -19,6 +19,7 @@
     d'origine : aucun ticket de démo n'a de salon supprimé.
 -->
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { ActionRow, Button as DiscordButton, Markdown, MessageComponents } from '@arcscord/discord-ui-svelte';
   import Surface from '$lib/playground/discord/Surface.svelte';
   import Message from '$lib/playground/discord/Message.svelte';
@@ -68,7 +69,8 @@
       tabPerformance: 'Performance',
       tabTranscripts: 'Transcriptions',
       tabSatisfaction: 'Satisfaction',
-      tabMacros: 'Réponses types',
+      tabMacros: 'Réponses',
+      sideMember: 'Membre',
       tabBlacklist: 'Liste noire',
       tabConfig: 'Configuration',
       statusPending: 'En attente',
@@ -162,7 +164,8 @@
       tabPerformance: 'Performance',
       tabTranscripts: 'Transcripts',
       tabSatisfaction: 'Satisfaction',
-      tabMacros: 'Macros',
+      tabMacros: 'Replies',
+      sideMember: 'Member',
       tabBlacklist: 'Blocklist',
       tabConfig: 'Configuration',
       statusPending: 'Pending',
@@ -297,7 +300,7 @@
   let caseUserId = $state<string | null>(null);
 
   // Propriétés et renommage restent repliés par défaut, comme dans le dashboard.
-  let detailsOpen = $state(false);
+  let sideTab = $state<'ticket' | 'member'>('ticket');
 
   const toasts = createToasts();
 
@@ -712,7 +715,7 @@
               <p class="text-xs opacity-60 mt-1">{t.noSelectionDesc}</p>
             </div>
           {:else}
-            {@const detail = selectedTicketDetail}
+            {const detail = $derived(selectedTicketDetail)}
             <!-- En-tête : bornée en hauteur et défilante, pour que la
                  conversation garde toujours la plus grande part du panneau. -->
             <div class="shrink-0 max-h-[55%] overflow-y-auto px-4 py-3 border-b border-outline-variant/10 bg-surface-container/20">
@@ -726,7 +729,7 @@
                 {/if}
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <h3 class="text-base font-semibold text-on-surface truncate">@{detail.username || t.userFallback}</h3>
+                    <h3 class="text-base font-semibold text-on-surface truncate">{localize(detail).reason || `@${detail.username || t.userFallback}`}</h3>
                     <span class="px-2 py-0.5 rounded-full text-xs font-semibold border {getStatusColor(detail.status)}">
                       {getStatusLabel(detail.status)}
                     </span>
@@ -735,22 +738,8 @@
                         {detail.mode === 'DM' ? t.modeDm : t.modeThread}
                       </span>
                     {/if}
-                    <!-- Panneau replié : la priorité hors normale et les
-                         étiquettes restent lisibles sans le déplier. -->
-                    {#if !detailsOpen}
-                      {#if detail.priority && detail.priority !== 'NORMAL'}
-                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold border {PRIORITY_CHIP[detail.priority].tone}">
-                          {PRIORITY_CHIP[detail.priority].label}
-                        </span>
-                      {/if}
-                      {#each detail.tags.slice(0, 3) as tag (tag)}
-                        <span class="px-2 py-0.5 rounded-full text-xs bg-surface-container text-on-surface-variant">#{tagLabel(tag)}</span>
-                      {/each}
-                      {#if detail.tags.length > 3}
-                        <span class="text-xs text-on-surface-variant">+{detail.tags.length - 3}</span>
-                      {/if}
-                    {/if}
                   </div>
+                  <p class="truncate text-2xs text-on-surface-variant">@{detail.username}</p>
                   {#if detail.claimedByName}
                     <div class="flex items-center gap-1 text-2xs text-primary/80 font-bold">
                       {#if detail.claimedByAvatar}
@@ -760,17 +749,6 @@
                     </div>
                   {/if}
                 </div>
-                <button
-                  type="button"
-                  onclick={() => (detailsOpen = !detailsOpen)}
-                  aria-expanded={detailsOpen}
-                  aria-controls="ticket-details-panel"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 border transition-colors {detailsOpen ? 'bg-primary/10 text-primary border-primary/20' : 'text-on-surface-variant border-outline-variant/20 hover:bg-surface-container'}"
-                >
-                  <Papicon icon="sliders" size={12} />
-                  <span>{t.detailsToggle}</span>
-                  <Papicon icon={detailsOpen ? 'chevron-up' : 'chevron-down'} size={12} />
-                </button>
               </div>
 
               <!-- Demande en attente ou refusée : aucun salon n'existe, l'écran
@@ -892,31 +870,6 @@
                 </div>
               {/if}
 
-              {#if detailsOpen}
-                <div id="ticket-details-panel">
-                  <TicketProperties
-                    ticket={localize(detail)}
-                    {agents}
-                    {knownTags}
-                    {tagLabel}
-                    onpriority={setPriority}
-                    onassign={setAssignee}
-                    ontags={setTags}
-                  />
-
-                  {#if detail.channelId && detail.mode !== 'DM'}
-                    <div class="mt-3 flex gap-2 items-center">
-                      <FormInput type="text" bind:value={ticketRenameName} placeholder={t.renamePh} className="flex-1" />
-                      <button onclick={renameTicket} disabled={!ticketRenameName.trim()} title={!ticketRenameName.trim() ? t.fillField : undefined}
-                        class="px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-lg text-xs font-semibold hover:bg-primary hover:text-white transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center gap-1.5 shrink-0"
-                      >
-                        <Papicon icon="edit" size={12} />
-                        {t.renameBtn}
-                      </button>
-                    </div>
-                  {/if}
-                </div>
-              {/if}
             </div>
 
             <!-- Messages : seule zone qui défile, comme dans le dashboard. -->
@@ -1000,12 +953,43 @@
         <!-- Profil de l'auteur, comme le panneau de profil de Discord. -->
         {#if selectedTicketDetail?.userId}
           <aside class="flex flex-col bg-surface-container-low/40 border border-outline-variant/10 rounded-xl overflow-hidden h-full min-h-0" aria-label={t.authorProfile}>
-            <TicketMemberPanel
-              userId={selectedTicketDetail.userId}
-              summary={memberSummaries[selectedTicketDetail.userId] ?? null}
-              fallbackName={selectedTicketDetail.username}
-              onopencase={(id) => openMemberCase(id)}
-            />
+            <div class="shrink-0 p-3 border-b border-outline-variant/10">
+              <Tabs label={t.authorProfile} tabs={[{ id: 'ticket', label: 'Ticket' }, { id: 'member', label: t.sideMember }]} active={sideTab} onchange={(id) => (sideTab = id as typeof sideTab)} />
+            </div>
+            {#if sideTab === 'ticket'}
+              {const detail = $derived(selectedTicketDetail)}
+              <div class="flex-1 min-h-0 overflow-y-auto p-3">
+                <TicketProperties
+                  ticket={localize(detail)}
+                  {agents}
+                  {knownTags}
+                  {tagLabel}
+                  onpriority={setPriority}
+                  onassign={setAssignee}
+                  ontags={setTags}
+                />
+                {#if detail.channelId && detail.mode !== 'DM'}
+                  <div class="mt-3 flex flex-col gap-2">
+                    <FormInput type="text" bind:value={ticketRenameName} placeholder={t.renamePh} />
+                    <button onclick={renameTicket} disabled={!ticketRenameName.trim()} title={!ticketRenameName.trim() ? t.fillField : undefined}
+                      class="px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-lg text-xs font-semibold hover:bg-primary hover:text-white transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-1.5"
+                    >
+                      <Papicon icon="edit" size={12} />
+                      {t.renameBtn}
+                    </button>
+                  </div>
+                {/if}
+              </div>
+            {:else}
+              <div class="flex-1 min-h-0">
+                <TicketMemberPanel
+                  userId={selectedTicketDetail.userId}
+                  summary={memberSummaries[selectedTicketDetail.userId] ?? null}
+                  fallbackName={selectedTicketDetail.username}
+                  onopencase={(id) => openMemberCase(id)}
+                />
+              </div>
+            {/if}
           </aside>
         {:else}
           <div></div>
@@ -1038,7 +1022,7 @@
 
   <!-- Refus d'une demande en attente -->
   {#if showRejectModal}
-    <div class="contents" use:dialog={() => (showRejectModal = false)}>
+    <div class="contents" {@attach fromAction(dialog, () => (() => (showRejectModal = false)))}>
       <Modal bind:open={showRejectModal} title={t.rejectTitle} subtitle={t.rejectDesc} size="md">
         <label class="block">
           <span class="text-xs font-semibold text-on-surface-variant mb-2 block">{t.rejectReason}</span>
@@ -1054,7 +1038,7 @@
 
   <!-- Fermeture du ticket -->
   {#if showCloseModal}
-    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-close-title" use:dialog={() => (showCloseModal = false)}>
+    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-close-title" {@attach fromAction(dialog, () => (() => (showCloseModal = false)))}>
       <div class="bg-surface border border-outline-variant/30 rounded-xl w-full max-w-lg shadow-sm p-10 animate-in zoom-in-95 duration-300">
         <div class="flex items-center gap-4 mb-2 text-error">
           <Papicon icon="x-circle" size={36} />
@@ -1082,7 +1066,7 @@
 
   <!-- Suppression du ticket -->
   {#if showDeleteConfirmModal}
-    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-delete-title" use:dialog={() => (showDeleteConfirmModal = false)}>
+    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-delete-title" {@attach fromAction(dialog, () => (() => (showDeleteConfirmModal = false)))}>
       <div class="bg-surface border border-outline-variant/30 rounded-xl w-full max-w-md shadow-sm p-10 animate-in zoom-in-95 duration-300">
         <div class="flex items-center gap-4 mb-2 text-error">
           <Papicon icon="delete" size={36} />
@@ -1105,7 +1089,7 @@
 
   <!-- Verrou anti-suppression -->
   {#if showLockModal}
-    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-lock-title" use:dialog={() => (showLockModal = false)}>
+    <div class="absolute inset-0 z-100 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="ticket-lock-title" {@attach fromAction(dialog, () => (() => (showLockModal = false)))}>
       <div class="bg-surface border border-outline-variant/30 rounded-xl w-full max-w-md shadow-sm p-10 animate-in zoom-in-95 duration-300">
         <div class="flex items-center gap-4 mb-2 text-warning">
           <Papicon icon="lock" size={36} />
@@ -1149,15 +1133,15 @@
 
   <!-- Confirmation : recopie de `ConfirmModal.svelte` (le `confirmDialog` du dashboard). -->
   {#if confirmState}
-    {@const request = confirmState}
-    {@const tone = CONFIRM_VARIANTS[request.variant ?? 'default']}
+    {const request = $derived(confirmState)}
+    {const tone = $derived(CONFIRM_VARIANTS[request.variant ?? 'default'])}
     <div
       class="confirm-modal absolute inset-0 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ticket-confirm-title"
       aria-describedby={request.description ? 'ticket-confirm-description' : undefined}
-      use:dialog={() => answer(false)}
+      {@attach fromAction(dialog, () => (() => answer(false)))}
     >
       <button type="button" tabindex="-1" aria-label={t.cancel} class="absolute inset-0 bg-black/40 animate-in fade-in duration-150 cursor-default" onclick={() => answer(false)}></button>
       <div class="confirm-modal__panel relative z-10 w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg p-5 space-y-5 animate-in fade-in slide-up duration-150">

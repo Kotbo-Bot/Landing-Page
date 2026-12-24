@@ -218,7 +218,7 @@
       </div>
     {:else}
       {#each tickets as ticket (ticket.id)}
-        {@const badge = slaBadge(ticket)}
+        {const badge = $derived(slaBadge(ticket))}
         <button
           type="button"
           id={`inbox-row-${ticket.id}`}
@@ -227,40 +227,20 @@
           class="inbox-row {selectedId === ticket.id ? 'inbox-row--active' : ''}"
           onclick={() => onselect(ticket.id)}
         >
-          <span class="inbox-row__priority {PRIORITY_BAR[ticket.priority] ?? 'bg-transparent'}" aria-hidden="true"></span>
-          {#if ticket.userAvatar}
-            <img src={ticket.userAvatar} alt="" class="w-8 h-8 rounded-lg object-cover shrink-0" />
-          {:else}
-            <span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-body-sm font-semibold text-on-surface-variant shrink-0">{ticket.username?.charAt(0).toUpperCase() || '?'}</span>
-          {/if}
+          <span class="relative shrink-0">
+            {#if ticket.userAvatar}
+              <img src={ticket.userAvatar} alt="" class="w-9 h-9 rounded-full object-cover" />
+            {:else}
+              <span class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-body-sm font-semibold text-on-surface-variant">{ticket.username?.charAt(0).toUpperCase() || '?'}</span>
+            {/if}
+            <span class="inbox-dot {ticket.status === 'OPEN' ? 'bg-success' : ticket.status === 'CLAIMED' ? 'bg-warning' : 'bg-on-surface-variant'}" title={statusLabel(ticket.status)}></span>
+          </span>
           <span class="min-w-0 flex-1">
             <span class="flex items-baseline justify-between gap-2">
-              <span class="text-body-sm font-semibold text-on-surface truncate">
-                {#if ticket.waitingOn === 'staff'}<span class="inbox-dot" title={t.waitingStaff}></span>{/if}
-                @{ticket.username}
-              </span>
-              <span class="text-2xs text-on-surface-variant shrink-0 tabular-nums" title={new Date(ticket.createdAt).toLocaleString()}>{ago(ticket.lastMemberMessageAt ?? ticket.createdAt)}</span>
+              <span class="text-body-sm font-semibold text-on-surface truncate">@{ticket.username}</span>
+              <span class="text-2xs shrink-0 tabular-nums {badge?.tone.includes('error') ? 'text-error font-semibold' : 'text-on-surface-variant'}" title={new Date(ticket.createdAt).toLocaleString()}>{ago(ticket.lastMemberMessageAt ?? ticket.createdAt)}</span>
             </span>
-            <span class="block text-2xs text-on-surface-variant truncate mt-0.5">
-              {#if ticket.ticketTypeLabel}<span class="text-on-surface">{ticket.ticketTypeLabel}</span> · {/if}{ticket.reason}
-            </span>
-            <span class="flex flex-wrap items-center gap-1 mt-1.5">
-              {#if ticket.status !== 'OPEN' && ticket.status !== 'CLAIMED'}
-                <span class="inbox-chip bg-surface-container text-on-surface-variant">{statusLabel(ticket.status)}</span>
-              {/if}
-              {#if ticket.priority === 'URGENT' || ticket.priority === 'HIGH'}
-                <span class="inbox-chip {ticket.priority === 'URGENT' ? 'bg-error/10 text-error' : 'bg-warning/10 text-warning'}">{ticket.priority === 'URGENT' ? t.priorityUrgent : t.priorityHigh}</span>
-              {/if}
-              {#if badge}<span class="inbox-chip {badge.tone}">{badge.label}</span>{/if}
-              {#if ticket.waitingOn === 'member'}<span class="inbox-chip bg-surface-container text-on-surface-variant">{t.waitingMember}</span>{/if}
-              {#each ticket.tags.slice(0, 3) as tag (tag)}<span class="inbox-chip bg-surface-container text-on-surface-variant">#{tagLabel(tag)}</span>{/each}
-              {#if ticket.claimedByName}
-                <span class="ml-auto flex items-center gap-1 text-2xs text-on-surface-variant" title={t.assignedTo(ticket.claimedByName)}>
-                  {#if ticket.claimedByAvatar}<img src={ticket.claimedByAvatar} alt="" class="w-4 h-4 rounded-full" />{:else}<Papicon icon="user" size={11} />{/if}
-                  <span class="truncate max-w-[6rem]">{ticket.claimedByName}</span>
-                </span>
-              {/if}
-            </span>
+            <span class="block text-body-sm text-on-surface-variant truncate">{ticket.reason || ticket.ticketTypeLabel}</span>
           </span>
         </button>
       {/each}
@@ -293,29 +273,13 @@
     border-color: color-mix(in srgb, var(--primary-color) 45%, transparent);
     background: color-mix(in srgb, var(--primary-color) 7%, transparent);
   }
-  .inbox-row__priority {
-    position: absolute;
-    left: 0.3rem;
-    top: 0.7rem;
-    bottom: 0.7rem;
-    width: 3px;
-    border-radius: 999px;
-  }
-  .inbox-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.05rem 0.45rem;
-    border-radius: 999px;
-    font-size: 0.6875rem;
-    line-height: 1.4;
-  }
   .inbox-dot {
-    display: inline-block;
-    width: 0.45rem;
-    height: 0.45rem;
-    margin-right: 0.3rem;
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 0.75rem;
+    height: 0.75rem;
     border-radius: 999px;
-    background: var(--primary-color);
-    vertical-align: middle;
+    border: 2px solid var(--surface-container-low);
   }
 </style>
