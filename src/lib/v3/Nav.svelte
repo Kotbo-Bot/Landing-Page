@@ -4,12 +4,13 @@
    *
    * Sur l'accueil (`home`), les liens mènent aux zones (leurs `id` viennent de
    * `channels.ts`), et celui de la zone qu'on lit s'allume au défilement, comme
-   * le salon ouvert dans Discord. Ailleurs, « Gestion du staff » et
-   * « Fonctionnalités » mènent à leurs articles (allumés quand on y est), les
+   * le salon ouvert dans Discord. Ailleurs, « Fonctionnalités »
+   * mène à ses articles (allumé quand on y est), les
    * autres liens aux zones de l'accueil. « Blog » n'a pas de zone : il mène
    * partout au blog. À droite : la langue, le thème et le
    * bouton du dashboard, pour qui a déjà Kotbo ; l'invitation reste dans les
    * zones de la page et dans la barre du bas sur téléphone.
+   * Au défilement, la barre nue se resserre en pastille flottante.
    * Sur téléphone, tout passe dans un panneau sous la barre.
    */
   import { base } from '$app/paths';
@@ -18,7 +19,7 @@
   import { onMount } from 'svelte';
   import { fade, fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { BLOG_ROUTE, FEATURES_ROUTE, homeOf, pairOf, routePath, STAFF_ROUTE } from '$lib/i18n/routes';
+  import { BLOG_ROUTE, FEATURES_ROUTE, homeOf, pairOf, routePath } from '$lib/i18n/routes';
   import { DASHBOARD_URL, DISCORD_URL } from '$lib/product';
   import { CHANNELS, type ChannelId } from './channels';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -28,12 +29,10 @@
       home: 'Kotbo, accueil',
       nav: 'Navigation principale',
       sections: [
-        { id: 'qg', label: 'Gestion du staff' },
         { id: 'addition', label: 'Comparatif' },
         { id: 'modules', label: 'Fonctionnalités' },
         { id: 'ia', label: 'Intégration IA' },
         { id: 'prix', label: 'Tarifs' },
-        { id: 'faq', label: 'FAQ' },
         { id: 'docs', label: 'Documentation' },
         { id: 'blog', label: 'Blog' },
       ],
@@ -50,12 +49,10 @@
       home: 'Kotbo, home',
       nav: 'Main navigation',
       sections: [
-        { id: 'qg', label: 'Staff management' },
         { id: 'addition', label: 'Comparison' },
         { id: 'modules', label: 'Features' },
         { id: 'ia', label: 'AI integration' },
         { id: 'prix', label: 'Pricing' },
-        { id: 'faq', label: 'FAQ' },
         { id: 'docs', label: 'Docs' },
         { id: 'blog', label: 'Blog' },
       ],
@@ -79,7 +76,7 @@
   const pair = $derived(pairOf(path));
 
   /** Hors de l'accueil, les zones qui ont leur page y mènent. */
-  const PAGES: Partial<Record<string, Record<'fr' | 'en', string>>> = { qg: STAFF_ROUTE, modules: FEATURES_ROUTE, blog: BLOG_ROUTE };
+  const PAGES: Partial<Record<string, Record<'fr' | 'en', string>>> = { modules: FEATURES_ROUTE, blog: BLOG_ROUTE };
   function hrefOf(id: string): string {
     if (id === 'docs') return locale === 'fr' ? '/docs/' : '/docs/en/';
     if (home && id !== 'blog') return `#${id}`;
@@ -112,9 +109,9 @@
           const el = document.getElementById(id);
           if (el && el.getBoundingClientRect().top <= 130) found = id;
         }
-        // Passé le bas de la FAQ (appel final, pied de page), plus rien d'allumé.
+        // À partir de la FAQ (absente du sommaire), plus rien d'allumé.
         const faq = document.getElementById('faq');
-        if (faq && faq.getBoundingClientRect().bottom < 130) found = null;
+        if (faq && faq.getBoundingClientRect().top <= 130) found = null;
         current = found;
 
         let ch: ChannelId = 'bienvenue';
@@ -145,10 +142,13 @@
   });
 
   let open = $state(false);
+  let scrollY = $state(0);
+  const floating = $derived(scrollY > 12 || open);
   let menuButton = $state<HTMLButtonElement | null>(null);
 </script>
 
 <svelte:window
+  bind:scrollY
   onkeydown={(e) => {
     if (e.key !== 'Escape' || !open) return;
     open = false;
@@ -156,8 +156,10 @@
   }}
 />
 
-<header class="sticky top-0 z-50 border-b border-line bg-night/90 backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
+<header class="sticky top-0 z-50 px-2 sm:px-3">
+  <!-- La pastille garde les hauteurs d'avant (56 / 64 / 100 px avec les salons) : les titres collants s'y calent. -->
+  <div class="bar mx-auto my-1 border {floating ? 'max-w-6xl rounded-3xl border-line bg-night/85 shadow-[var(--tf-shadow)] backdrop-blur-md' : 'max-w-7xl rounded-3xl border-transparent'}">
+  <div class="flex h-[46px] items-center justify-between gap-4 pl-3 pr-1 sm:h-[54px] sm:pl-4 sm:pr-2">
     <a href="{base}{locale === 'fr' ? '/' : '/en'}" aria-label={t.home} class="flex shrink-0 items-center gap-2.5 rounded-xl">
       <img src="{base}/favicon.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-xl" />
       <span class="font-display text-xl font-extrabold tracking-tight text-ink">Kotbo</span>
@@ -166,7 +168,7 @@
     <nav aria-label={t.nav} class="hidden lg:block">
       <ul class="flex items-center gap-1 text-sm font-medium text-fog">
         {#each t.sections as link (link.id)}
-          {@const on = isCurrent(link.id)}
+          {const on = $derived(isCurrent(link.id))}
           <li>
             <a
               href={hrefOf(link.id)}
@@ -242,7 +244,7 @@
     <nav aria-label={t.channelsLabel} transition:fly={{ y: -8, duration: 160 }} class="border-t border-line/70 lg:hidden">
       <ul bind:this={stripEl} class="no-scrollbar flex h-11 items-center gap-1.5 overflow-x-auto px-3">
         {#each allChannels as ch (ch.id)}
-          {@const on = activeChannel === ch.id}
+          {const on = $derived(activeChannel === ch.id)}
           <li data-ch={ch.id} class="shrink-0">
             <a
               href="#{ch.id}"
@@ -258,6 +260,7 @@
       </ul>
     </nav>
   {/if}
+  </div>
 
   {#if open}
     <button
@@ -275,7 +278,7 @@
     >
       <ul class="flex flex-col text-base font-semibold text-ink">
         {#each t.sections as link (link.id)}
-          {@const on = isCurrent(link.id)}
+          {const on = $derived(isCurrent(link.id))}
           <li>
             <a
               href={hrefOf(link.id)}
@@ -304,3 +307,18 @@
     </nav>
   {/if}
 </header>
+
+<style>
+  .bar {
+    transition:
+      max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.4s,
+      border-color 0.4s,
+      box-shadow 0.4s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
+</style>
