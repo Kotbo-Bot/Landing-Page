@@ -17,25 +17,25 @@
 		"gen": "wrangler types"
 	},
 	"devDependencies": {
-		"@fontsource/inter": "^5.3.0",
+		"@fontsource/inter": "^5.3.2",
 		"@fontsource/jetbrains-mono": "5.2.8",
 		"@fontsource/outfit": "5.2.8",
-		"@fontsource/sn-pro": "^5.3.0",
-		"@lucide/svelte": "^1.41.0",
-		"@sveltejs/adapter-cloudflare": "^7.2.9",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.70.3",
-		"@sveltejs/vite-plugin-svelte": "^7.3.0",
-		"@tailwindcss/vite": "^4.3.3",
-		"@types/node": "^25.9.5",
-		"svelte": "^5.57.0",
-		"svelte-check": "^4.7.6",
-		"tailwindcss": "^4.3.3",
+		"@fontsource/sn-pro": "^5.3.1",
+		"@lucide/svelte": "^1.96.0",
+		"@sveltejs/adapter-cloudflare": "^7.2.10",
+		"@sveltejs/adapter-static": "^3.0.11",
+		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^25.9.13",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"vite": "^8.2.2",
-		"wrangler": "^4.129.0"
+		"vite": "^8.4.6",
+		"wrangler": "^4.177.0"
 	},
 	"dependencies": {
-		"@arcscord/discord-ui-svelte": "^0.1.0"
+		"@arcscord/discord-ui-svelte": "^0.1.1"
 	}
 }
