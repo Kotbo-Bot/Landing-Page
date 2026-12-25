@@ -110,7 +110,7 @@ const TEXT = {
     about: 'À propos',
     aboutName: 'À propos de Kotbo, son équipe et son hébergement européen',
     aboutDescription:
-      'Kotbo est conçu en France par Elouan Passereau (Klaynight) et Nathan Rontey, hébergé dans l’Union européenne, conforme au RGPD et sans aucun traceur.',
+      'Kotbo est conçu en France par Elouan Passereau (Klaynight), Nathan Rontey et Victor Godart, hébergé dans l’Union européenne, conforme au RGPD et sans aucun traceur.',
     videoName: 'Kotbo en 20 secondes : bot Discord et dashboard',
     videoDescription:
       'Présentation vidéo du bot Discord français Kotbo et de son dashboard web : modération, tickets, niveaux, gestion du staff et serveur MCP.',
@@ -154,7 +154,7 @@ const TEXT = {
     about: 'About',
     aboutName: 'About Kotbo, the team and European hosting',
     aboutDescription:
-      'Kotbo is built in France by Elouan Passereau (Klaynight) and Nathan Rontey, hosted in the European Union, GDPR compliant with zero site trackers.',
+      'Kotbo is built in France by Elouan Passereau (Klaynight), Nathan Rontey and Victor Godart, hosted in the European Union, GDPR compliant with zero site trackers.',
     videoName: 'Kotbo in 20 seconds: Discord bot and web dashboard',
     videoDescription:
       'Short overview of the Kotbo Discord bot and web dashboard: moderation, tickets, levels, staff management and MCP server.',
@@ -177,6 +177,7 @@ function organization(locale) {
     founder: [
       { '@type': 'Person', name: 'Elouan Passereau', alternateName: 'Klaynight', url: 'https://klaynight.fr/' },
       { '@type': 'Person', name: 'Nathan Rontey', url: 'https://nathaan.me/' },
+      { '@type': 'Person', name: 'Victor Godart', jobTitle: 'Lead developer' },
     ],
     sameAs: [
       'https://top.gg/bot/1481651387317354598',
