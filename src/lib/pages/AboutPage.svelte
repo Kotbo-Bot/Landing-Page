@@ -14,14 +14,16 @@
     fr: {
       title: 'À propos de Kotbo : équipe, hébergement UE et principes | Kotbo',
       description:
-        'Découvre qui développe Kotbo : conçu en France par Elouan Passereau (Klaynight) et Nathan Rontey, hébergé en Union européenne, conforme RGPD et sans traceur.',
+        'Découvre qui développe Kotbo : conçu en France par Elouan Passereau (Klaynight), Nathan Rontey et Victor Godart, hébergé en Union européenne, conforme RGPD et sans traceur.',
       forum: 'a-propos',
       topic: 'l’équipe, l’hébergement européen et nos choix techniques',
       h1: 'À propos de Kotbo',
       lead: `Kotbo est un bot Discord français et un dashboard web de ${MODULE_COUNT} modules, conçu pour permettre aux fondateurs et aux équipes de modération de gérer leur communauté sans empiler cinq abonnements.`,
       teamTitle: 'L’équipe derrière Kotbo',
       teamBody:
-        'Kotbo est conçu et développé en France par Elouan Passereau (Klaynight) et Nathan Rontey, exploité par Nathan Rontey EI (Bordeaux, France). Le support sur Discord est assuré directement par ceux qui écrivent le code.',
+        'Kotbo est conçu et développé en France par Elouan Passereau (Klaynight), Nathan Rontey et Victor Godart, exploité par Nathan Rontey EI (Bordeaux, France). Le support sur Discord est assuré directement par ceux qui écrivent le code.',
+      founderRole: 'Co-fondateur',
+      leadDevRole: 'Lead dev et co-fondateur',
       principlesTitle: 'Nos engagements produit',
       principles: [
         {
@@ -57,14 +59,16 @@
     en: {
       title: 'About Kotbo: team, EU hosting and product principles | Kotbo',
       description:
-        'Meet the team behind Kotbo: built in France by Elouan Passereau (Klaynight) and Nathan Rontey, hosted in the European Union, GDPR compliant with zero site trackers.',
+        'Meet the team behind Kotbo: built in France by Elouan Passereau (Klaynight), Nathan Rontey and Victor Godart, hosted in the European Union, GDPR compliant with zero site trackers.',
       forum: 'about',
       topic: 'the team, European hosting and product principles',
       h1: 'About Kotbo',
       lead: `Kotbo is a French-built Discord bot and ${MODULE_COUNT}-module web dashboard designed for community owners and moderation teams who want one reliable tool instead of five separate subscriptions.`,
       teamTitle: 'The team behind Kotbo',
       teamBody:
-        'Kotbo is designed and built in France by Elouan Passereau (Klaynight) and Nathan Rontey, operated by Nathan Rontey EI (Bordeaux, France). Support on our Discord server is handled directly by the developers.',
+        'Kotbo is designed and built in France by Elouan Passereau (Klaynight), Nathan Rontey and Victor Godart, operated by Nathan Rontey EI (Bordeaux, France). Support on our Discord server is handled directly by the developers.',
+      founderRole: 'Co-founder',
+      leadDevRole: 'Lead developer and co-founder',
       principlesTitle: 'Our product commitments',
       principles: [
         {
@@ -123,14 +127,20 @@
         <section aria-labelledby="team-title">
           <h2 id="team-title" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.teamTitle}</h2>
           <p class="mt-4 text-lg leading-relaxed text-mist">{t.teamBody}</p>
-          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
             <div class="tf-card p-5">
               <p class="font-display text-lg font-bold text-ink">Elouan Passereau (Klaynight)</p>
+              <p class="mt-0.5 text-sm text-fog">{t.founderRole}</p>
               <a href="https://klaynight.fr/" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-sm font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">klaynight.fr</a>
             </div>
             <div class="tf-card p-5">
               <p class="font-display text-lg font-bold text-ink">Nathan Rontey</p>
+              <p class="mt-0.5 text-sm text-fog">{t.founderRole}</p>
               <a href="https://nathaan.me/" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-sm font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">nathaan.me</a>
+            </div>
+            <div class="tf-card p-5">
+              <p class="font-display text-lg font-bold text-ink">Victor Godart</p>
+              <p class="mt-0.5 text-sm text-fog">{t.leadDevRole}</p>
             </div>
           </div>
         </section>
