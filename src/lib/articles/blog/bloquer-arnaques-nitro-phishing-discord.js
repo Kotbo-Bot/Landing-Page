@@ -11,7 +11,7 @@ export default {
       title: 'Arnaques Discord : bloquer faux Nitro et phishing',
       h1: 'Bloquer les faux Nitro et le phishing sur ton serveur Discord',
       description:
-        'Bloquer les liens d’arnaque sur Discord : faux Nitro, phishing, domaines jumeaux, QR codes et captures d’écran piégées. Le filtre anti-arnaque de Kotbo, commande par commande.',
+        'Bloquer les arnaques sur Discord : faux Nitro, phishing, domaines jumeaux, QR codes et captures piégées. Le filtre de Kotbo, commande par commande.',
       lead: 'Faux cadeau Nitro, faux concours Steam, lien qui ressemble à discord.com sans en être : les arnaques tournent en boucle sur Discord, souvent postées par des comptes piratés. Une liste de mots bannis ne les arrête pas. Voici comment les filtrer avec Kotbo, du lien à l’image',
       sections: [
         {

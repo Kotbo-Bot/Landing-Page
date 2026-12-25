@@ -11,7 +11,7 @@ export default {
       title: 'Jeux Discord pour salon : comptage, chaîne de mots et plus',
       h1: 'Jeux de salon Discord : comptage, chaîne de mots, rébus et autres',
       description:
-        'Jeux de salon Discord : comment lancer un salon de comptage, une chaîne de mots, un rébus emoji, un nombre mystère ou Ni oui ni non avec Kotbo, sans rien modérer à la main.',
+        'Lancer un salon de comptage, une chaîne de mots, un rébus emoji, un nombre mystère ou Ni oui ni non avec Kotbo, sans rien modérer à la main.',
       lead: 'Un salon de jeu, c’est un salon où une règle simple fait vivre la conversation : compter, enchaîner des mots, deviner un nombre. Les membres s’y croisent sans effort, et le salon se régule seul. Discord ne vérifie pas les règles d’un jeu, c’est le rôle d’un bot. Dans Kotbo, ces jeux sont regroupés dans le module Salons fun, et chacun a son salon',
       sections: [
         {

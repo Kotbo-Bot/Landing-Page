@@ -69,6 +69,8 @@
 
   const t = $derived(TEXT[getLocale()]);
   const url = $derived(`${SITE_URL}${path}`);
+  /** Au-delà de 60 caractères, Google tronque : la marque saute la première. */
+  const shown = $derived(title.length > 60 ? title.replace(/ [|·] (Blog Kotbo|Kotbo blog|Kotbo)$/, '') : title);
   /** Une page bilingue annonce ses deux URL ; le français sert de défaut. */
   const pair = $derived(pairOf(path));
   const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_US' };
@@ -77,7 +79,7 @@
 </script>
 
 <svelte:head>
-  <title>{title}</title>
+  <title>{shown}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={robots} />
   <link rel="canonical" href={url} />
@@ -104,7 +106,7 @@
   <meta property="og:locale" content={ogLocale} />
   <meta property="og:locale:alternate" content={ogAlternate} />
   <meta property="og:url" content={url} />
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={shown} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={IMAGE} />
   <meta property="og:image:secure_url" content={IMAGE} />
@@ -114,7 +116,7 @@
   <meta property="og:image:alt" content={t.imageAlt} />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
+  <meta name="twitter:title" content={shown} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={IMAGE} />
   <meta name="twitter:image:alt" content={t.imageAlt} />

@@ -8,7 +8,7 @@
     fr: {
       title: "Conditions Générales d'Utilisation",
       subtitle: 'Dernière mise à jour : 22 novembre 2026 · Bot Discord Kotbo et Dashboard associé',
-      metaDescription: "Conditions générales d'utilisation du bot Discord Kotbo et de son dashboard : accès, obligations, usages interdits, disponibilité, responsabilité et droit applicable.",
+      metaDescription: "Conditions d’utilisation du bot Discord Kotbo et de son dashboard : accès, obligations, usages interdits, responsabilité et droit applicable.",
       sections: {
         objet: 'Objet & éditeur',
         acces: 'Accès & âge minimal',

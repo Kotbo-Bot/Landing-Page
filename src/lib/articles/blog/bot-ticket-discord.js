@@ -11,7 +11,7 @@ export default {
       title: 'Bot ticket Discord : créer un système de tickets de support',
       h1: 'Bot ticket Discord : un système de tickets de support complet',
       description:
-        'Bot ticket Discord : comment créer un système de tickets avec panneau, types de demandes, prise en charge par le staff, macros, transcription et sondage de satisfaction, avec Kotbo.',
+        'Créer un système de tickets Discord avec Kotbo : panneau, types de demandes, prise en charge par le staff, macros, transcription et sondage.',
       lead: 'Un système de tickets donne à chaque demande de ton serveur son propre espace privé : le membre clique sur un bouton, un salon s’ouvre, le staff répond, puis le ticket se ferme avec une transcription. Discord n’a rien de tel en natif, il faut un bot. Dans Kotbo, tout se règle sur la page Tickets du dashboard, et les actions courantes se font aussi avec /ticket depuis le salon du ticket',
       sections: [
         {

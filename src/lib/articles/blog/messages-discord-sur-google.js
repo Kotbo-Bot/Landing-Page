@@ -10,7 +10,7 @@ export default {
       title: 'Messages Discord sur Google : comment les retirer',
       h1: 'Tes messages Discord sur Google : ce qui change et comment le couper',
       description:
-        'Discord crée des pages web pour les serveurs découvrables et des messages publics pourront apparaître dans la recherche mi-décembre 2026. Réglages admin et membre pour le refuser.',
+        'Des messages publics Discord pourront apparaître dans la recherche Google mi-décembre 2026. Les réglages admin et membre pour le refuser.',
       lead: 'Depuis le 16 novembre 2026, chaque serveur découvrable a une page web. À partir de mi-décembre, des messages de ses salons publics pourront y apparaître et remonter dans les moteurs de recherche. Voici qui est concerné et les deux réglages à connaître',
       sections: [
         {

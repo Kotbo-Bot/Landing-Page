@@ -11,7 +11,7 @@ export default {
       title: 'AutoMod Discord : bloquer le spam, les insultes et les liens',
       h1: 'AutoMod Discord : filtrer spam, insultes, liens et mentions',
       description:
-        'AutoMod Discord : comment bloquer automatiquement le spam, les insultes, les invitations, les liens, les majuscules et les mentions de masse avec Kotbo, sanction par sanction.',
+        'Bloquer automatiquement le spam, les insultes, les invitations, les liens, les majuscules et les mentions de masse avec l’AutoMod de Kotbo.',
       lead: 'Un AutoMod surveille chaque message à la place de ton staff : il supprime le spam, les insultes, les liens douteux et les mentions de masse avant que quelqu’un les lise. Discord a quelques filtres natifs, mais limités. Dans Kotbo, la page Filtres du dashboard regroupe tous les réglages, et chaque filtre a sa propre sanction',
       sections: [
         {

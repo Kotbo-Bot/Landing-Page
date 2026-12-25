@@ -8,10 +8,10 @@ export default {
   series: 'community',
   text: {
     fr: {
-      title: 'Système de niveaux Discord : XP, rôles récompenses et classement',
+      title: 'Système de niveaux Discord : XP, récompenses et classement',
       h1: 'Système de niveaux Discord : donner de l’XP et récompenser les membres',
       description:
-        'Système de niveaux Discord : comment gagner de l’XP en écrivant et en vocal, régler la courbe, offrir des rôles récompenses, annoncer les niveaux et importer un ancien classement avec Kotbo.',
+        'Gagner de l’XP à l’écrit et en vocal, régler la courbe, offrir des rôles récompenses et importer un ancien classement avec Kotbo.',
       lead: 'Un système de niveaux donne de l’expérience aux membres qui discutent, et un niveau à chaque palier. Discord n’a pas de niveaux en natif, c’est le travail d’un bot. Dans Kotbo, c’est le module Niveaux : tu choisis un préréglage ou tu règles les gains un par un, tu offres des rôles à certains niveaux, et la commande /rank affiche la carte de chacun',
       sections: [
         {
@@ -108,7 +108,7 @@ export default {
       title: 'Discord leveling system: XP, reward roles and leaderboard',
       h1: 'Discord leveling system: give XP and reward your members',
       description:
-        'Discord leveling system: how members earn XP by chatting and in voice, how to tune the curve, hand out reward roles, announce level-ups and import an old leaderboard with Kotbo.',
+        'How members earn XP by chatting and in voice, how to tune the curve, hand out reward roles and import an old leaderboard with Kotbo.',
       lead: 'A leveling system gives experience to members who chat, and a level at each milestone. Discord has no levels built in, that’s a bot’s job. In Kotbo it’s the Levels module: you pick a preset or tune the gains one by one, hand out roles at certain levels, and the /rank command shows everyone’s card',
       sections: [
         {

@@ -8,10 +8,10 @@ export default {
   series: 'security',
   text: {
     fr: {
-      title: 'Modération IA Discord : filtrer toxicité et émotions avec AegisAI',
+      title: 'Modération IA Discord : filtrer la toxicité avec AegisAI',
       h1: 'Modération IA sur Discord : repérer insultes détournées, conflits et harcèlement avec AegisAI',
       description:
-        'Comment configurer la modération IA AegisAI sur Discord avec Kotbo : deux seuils de toxicité, file À vérifier, escalade, harcèlement ciblé et alertes de détresse.',
+        'Configurer la modération IA AegisAI avec Kotbo : deux seuils de toxicité, file À vérifier, escalade, harcèlement ciblé et alertes de détresse.',
       lead: 'Une liste de mots bannis bloque les insultes simples, mais elle rate les fautes volontaires et les phrases polies qui restent agressives. Dans Kotbo, le module AegisAI note chaque message de 0 à 100 sur la toxicité et lit l’émotion pour trancher les cas nets et soumettre les cas douteux à ton staff',
       sections: [
         {
@@ -72,7 +72,7 @@ export default {
       ],
     },
     en: {
-      title: 'Discord AI moderation: detect toxicity and emotion with AegisAI',
+      title: 'Discord AI moderation: detect toxicity with AegisAI',
       h1: 'AI moderation on Discord: catch disguised insults, conflicts and harassment with AegisAI',
       description:
         'How to set up AegisAI moderation on Discord with Kotbo: dual toxicity thresholds, human review queue, escalation, targeted harassment and distress alerts.',

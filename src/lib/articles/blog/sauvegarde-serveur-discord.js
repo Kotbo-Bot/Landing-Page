@@ -11,7 +11,7 @@ export default {
       title: 'Sauvegarde de serveur Discord : sauvegarder et restaurer',
       h1: 'Sauvegarde de serveur Discord : copier et restaurer salons, rôles et réglages',
       description:
-        'Sauvegarde de serveur Discord : comment sauvegarder les salons, les rôles, les emojis et la configuration, exporter en JSON et restaurer après un raid ou une erreur, avec Kotbo.',
+        'Sauvegarder les salons, rôles, emojis et la configuration d’un serveur Discord, exporter en JSON et restaurer après un raid avec Kotbo.',
       lead: 'Un serveur Discord se construit sur des mois : des dizaines de salons, des rôles, des permissions réglées au détail. Un raid, un admin qui dérape ou un mauvais clic suffisent à tout défaire, et Discord n’a pas de bouton pour revenir en arrière. Avec Kotbo, tu gardes une copie de ton serveur sur la page Sauvegardes du dashboard ou avec la commande /backup, et tu la restaures en cas de problème',
       sections: [
         {

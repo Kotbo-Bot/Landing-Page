@@ -13,9 +13,9 @@
 
   const TEXT = {
     fr: {
-      title: 'Comparatif des bots Discord : Kotbo vs MEE6, DraftBot, Dyno, Carl-bot | Kotbo',
+      title: 'Comparatif bots Discord : Kotbo, MEE6, DraftBot, Dyno | Kotbo',
       description:
-        'Comparatif détaillé des bots Discord : modération, anti-raid, doubles comptes, tickets, niveaux, gestion du staff et prix. Quand choisir Kotbo ou garder un autre bot.',
+        'Comparatif des bots Discord : modération, anti-raid, doubles comptes, tickets, niveaux, staff et prix. Quand choisir Kotbo ou garder un autre bot.',
       forum: 'comparatif',
       topic: 'Kotbo face aux autres bots Discord, ligne par ligne',
       h1: 'Comparatif des bots Discord : ce que tu as vraiment dans chacun',
@@ -35,7 +35,7 @@
       pricing: 'Voir les tarifs',
     },
     en: {
-      title: 'Discord bot comparison: Kotbo vs MEE6, DraftBot, Dyno, Carl-bot | Kotbo',
+      title: 'Discord bot comparison: Kotbo, MEE6, DraftBot, Dyno | Kotbo',
       description:
         'Detailed Discord bot comparison: moderation, anti-raid, alt detection, tickets, levels, staff management and pricing. When to pick Kotbo or keep another bot.',
       forum: 'compare',

@@ -11,7 +11,7 @@ export default {
       title: 'Salon de logs Discord : tout journaliser avec un bot',
       h1: 'Salon de logs Discord : garder une trace de ce qui se passe sur ton serveur',
       description:
-        'Salon de logs Discord : comment journaliser les messages supprimés ou modifiés, les arrivées, les bans, les vocaux et les rôles, et choisir un salon par événement avec Kotbo.',
+        'Journaliser les messages supprimés ou modifiés, les arrivées, les bans, les vocaux et les rôles, avec un salon par événement, grâce à Kotbo.',
       lead: 'Un salon de logs est un salon réservé au staff où un bot note tout ce qui se passe : un message supprimé, un membre banni, un rôle retiré, une connexion vocale. Discord garde un journal d’audit, mais il est court et incomplet. Dans Kotbo, la page Journaux du dashboard te laisse choisir quels événements sont publiés et dans quel salon, et garde l’historique consultable',
       sections: [
         {

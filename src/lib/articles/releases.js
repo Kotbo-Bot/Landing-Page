@@ -30,7 +30,7 @@ export const RELEASES = [
     text: {
       fr: {
         h1: 'Kotbo 10.3 : un support plus complet, des journaux refaits et un Studio',
-        description: 'Kotbo 10.3 : horaires et base de connaissances pour les tickets, journaux refaits, Studio d’emojis et de stickers, modération renforcée et L’Archipel, un jeu à explorer à plusieurs.',
+        description: 'Kotbo 10.3 : horaires et base de connaissances pour les tickets, journaux refaits, Studio d’emojis, modération renforcée et le jeu L’Archipel.',
         teaser: 'Kotbo 10.3 : tickets, journaux refaits et Studio',
         lead: 'Tes tickets gagnent des horaires, une base de connaissances et une aide par IA. Tes journaux se lisent enfin d’un coup d’œil, tu crées tes emojis depuis le dashboard, et ton serveur part explorer une mer',
         sections: [
@@ -102,7 +102,7 @@ export const RELEASES = [
       },
       en: {
         h1: 'Kotbo 10.3: a fuller help desk, rebuilt logs and a Studio',
-        description: 'Kotbo 10.3: support hours and a knowledge base for tickets, rebuilt logs, an emoji and sticker Studio, stronger moderation and The Archipelago, a game you explore together.',
+        description: 'Kotbo 10.3: support hours and a knowledge base for tickets, rebuilt logs, an emoji and sticker Studio, stronger moderation and The Archipelago game.',
         teaser: 'Kotbo 10.3: tickets, rebuilt logs and Studio',
         lead: 'Your tickets get support hours, a knowledge base and AI help. Your logs can finally be read at a glance, you make your emojis from the dashboard, and your server sets out to explore a sea',
         sections: [
@@ -183,7 +183,7 @@ export const RELEASES = [
       fr: {
         h1: 'Kotbo 9.6 : Kotbo devient gratuit, Shield protège ton serveur',
         description:
-          'Kotbo 9.6 : offre gratuite sans abonnement, une seule offre Plus, Shield, Jail et Kotbo Vision contre les raids et les arnaques, éditeur de site plein écran, planning façon Outlook, listes de suivi façon Jira, rôles à boutons refaits et tournois.',
+          'Kotbo 9.6 : offre gratuite, une seule offre Plus, Shield, Jail et Kotbo Vision contre raids et arnaques, éditeur de site, planning et tournois.',
         teaser: 'Kotbo 9.6 est là : le bot devient gratuit, Shield serre la sécurité pendant un raid et le planning passe façon Outlook',
         lead: 'La 9.6 rend Kotbo gratuit : la modération, la sécurité et les modules essentiels tournent sans abonnement. La protection change d’échelle avec Shield, Jail et Kotbo Vision. Le site de ton serveur reçoit un éditeur plein écran, et le staff un planning façon Outlook et des listes de suivi façon Jira',
         sections: [
@@ -338,7 +338,7 @@ export const RELEASES = [
       en: {
         h1: 'Kotbo 9.6: Kotbo goes free, Shield protects your server',
         description:
-          'Kotbo 9.6: a free plan with no subscription, a single Plus plan, Shield, Jail and Kotbo Vision against raids and scams, a full-screen site editor, an Outlook-style planner, Jira-style tracking lists, rebuilt button roles and tournaments.',
+          'Kotbo 9.6: a free plan, a single Plus plan, Shield, Jail and Kotbo Vision against raids and scams, a site editor, planner and rebuilt tournaments.',
         teaser: 'Kotbo 9.6 is out: the bot goes free, Shield tightens security during a raid and the planner goes Outlook-style',
         lead: '9.6 makes Kotbo free: moderation, security and the essential modules run without a subscription. Protection steps up with Shield, Jail and Kotbo Vision. Your server’s website gets a full-screen editor, and staff get an Outlook-style planner and Jira-style tracking lists',
         sections: [
@@ -501,7 +501,7 @@ export const RELEASES = [
       fr: {
         h1: 'Kotbo 9.5 : le site de ton serveur, AegisAI et le centre de support',
         description:
-          'Kotbo 9.5 : site communautaire et boutique, détection des insultes par l’IA AegisAI, tickets façon centre de support, fiche membre complète, simulateur d’AutoMod et Pulse refait.',
+          'Kotbo 9.5 : site communautaire et boutique, détection des insultes par AegisAI, tickets façon support, fiche membre et simulateur d’AutoMod.',
         teaser: 'Kotbo 9.5 est là : ton serveur a son site, AegisAI lit le ton des messages et les tickets passent en centre de support',
         lead: 'La 9.5 sort Kotbo de Discord : ton serveur peut publier son site, avec sa boutique. Côté modération, une IA lit le ton des messages et une règle d’AutoMod se teste avant d’être activée. Côté staff, les tickets deviennent un centre de support et chaque membre a sa fiche',
         sections: [
@@ -597,7 +597,7 @@ export const RELEASES = [
       en: {
         h1: 'Kotbo 9.5: your server’s website, AegisAI and the support desk',
         description:
-          'Kotbo 9.5: a community website and shop, insult detection by the AegisAI model, support-desk tickets, full member profiles, an AutoMod simulator and a rebuilt Pulse.',
+          'Kotbo 9.5: community website and shop, AegisAI insult detection, support-desk tickets, full member profiles, AutoMod simulator and a rebuilt Pulse.',
         teaser: 'Kotbo 9.5 is out: your server gets a website, AegisAI reads the tone of messages and tickets become a support desk',
         lead: '9.5 takes Kotbo beyond Discord: your server can publish its own website, with a shop. On the moderation side, an AI reads the tone of messages and an AutoMod rule can be tested before it goes live. For staff, tickets become a support desk and every member gets a profile page',
         sections: [
@@ -701,7 +701,7 @@ export const RELEASES = [
       fr: {
         h1: 'Kotbo 9.4 : la Tour, Analytics refait et des giveaways plus simples',
         description:
-          'Kotbo 9.4 : la Tour, un mode roguelite pour le RPG, une page Analytics refaite avec alertes et rapports, des giveaways sur un seul formulaire et une vingtaine de déclencheurs de workflows.',
+          'Kotbo 9.4 : la Tour, mode roguelite du RPG, Analytics refaite avec alertes et rapports, giveaways sur un formulaire et nouveaux déclencheurs.',
         lead: 'La 9.4 est la plus dense depuis la 9.0. Le RPG gagne un mode de fin de jeu, Analytics est refait de fond en comble, les giveaways tiennent sur un formulaire et l’accueil du dashboard montre ce qui attend le staff',
         sections: [
           {
@@ -762,7 +762,7 @@ export const RELEASES = [
       en: {
         h1: 'Kotbo 9.4: the Tower, a rebuilt Analytics and simpler giveaways',
         description:
-          'Kotbo 9.4: the Tower, a roguelite mode for the RPG, a rebuilt Analytics page with alerts and reports, giveaways on a single form and some twenty new workflow triggers.',
+          'Kotbo 9.4: the Tower roguelite for the RPG, a rebuilt Analytics page with alerts and reports, single-form giveaways and new workflow triggers.',
         lead: '9.4 is the densest release since 9.0. The RPG gets an endgame mode, Analytics is rebuilt from the ground up, giveaways fit on one form and the dashboard home shows what is waiting for staff',
         sections: [
           {
@@ -992,7 +992,7 @@ export const RELEASES = [
     text: {
       fr: {
         h1: 'Kotbo 9.2 : des modules qui s’éteignent vraiment, Prestige et Starlight',
-        description: 'Kotbo 9.2 : un module éteint retire ses commandes, Prestige remplace Ascend, Starlight met en avant les messages populaires et /privacy explique les données gardées.',
+        description: 'Kotbo 9.2 : un module éteint retire ses commandes, Prestige remplace Ascend, Starlight met en avant les messages populaires, /privacy arrive.',
         lead: 'La 9.2 fait qu’un module éteint disparaît pour de bon, et ajoute un classement compétitif et un starboard',
         sections: [
           {
@@ -1142,7 +1142,7 @@ export const RELEASES = [
     text: {
       fr: {
         h1: 'Kotbo 9.0 : bilingue, les nouveaux messages Discord et /protection',
-        description: 'Kotbo 9.0 : le bot en français et en anglais, les nouveaux messages Discord sur plus de 25 commandes, /protection, /audit et /report, les clans et les transcriptions par lien signé.',
+        description: 'Kotbo 9.0 : le bot en français et en anglais, nouveaux messages sur plus de 25 commandes, /protection, /audit, /report et transcriptions signées.',
         lead: 'La 9.0 est une refonte : Kotbo parle français et anglais, ses messages passent au nouveau format de Discord, et la sécurité et les clans arrivent',
         sections: [
           {
@@ -1160,7 +1160,7 @@ export const RELEASES = [
       },
       en: {
         h1: 'Kotbo 9.0: bilingual, the new Discord messages and /protection',
-        description: 'Kotbo 9.0: the bot in French and English, the new Discord messages on more than 25 commands, /protection, /audit and /report, clans and ticket transcripts behind signed links.',
+        description: 'Kotbo 9.0: the bot in French and English, new Discord messages on 25+ commands, /protection, /audit, /report, clans and signed ticket transcripts.',
         lead: '9.0 is a rebuild: Kotbo speaks French and English, its messages move to Discord’s new format, and security and clans arrive',
         sections: [
           {
@@ -1246,7 +1246,7 @@ export const RELEASES = [
     text: {
       fr: {
         h1: 'Kotbo 7.18 : niveaux, AutoMod, giveaways et suggestions',
-        description: 'Kotbo 7.18 : niveaux et XP vocale avec /rank, AutoMod anti-spam et anti-liens, giveaways sur bouton, suggestions votées, réponses automatiques et créateur d’embed.',
+        description: 'Kotbo 7.18 : niveaux et XP vocale avec /rank, AutoMod anti-spam et anti-liens, giveaways sur bouton, suggestions votées et créateur d’embed.',
         lead: 'La 7.18 pose une bonne partie des modules communautaires de Kotbo',
         sections: [
           {
@@ -1310,7 +1310,7 @@ export const RELEASES = [
     text: {
       fr: {
         h1: 'Kotbo 7.8 : logs par événement, recrutement et tickets en direct',
-        description: 'Kotbo 7.8 : logs réglables événement par événement, modération des pseudos, recrutement et démissions du staff, tickets synchronisés avec le dashboard et /transcript.',
+        description: 'Kotbo 7.8 : logs réglables par événement, modération des pseudos, recrutement et démissions du staff, tickets synchronisés et /transcript.',
         lead: 'La 7.8 installe la gestion du staff et des tickets, et passe le bot sur un socle plus solide',
         sections: [
           {

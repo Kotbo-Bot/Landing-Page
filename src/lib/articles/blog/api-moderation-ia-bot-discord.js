@@ -10,7 +10,7 @@ export default {
       title: 'API de modération IA pour bot Discord (toxicité et émotions)',
       h1: 'API de modération IA pour bot Discord : intégrer AegisAI en quelques lignes',
       description:
-        'Comment brancher son propre bot Discord sur l’API AegisAI by Kotbo : connexion Discord, clé API par MP, routes /analyze, /emotion et /scan, quotas et organisations.',
+        'Brancher ton bot Discord sur l’API AegisAI by Kotbo : connexion Discord, clé API par MP, routes /analyze, /emotion et /scan, quotas et organisations.',
       lead: 'Tu développes ton propre bot Discord ou une application communautaire et tu veux noter la toxicité et l’émotion des messages sans entraîner ni héberger un modèle ? L’API publique d’AegisAI by Kotbo répond en HTTP JSON avec une clé gratuite pendant la bêta',
       sections: [
         {
@@ -74,7 +74,7 @@ export default {
       title: 'AI moderation API for a Discord bot (toxicity and emotion)',
       h1: 'AI moderation API for your Discord bot: integrate AegisAI in a few lines',
       description:
-        'How to connect your own Discord bot to the AegisAI by Kotbo API: Discord login, DM key delivery, /analyze, /emotion and /scan endpoints, rate limits and organisations.',
+        'Connect your Discord bot to the AegisAI by Kotbo API: Discord login, DM key delivery, /analyze, /emotion and /scan endpoints and rate limits.',
       lead: 'Building your own Discord bot or community app and need toxicity and emotion scoring without hosting ML models yourself? The public AegisAI by Kotbo API answers over HTTP JSON with free API keys during the beta',
       sections: [
         {

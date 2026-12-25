@@ -30,7 +30,7 @@ export const TOOLS = [
         name: 'Générateur de timestamp Discord',
         title: 'Générateur de timestamp Discord (<t:...:R>) gratuit | Kotbo',
         description:
-          'Convertis une date et une heure en code timestamp Discord dynamique (<t:unix:R>, :F, :f, :D, :t) affiché automatiquement dans le fuseau horaire de chaque membre.',
+          'Convertis une date en code timestamp Discord (<t:unix:R>, :F, :f, :D, :t), affiché dans le fuseau horaire de chaque membre.',
         h1: 'Générateur de timestamp Discord',
         lead: 'Crée des dates dynamiques (<t:...:R>) qui s’affichent automatiquement dans l’heure locale de chaque membre, sans calcul de fuseau horaire.',
         tldr: 'Un timestamp Discord s’écrit sous la forme <t:SECONDES_UNIX:FORMAT>. Choisis ta date et ton heure ci-dessous, puis copie le format voulu (compte à rebours relatif :R, date complète :F ou heure courte :t) pour le coller dans n’importe quel message, annonce ou embed Discord.',
@@ -75,7 +75,7 @@ export const TOOLS = [
         name: 'Calculateur de permissions Discord',
         title: 'Calculateur de permissions Discord (Bitfield) gratuit | Kotbo',
         description:
-          'Calcule ou décode un entier de permissions Discord (bitfield 64 bits), génère un lien d’invitation OAuth2 de bot et évite de donner la permission Administrateur.',
+          'Calcule ou décode un entier de permissions Discord (64 bits), génère un lien d’invitation de bot et évite la permission Administrateur.',
         h1: 'Calculateur de permissions Discord',
         lead: 'Coche uniquement les droits nécessaires à un bot ou un rôle, décode un entier existant et génère une URL d’invitation OAuth2 propre.',
         tldr: 'Le calculateur additionne les bits officiels de l’API Discord (en BigInt 64 bits) pour produire l’entier de permissions exact sans accorder la permission Administrateur. Colle un nombre existant pour voir quelles cases il active, ou saisis un Client ID pour obtenir ton lien d’invitation.',

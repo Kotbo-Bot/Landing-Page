@@ -8,7 +8,7 @@
     fr: {
       title: 'Accord de sous-traitance des données',
       subtitle: 'Version 2.0 du 20 juillet 2026 · Article 28 du RGPD',
-      metaDescription: "Accord de sous-traitance (DPA, article 28 RGPD) applicable aux administrateurs utilisant Kotbo : obligations, sous-traitants, transferts, notification d'incident et mesures de sécurité.",
+      metaDescription: "DPA de Kotbo (article 28 RGPD) pour les administrateurs : obligations, sous-traitants, transferts, notification d’incident et sécurité.",
       sections: {
         parties: 'Parties & acceptation',
         objet: 'Objet et durée',

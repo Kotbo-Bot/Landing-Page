@@ -11,9 +11,9 @@
 
   const TEXT = {
     fr: {
-      title: 'Outils Discord gratuits en ligne : timestamp, permissions, embed, XP | Kotbo',
+      title: 'Outils Discord gratuits : timestamp, permissions, embed | Kotbo',
       description:
-        'Outils Discord gratuits sans compte ni inscription : générateur de timestamp dynamique (<t:...:R>), calculateur de permissions bitfield, créateur d’embed et courbe d’XP.',
+        'Outils Discord gratuits sans compte : générateur de timestamp (<t:...:R>), calculateur de permissions, créateur d’embed et courbe d’XP.',
       forum: 'outils',
       topic: 'utilitaires gratuits pour admins Discord, sans inscription',
       h1: 'Outils Discord gratuits, directement dans ton navigateur',

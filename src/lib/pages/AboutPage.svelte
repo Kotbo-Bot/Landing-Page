@@ -57,7 +57,7 @@
     en: {
       title: 'About Kotbo: team, EU hosting and product principles | Kotbo',
       description:
-        'Meet the team behind Kotbo: built in France by Elouan Passereau (Klaynight) and Nathan Rontey, hosted in the European Union, GDPR compliant with zero site trackers.',
+        'Meet the team behind Kotbo: built in France by Elouan Passereau (Klaynight) and Nathan Rontey, hosted in the EU, GDPR compliant, no site trackers.',
       forum: 'about',
       topic: 'the team, European hosting and product principles',
       h1: 'About Kotbo',

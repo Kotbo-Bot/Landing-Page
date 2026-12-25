@@ -1007,7 +1007,7 @@
   ]);
 </script>
 
-<Seo title="Politique de Confidentialité | Kotbo" description="Politique de confidentialité et protection des données personnelles du bot Discord Kotbo : données collectées, journalisation des messages, vérification de sécurité, durées de conservation et droits RGPD." path="/privacy" />
+<Seo title="Politique de Confidentialité | Kotbo" description="Politique de confidentialité du bot Discord Kotbo : données collectées, journalisation des messages, durées de conservation et droits RGPD." path="/privacy" />
 
 <LegalPageLayout
   title={t.title}

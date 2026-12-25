@@ -8,10 +8,10 @@ export default {
   series: 'growth',
   text: {
     fr: {
-      title: 'Formulaire Discord : candidature, inscription et sondage en ligne',
+      title: 'Formulaire Discord : candidature, inscription et sondage',
       h1: 'Formulaire Discord : créer un formulaire de candidature ou d’inscription',
       description:
-        'Formulaire Discord : comment créer un formulaire en ligne pour des candidatures, des inscriptions ou des sondages, avec logique conditionnelle, lien public et fermeture automatique, avec Kotbo.',
+        'Créer un formulaire Discord en ligne avec Kotbo : candidatures, inscriptions ou sondages, logique conditionnelle, lien public et fermeture automatique.',
       lead: 'Un formulaire Discord sert à récolter des réponses structurées : une candidature de modo, une inscription à un événement, un avis sur le serveur. Discord n’a pas de formulaire natif, et un salon où chacun écrit sa candidature en vrac devient vite ingérable. Dans Kotbo, tu construis le formulaire dans le dashboard, tu partages un lien public, et les réponses arrivent dans une liste que le staff trie',
       sections: [
         {

@@ -60,7 +60,8 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.3 : un support plus complet, des journaux refaits et un Studio',
-        description: 'Kotbo 10.3 : horaires et base de connaissances pour les tickets, journaux refaits, Studio d’emojis et de stickers, modération renforcée et L’Archipel, un jeu à explorer à plusieurs.',
+        title: 'Kotbo 10.3 : support, journaux refaits et Studio',
+        description: 'L’équipe présente Kotbo 10.3 : tickets avec horaires et base de connaissances, journaux refaits, Studio d’emojis et L’Archipel, un jeu à plusieurs.',
         teaser: 'Kotbo 10.3 : tickets, journaux refaits et Studio',
         lead: 'Tes tickets gagnent des horaires, une base de connaissances et une aide par IA. Tes journaux se lisent enfin d’un coup d’œil, tu crées tes emojis depuis le dashboard, et ton serveur part explorer une mer',
         sections: [
@@ -144,7 +145,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.3: a fuller help desk, rebuilt logs and a Studio',
-        description: 'Kotbo 10.3: support hours and a knowledge base for tickets, rebuilt logs, an emoji and sticker Studio, stronger moderation and The Archipelago, a game you explore together.',
+        description: 'The team introduces Kotbo 10.3: support hours and a knowledge base for tickets, rebuilt logs, an emoji Studio and The Archipelago, a shared game.',
         teaser: 'Kotbo 10.3: tickets, rebuilt logs and Studio',
         lead: 'Your tickets get support hours, a knowledge base and AI help. Your logs can finally be read at a glance, you make your emojis from the dashboard, and your server sets out to explore a sea',
         sections: [
@@ -463,6 +464,7 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Ton dashboard Kotbo sur ton propre domaine, et nulle part ailleurs',
+        title: 'Ton dashboard Kotbo sur ton propre domaine',
         description: 'Avec l’offre Plus, mets le dashboard Kotbo sur ton domaine, comme panel.monserveur.fr, et réserve ton serveur à cette adresse.',
         teaser: 'Ton dashboard sur ton domaine, et nulle part ailleurs',
         lead: 'Avec l’offre Plus, ton dashboard peut vivre à ton adresse, par exemple panel.monserveur.fr, aux couleurs de ton bot. Et si tu le veux, il ne s’ouvre plus que là',
@@ -545,7 +547,8 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.2 : le Wrapped 2026, des tournois, des loteries et Kotoxi Fast',
-        description: 'Kotbo 10.2 : Kotbo Wrapped 2026 le 25 décembre, tournois, loteries, tickets et planning refaits, Analytics qui répond à tes questions avec Ctrl J, et Kotoxi Fast, la détection de toxicité en environ 5 µs.',
+        title: 'Kotbo 10.2 : Wrapped 2026, tournois, loteries, Kotoxi Fast',
+        description: 'Kotbo 10.2 : Wrapped 2026 le 25 décembre, tournois, loteries, tickets refaits, Analytics avec Ctrl J et détection de toxicité Kotoxi Fast.',
         teaser: 'Kotbo 10.2 : Wrapped 2026, tournois, loteries et Kotoxi Fast',
         lead: 'Kotbo 10.2 te donne de quoi fêter l’année de ta communauté : un Wrapped façon Spotify le 25 décembre, puis des tournois et des loteries à organiser sans quitter Discord. Les tickets, le planning et Analytics sont aussi refaits, et AegisAI accueille Kotoxi Fast, qui répond en environ 5 microsecondes',
         sections: [
@@ -630,7 +633,8 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.2: Wrapped 2026, tournaments, lotteries and Kotoxi Fast',
-        description: 'Kotbo 10.2: Kotbo Wrapped 2026 on December 25, reworked tournaments, lotteries, tickets and planning, Analytics that answers your questions with Ctrl J, and Kotoxi Fast, toxicity detection in about 5 µs.',
+        title: 'Kotbo 10.2: Wrapped 2026, tournaments and lotteries',
+        description: 'Kotbo 10.2: Wrapped 2026 on December 25, reworked tournaments, lotteries and tickets, Analytics with Ctrl J and Kotoxi Fast toxicity detection.',
         teaser: 'Kotbo 10.2: Wrapped 2026, tournaments, lotteries and Kotoxi Fast',
         lead: 'Kotbo 10.2 helps you celebrate your community’s year: a Spotify-style Wrapped on December 25, then tournaments and lotteries you can run without leaving Discord. Tickets, planning and Analytics are reworked too, and AegisAI welcomes Kotoxi Fast, which answers in about 5 microseconds',
         sections: [
@@ -725,6 +729,7 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.1.3 : domaine perso réparé, ticket web refait et anniversaires',
+        title: 'Kotbo 10.1.3 : domaine perso, ticket web et anniversaires',
         description: 'Patch Kotbo 10.1.3 : domaine personnalisé réparé, formulaire de ticket web refait, liens du dashboard corrigés et module Anniversaires en bêta.',
         teaser: 'Kotbo 10.1.3 : domaine perso, tickets et anniversaires',
         lead: 'Ce patch supprime l’écran d’activation, répare ce qui bloquait sur les domaines personnalisés, soigne le formulaire de ticket web et supprime des liens cassés. Il ajoute aussi les anniversaires, en bêta',
@@ -769,6 +774,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.1.3: custom domains fixed, new web ticket form and birthdays',
+        title: 'Kotbo 10.1.3: custom domains, web tickets and birthdays',
         description: 'Kotbo 10.1.3 patch: custom domains fixed, reworked web ticket form, repaired dashboard links and a Birthdays module in beta.',
         teaser: 'Kotbo 10.1.3: custom domains, tickets and birthdays',
         lead: 'This patch removes the activation screen, fixes what was blocked on custom domains, tidies up the web ticket form and removes broken links. It also adds birthdays, in beta',
@@ -823,6 +829,7 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.1.2 : la connexion sur domaine perso rétablie et des tickets de nouveau lisibles',
+        title: 'Kotbo 10.1.2 : connexion sur domaine perso rétablie',
         description: 'Kotbo 10.1.2 : connexion sur domaine personnalisé rétablie, tickets web et e-mail de nouveau lisibles et dashboard plus solide quand Discord tarde.',
         teaser: 'Kotbo 10.1.2 : domaine perso et tickets réparés',
         lead: 'Cette mise à jour corrige trois problèmes du dashboard. Tu peux à nouveau te connecter sur ton domaine personnalisé et répondre aux tickets reçus par le web ou par e-mail',
@@ -847,6 +854,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.1.2: custom domain sign-in restored and tickets readable again',
+        title: 'Kotbo 10.1.2: custom domain sign-in restored',
         description: 'Kotbo 10.1.2: custom domain sign-in restored, web and email tickets readable again and a sturdier dashboard when Discord is slow.',
         teaser: 'Kotbo 10.1.2: custom domain and tickets fixed',
         lead: 'This update fixes three dashboard issues. You can sign in on your custom domain again and reply to tickets received from the web or by email',
@@ -881,6 +889,7 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.1.1 : choisis le salon des nouveautés, des tickets plus fiables et un RPG mieux traduit',
+        title: 'Kotbo 10.1.1 : salon des nouveautés et tickets plus fiables',
         description: 'Kotbo 10.1.1 : salon des notes de mise à jour au choix, quotas de tickets par type, refus du RPG et de l’économie traduits et dashboard peaufiné.',
         teaser: 'Kotbo 10.1.1 : salon des nouveautés au choix et tickets plus fiables',
         lead: 'Cette mise à jour te laisse choisir où Kotbo publie ses notes de mise à jour. Elle corrige aussi les tickets, traduit les refus du RPG et de l’économie, et soigne plusieurs détails du dashboard',
@@ -924,6 +933,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.1.1: pick your update notes channel, more reliable tickets and a better translated RPG',
+        title: 'Kotbo 10.1.1: update notes channel and reliable tickets',
         description: 'Kotbo 10.1.1: choose the update notes channel, per-type ticket limits, translated RPG and economy refusals and a polished dashboard.',
         teaser: 'Kotbo 10.1.1: pick your update notes channel and get more reliable tickets',
         lead: 'This update lets you choose where Kotbo posts its update notes. It also fixes tickets, translates RPG and economy refusals and polishes several dashboard details',
@@ -980,7 +990,8 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.1 : un dashboard repensé, des tickets sans Discord et des giveaways à conditions',
-        description: 'Kotbo 10.1 : nouvel accueil du dashboard, tickets par formulaire web ou e-mail, giveaways à conditions, quêtes sur mesure, suivi confidentiel et modération plus précise.',
+        title: 'Kotbo 10.1 : dashboard repensé et tickets sans Discord',
+        description: 'Kotbo 10.1 : nouvel accueil du dashboard, tickets par formulaire web ou e-mail, giveaways à conditions, quêtes sur mesure et suivi confidentiel.',
         teaser: 'Kotbo 10.1 : dashboard repensé, tickets sans Discord et giveaways à conditions',
         lead: 'Kotbo 10.1 rend ton quotidien plus simple : le dashboard est repensé et ton serveur accueille des demandes depuis le web. Tu choisis aussi qui peut participer à tes giveaways, tu composes tes propres quêtes et tu donnes à ton équipe un espace confidentiel',
         sections: [
@@ -1104,6 +1115,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.1: a redesigned dashboard, tickets without Discord and giveaway entry conditions',
+        title: 'Kotbo 10.1: new dashboard and tickets without Discord',
         description: 'Kotbo 10.1: new dashboard home, tickets by web form or email, giveaway entry conditions, custom quests, confidential follow-up and finer moderation.',
         teaser: 'Kotbo 10.1: redesigned dashboard, tickets without Discord and giveaway conditions',
         lead: 'Kotbo 10.1 makes daily work simpler: the dashboard is redesigned and your server takes requests from the web. You also choose who can enter your giveaways, build your own quests and give your team a confidential space',
@@ -1235,8 +1247,9 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'AegisAI : connexion Discord, demandes de clés par MP, organisations et bêta gratuite',
+        title: 'AegisAI : connexion Discord, clés par MP et organisations',
         description:
-          'AegisAI passe à la connexion Discord unique, ajoute les demandes de clés avec notification en MP, les organisations, les managers de clés, les statistiques par portée et l’offre bêta gratuite.',
+          'AegisAI passe à la connexion Discord : demandes de clés avec notification en MP, organisations, statistiques par portée et offre bêta gratuite.',
         teaser: 'AegisAI : connexion Discord, clés par MP, organisations et bêta gratuite',
         lead: 'Jusqu’ici, il fallait déjà avoir un token de bot pour ouvrir l’espace développeur d’AegisAI. C’est terminé : tout le monde se connecte désormais avec Discord, demande sa clé depuis le dashboard et suit son usage par organisation',
         sections: [
@@ -1295,6 +1308,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'AegisAI: Discord login, DM key delivery, organisations and free beta',
+        title: 'AegisAI: Discord login, DM keys, organisations, free beta',
         description:
           'AegisAI moves to Discord-only login, adds API key requests with Discord DM notifications, organisations, key managers, scoped stats and a Free Beta tier.',
         teaser: 'AegisAI: Discord login, DM key delivery, organisations and free beta',
@@ -1363,8 +1377,9 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Kotbo 10.0 : ton bot et ton domaine, les tags de serveur, des modules de communauté refaits',
+        title: 'Kotbo 10.0 : ton bot, ton domaine et les tags de serveur',
         description:
-          'Kotbo 10.0 : ton propre bot et ton domaine, l’automod des tags de serveur, Réputation, Saisons, Suggestions, Starlight et Drops refaits, import des niveaux depuis MEE6 ou DraftBot, dashboard accessible.',
+          'Kotbo 10.0 : ton bot et ton domaine, l’automod des tags de serveur, des modules de communauté refaits et l’import des niveaux MEE6 ou DraftBot.',
         teaser: 'Kotbo 10.0 : ton bot, ton domaine, les tags de serveur et l’import de tes niveaux',
         lead: 'Kotbo 10.0 donne à ton serveur sa propre identité : tu peux lancer ton bot sous ton nom, servir ton dashboard sur ton domaine et suivre l’effet de ton tag de serveur. Réputation, Saisons, Suggestions, Starlight et Drops sont refaits, et tu reprends tes niveaux depuis MEE6 ou DraftBot',
         sections: [
@@ -1457,8 +1472,9 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Kotbo 10.0: your own bot and domain, server tags, rebuilt community modules',
+        title: 'Kotbo 10.0: your own bot and domain, and server tags',
         description:
-          'Kotbo 10.0: your own bot and domain, server tag automod, rebuilt Reputation, Seasons, Suggestions, Starlight and Drops, level import from MEE6 or DraftBot, an accessible dashboard.',
+          'Kotbo 10.0: your own bot and domain, server tag automod, rebuilt community modules, level import from MEE6 or DraftBot and an accessible dashboard.',
         teaser: 'Kotbo 10.0: your own bot, your domain, server tags and level import',
         lead: 'Kotbo 10.0 gives your server its own identity: run your bot under your name, serve your dashboard on your domain and track what your server tag does. Reputation, Seasons, Suggestions, Starlight and Drops are rebuilt, and you can bring your levels over from MEE6 or DraftBot',
         sections: [
@@ -1559,6 +1575,7 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'L’organigramme du staff refait : trois vues, réorganisable, exportable',
+        title: 'Organigramme du staff : trois vues et export',
         description:
           'L’organigramme du staff de Kotbo se lit par hiérarchie, par pôle ou par grade, se réorganise à la souris et s’exporte en PNG, SVG ou Excel.',
         lead: 'L’organigramme de la gestion du staff a été réécrit. Il se lit de trois façons, se réorganise en glissant les cartes, et sort en image ou en tableau pour être partagé',
@@ -1614,6 +1631,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'The staff org chart, rebuilt: three views, rearrangeable, exportable',
+        title: 'The staff org chart: three views and export',
         description:
           'Kotbo’s staff org chart reads by hierarchy, by team or by rank, rearranges with the mouse and exports to PNG, SVG or Excel.',
         lead: 'The staff management org chart has been rewritten. It reads three ways, rearranges by dragging cards, and comes out as an image or a spreadsheet to share',
@@ -1677,8 +1695,9 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Automatisations : les tester avant de les allumer, et comprendre pourquoi elles échouent',
+        title: 'Automatisations Discord : les tester et corriger les échecs',
         description:
-          'Les automatisations de Kotbo gagnent un essai à blanc, un rejeu lisible qui mène à l’étape à corriger, des alertes d’échec, des compteurs, des délais et de nouveaux déclencheurs.',
+          'Les automatisations de Kotbo gagnent un essai à blanc, un rejeu qui mène à l’étape à corriger, des alertes d’échec et de nouveaux déclencheurs.',
         lead: 'Une automatisation qui échoue en silence, c’est pire que pas d’automatisation. Cette série de mises à jour fait qu’une automatisation se teste avant de tourner, prévient quand elle casse, et montre où la corriger',
         sections: [
           {
@@ -1734,6 +1753,7 @@ export const ALL_BLOG = [
       },
       en: {
         h1: 'Automations: test them before switching them on, and see why they fail',
+        title: 'Discord automations: test them and see why they fail',
         description:
           'Kotbo automations get a dry run, a readable replay that leads to the step to fix, failure alerts, counters, cooldowns and new triggers.',
         lead: 'An automation that fails silently is worse than none. This round of updates means an automation can be tested before it runs, warns you when it breaks, and shows you where to fix it',
@@ -1799,8 +1819,9 @@ export const ALL_BLOG = [
     text: {
       fr: {
         h1: 'Les menus de rôles à boutons, refaits de la création au suivi',
+        title: 'Menus de rôles à boutons : de la création au suivi',
         description:
-          'Les menus de rôles à boutons de Kotbo : création en quatre étapes, modèles couleurs, pronoms et notifications, mode un seul rôle, nombre de membres sur les boutons, menus supprimés signalés.',
+          'Les menus de rôles à boutons de Kotbo : création en quatre étapes, modèles prêts, mode un seul rôle, nombre de membres sur les boutons.',
         lead: 'Les menus de rôles à boutons ont été repris de bout en bout : on en crée un en quatre étapes, on voit tout de suite ce qu’il donnera sur Discord, et Kotbo prévient quand quelque chose l’empêche de marcher',
         sections: [
           {
@@ -1926,7 +1947,7 @@ export const ALL_BLOG = [
         title: 'Kotbo gratuit : ce qui est inclus et ce qui reste payant',
         h1: 'Kotbo devient gratuit : ce qui est inclus, ce qui reste dans l’offre complète',
         description:
-          'Kotbo a maintenant une offre gratuite sans limite de durée ni carte bancaire : modération, anti-raid, logs, accueil, tickets, niveaux, stats sur 7 jours. Le détail module par module, les limites, et ce que garde l’offre Plus.',
+          'L’offre gratuite de Kotbo, sans carte bancaire : modération, anti-raid, logs, accueil, tickets, niveaux. Ses limites et ce que garde l’offre Plus.',
         teaser: 'Kotbo passe gratuit : modération, tickets, niveaux et stats sans abonnement ni carte',
         lead: 'Jusqu’ici, un serveur sans abonnement avait le bot mais aucun module. C’est fini : Kotbo a une offre gratuite, sans limite de durée et sans carte bancaire, qui couvre ce qu’un serveur attend d’un bot. Voici le détail, module par module, et ce qui reste dans l’offre complète',
         sections: [
@@ -2087,7 +2108,7 @@ export const ALL_BLOG = [
         title: 'Kotbo free plan: everything included, and what stays paid',
         h1: 'Kotbo goes free: what is included, what stays in the full plan',
         description:
-          'Kotbo now has a free plan with no time limit and no credit card: moderation, anti-raid, logs, welcome, tickets, levels, 7-day stats. The details module by module, the limits, and what the Plus plan keeps.',
+          'Kotbo has a free plan with no credit card: moderation, anti-raid, logs, welcome, tickets and levels. Its limits, and what the Plus plan keeps.',
         teaser: 'Kotbo goes free: moderation, tickets, levels and stats with no subscription or card',
         lead: 'Until now, a server without a subscription had the bot but no module. Not anymore: Kotbo has a free plan, with no time limit and no credit card, covering what a server expects from a bot. Here are the details, module by module, and what stays in the full plan',
         sections: [
@@ -2254,7 +2275,7 @@ export const ALL_BLOG = [
       fr: {
         h1: 'La documentation de Kotbo déménage sur kotbo.fr/docs',
         description:
-          'Le guide de Kotbo quitte docs.kotbo.fr pour kotbo.fr/docs. Les anciens liens redirigent automatiquement : ce qui change, ce qui ne change pas, et quoi mettre à jour de ton côté.',
+          'Le guide de Kotbo quitte docs.kotbo.fr pour kotbo.fr/docs. Les anciens liens redirigent : ce qui change et ce que tu dois mettre à jour.',
         lead: 'La documentation de Kotbo n’est plus sur docs.kotbo.fr : elle se trouve maintenant sur kotbo.fr/docs, avec le reste du site. Rien à refaire de ton côté, les anciens liens continuent de fonctionner',
         sections: [
           {
@@ -2347,7 +2368,7 @@ export const ALL_BLOG = [
       fr: {
         h1: 'AegisAI devient AegisAI by Kotbo',
         description:
-          'AegisAI, l’IA qui repère les insultes et lit le ton des messages Discord, rejoint Kotbo. Rien ne change pour ton serveur, l’API passe sur aegisai.kotbo.fr et le modèle va grandir.',
+          'AegisAI, l’IA qui repère les insultes et lit le ton des messages Discord, rejoint Kotbo. Rien ne change pour ton serveur, l’API passe sur aegisai.kotbo.fr.',
         lead: 'AegisAI, l’IA créée par Marvideo qui note la toxicité et l’émotion des messages, rejoint Kotbo et devient AegisAI by Kotbo. Si ton serveur l’utilise déjà, tu n’as rien à faire',
         sections: [
           {
@@ -2402,7 +2423,7 @@ export const ALL_BLOG = [
       en: {
         h1: 'AegisAI becomes AegisAI by Kotbo',
         description:
-          'AegisAI, the model that spots insults and reads the tone of Discord messages, joins Kotbo. Nothing changes for your server, the API moves to aegisai.kotbo.fr and the model is about to grow.',
+          'AegisAI, the model that spots insults and reads the tone of Discord messages, joins Kotbo. Nothing changes for your server, the API moves to aegisai.kotbo.fr.',
         lead: 'AegisAI, the model built by Marvideo that scores the toxicity and emotion of messages, joins Kotbo and becomes AegisAI by Kotbo. If your server already uses it, there is nothing to do',
         sections: [
           {

@@ -8,10 +8,10 @@ export default {
   series: 'community',
   text: {
     fr: {
-      title: 'Règlement Discord : écrire, publier et faire accepter les règles',
+      title: 'Règlement Discord : écrire et faire accepter les règles',
       h1: 'Règlement de serveur Discord : écrire les règles et les faire accepter',
       description:
-        'Règlement de serveur Discord : comment rédiger des règles claires, les publier en articles, ajouter un bouton J’accepte qui donne un rôle et lier les sanctions au règlement avec Kotbo.',
+        'Rédiger un règlement Discord clair, le publier en articles, ajouter un bouton J’accepte qui donne un rôle et lier les sanctions avec Kotbo.',
       lead: 'Un règlement est la première chose qu’un nouveau membre devrait lire, et la première chose que tu sortiras quand il faudra sanctionner. Discord n’a qu’un écran de règles basique à l’arrivée. Dans Kotbo, le règlement s’écrit en articles sur la page Règlement du dashboard, se publie dans un salon, peut se faire accepter d’un clic, et chaque sanction s’appuie ensuite sur l’article enfreint',
       sections: [
         {

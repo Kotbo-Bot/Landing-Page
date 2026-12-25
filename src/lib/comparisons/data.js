@@ -195,7 +195,7 @@ export const ALTERNATIVES = [
     accent: '#2dd4bf',
     text: {
       fr: {
-        title: 'Alternative à DraftBot : Kotbo vs DraftBot (bot Discord français)',
+        title: 'Alternative à DraftBot : Kotbo vs DraftBot, bot français',
         description:
           'Comparer Kotbo et DraftBot : deux bots Discord français, mais Kotbo ajoute tickets, gestion du staff complète, doubles comptes, serveur MCP et import DraftBot.',
         h1: 'Alternative à DraftBot : tout le communautaire, plus les tickets et le staff',
@@ -456,7 +456,7 @@ export const ALTERNATIVES = [
         ],
       },
       en: {
-        title: 'Free Ticket Tool alternative: Kotbo vs Ticket Tool comparison',
+        title: 'Free Ticket Tool alternative: Kotbo vs Ticket Tool',
         description:
           'Compare Kotbo and Ticket Tool: free support tickets, forms, macros, transcripts, web ticket form without Discord and email integration.',
         h1: 'Ticket Tool alternative: full support tickets, web form and transcripts for free',
@@ -496,7 +496,7 @@ export const ALTERNATIVES = [
     accent: '#fb923c',
     text: {
       fr: {
-        title: 'Alternative à RaidProtect : Kotbo vs RaidProtect (sécurité Discord)',
+        title: 'Alternative à RaidProtect : Kotbo vs RaidProtect',
         description:
           'Comparer Kotbo et RaidProtect : protection anti-raid Shield, anti-nuke, vérification captcha, détection avancée de doubles comptes, logs et modération complète.',
         h1: 'Alternative à RaidProtect : anti-raid, doubles comptes et modération au même endroit',

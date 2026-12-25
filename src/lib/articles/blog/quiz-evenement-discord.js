@@ -11,7 +11,7 @@ export default {
       title: 'Quiz Discord : organiser un quiz, un CTF ou un événement',
       h1: 'Quiz Discord : organiser un quiz ou un événement avec inscriptions',
       description:
-        'Quiz Discord : comment créer un quiz avec questions et récompenses, lancer un CTF ou un événement avec inscriptions, annoncer, déclencher et suivre les résultats avec Kotbo.',
+        'Créer un quiz Discord avec questions et récompenses, lancer un CTF ou un événement avec inscriptions et suivre les résultats avec Kotbo.',
       lead: 'Un quiz, un CTF ou un tournoi, c’est le genre d’événement qui remplit un serveur un soir de semaine. Discord a des événements planifiés, mais rien pour poser des questions, compter les points ou récompenser. Dans Kotbo, la page Événements du dashboard prépare l’événement, l’annonce avec un bouton d’inscription, le lance au bon moment et garde les résultats',
       sections: [
         {

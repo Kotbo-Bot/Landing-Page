@@ -66,7 +66,7 @@ export interface StaffArticle {
 export const STAFF_ARTICLE: Record<Locale, StaffArticle> = {
 	fr: {
 		name: 'Gestion du staff Discord',
-		title: 'Gestion du staff Discord : absences, recrutement, évaluations | Kotbo',
+		title: 'Gestion du staff Discord : absences et recrutement | Kotbo',
 		description:
 			'Gère l’équipe de modération de ton serveur Discord : hiérarchies, absences, réunions, évaluations, recrutement, casier des sanctions et doubles comptes.',
 		h1: 'Ton équipe de modération, gérée comme une équipe',
