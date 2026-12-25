@@ -44,7 +44,7 @@ export interface ArticleSection {
 	/** Commandes slash du bot, telles qu'on les tape, et ce qu'elles font. */
 	commands?: { name: string; body: string }[];
 	/** Images et vidéos (`.mp4`) sous le texte ; `wide` prend toute la colonne. */
-	media?: { src: string; alt: string; caption?: string; poster?: string; wide?: boolean }[];
+	media?: { src: string; alt: string; caption?: string; poster?: string; wide?: boolean; width?: number; height?: number }[];
 	/** Tableau récapitulatif HTML structuré. */
 	table?: ArticleTable;
 	/** Liens internes affichés sous la section. */

@@ -349,7 +349,7 @@
                         <source src="{base}{m.src}" type="video/mp4" />
                       </video>
                     {:else}
-                      <img src="{base}{m.src}" alt={m.alt} loading="lazy" class="block h-auto w-full rounded-2xl border border-line-2" />
+                      <img src="{base}{m.src}" alt={m.alt} width={m.width} height={m.height} loading="lazy" class="block h-auto w-full rounded-2xl border border-line-2" />
                     {/if}
                     {#if m.caption}<figcaption class="mt-2 text-sm text-fog">{m.caption}</figcaption>{/if}
                   </figure>

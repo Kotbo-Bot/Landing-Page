@@ -23,7 +23,7 @@ import { parisDay } from './paris-day.js';
  * @typedef {{ title: string, body: string, link?: { feature: string, label: string } }} BlogItem
  * @typedef {{ name: string, body: string }} BlogCommand
  * @typedef {{ caption?: string, headers: string[], rows: string[][] }} BlogTable
- * @typedef {{ src: string, alt: string, caption?: string, poster?: string, wide?: boolean }} BlogMedia
+ * @typedef {{ src: string, alt: string, caption?: string, poster?: string, wide?: boolean, width?: number, height?: number }} BlogMedia
  * @typedef {{ h2: string, body: string, media?: BlogMedia[], points?: string[], items?: BlogItem[], steps?: BlogItem[], commands?: BlogCommand[], table?: BlogTable, links?: { href: string, label: string }[], figure?: { screen: 'tickets' | 'sanctions' | 'staff' | 'members', caption: string } }} BlogSection
  * @typedef {{ title?: string, h1: string, description: string, lead: string, tldr?: string, teaser?: string, sections: BlogSection[], faq?: { q: string, a: string }[] }} BlogText
  * @typedef {{ slug: string | { fr: string, en: string }, date: string, updated?: string, author: string, pinned?: boolean, modules?: string[], series?: 'alts' | 'discord' | 'community' | 'staff' | 'security' | 'growth', text: { fr: BlogText, en: BlogText } }} BlogPost
@@ -318,8 +318,8 @@ export const ALL_BLOG = [
             h2: 'Au départ, un π retourné',
             body: 'L’ancien logo vient d’une forme qu’on aime bien : π. En la retournant et en la stylisant, à la main dans un fichier SVG, on a vu apparaître un K. On a ajouté un point, et c’est devenu le logo de Kotbo. Penche la tête, le π est toujours là',
             media: [
-              { src: '/blog/logo/ancien.svg', alt: 'Ancien logo Kotbo : un K blanc et un point sur un carré bleu à reflet et contour cyan', caption: 'Avant' },
-              { src: '/blog/logo/nouveau.svg', alt: 'Nouveau logo Kotbo : un K blanc aux branches détachées et un point sur un dégradé bleu', caption: 'Après' },
+              { src: '/blog/logo/ancien.svg', width: 200, height: 200, alt: 'Ancien logo Kotbo : un K blanc et un point sur un carré bleu à reflet et contour cyan', caption: 'Avant' },
+              { src: '/blog/logo/nouveau.svg', width: 120, height: 120, alt: 'Nouveau logo Kotbo : un K blanc aux branches détachées et un point sur un dégradé bleu', caption: 'Après' },
             ],
           },
           {
@@ -330,24 +330,24 @@ export const ALL_BLOG = [
             h2: 'Les pistes qu’on a écartées',
             body: 'La recherche a duré un bon mois. On a essayé un K géométrique sur fond vert, un rendu à la craie, des K en miroir ou retournés. Le vert nous sortait complètement de notre identité, le K géométrique n’était pas très joli, et les K retournés étaient surtout là pour explorer',
             media: [
-              { src: '/blog/logo/piste-meme-signe.svg', alt: 'Piste : le même signe sur fond bleu nuit avec un point cyan', caption: 'Le même signe, à plat' },
-              { src: '/blog/logo/piste-k-vert.svg', alt: 'Piste : un K géométrique noir sur fond vert avec un point blanc', caption: 'Le K vert' },
-              { src: '/blog/logo/piste-craie.svg', alt: 'Piste : le K dessiné à la craie avec un point jaune', caption: 'La craie' },
-              { src: '/blog/logo/piste-k-retourne.svg', alt: 'Piste : un K retourné sur fond indigo', caption: 'Le K retourné' },
+              { src: '/blog/logo/piste-meme-signe.svg', width: 200, height: 200, alt: 'Piste : le même signe sur fond bleu nuit avec un point cyan', caption: 'Le même signe, à plat' },
+              { src: '/blog/logo/piste-k-vert.svg', width: 200, height: 200, alt: 'Piste : un K géométrique noir sur fond vert avec un point blanc', caption: 'Le K vert' },
+              { src: '/blog/logo/piste-craie.svg', width: 200, height: 200, alt: 'Piste : le K dessiné à la craie avec un point jaune', caption: 'La craie' },
+              { src: '/blog/logo/piste-k-retourne.svg', width: 512, height: 512, alt: 'Piste : un K retourné sur fond indigo', caption: 'Le K retourné' },
             ],
           },
           {
             h2: 'La longue queue, qu’on a failli garder',
             body: 'Une typographie dont le K descend sous les lettres, puis file sous tout le mot : on l’a travaillée sur Figma et elle nous plaisait vraiment. Son problème, c’est qu’elle n’avait pas d’icône. Le K seul n’était pas beau, et le mot entier devenait illisible en petit, comme n’importe quel bout de texte. Un logo de bot Discord doit se reconnaître dans un rond de quelques pixels',
-            media: [{ src: '/blog/logo/piste-longue-queue.svg', alt: 'Piste : le mot Kotbo dont le K se prolonge en une longue ligne sous les lettres', wide: true }],
+            media: [{ src: '/blog/logo/piste-longue-queue.svg', width: 1040, height: 400, alt: 'Piste : le mot Kotbo dont le K se prolonge en une longue ligne sous les lettres', wide: true }],
           },
           {
             h2: 'Des branches détachées, et toujours le point',
             body: 'On a comparé trois dessins des branches. Les branches détachées ont gagné : plus modernes, plus aérées, tout en restant un K qu’on reconnaît. Le point reste parce qu’un K tout seul ne dit rien : c’est lui qui fait le lien avec l’ancien logo. On aime aussi y voir une idée : là où un serveur Discord empile les bots, un seul point pour tout gérer',
             media: [
-              { src: '/blog/logo/branches-pleines.svg', alt: 'K aux branches pleines, reliées à la barre', caption: 'Branches pleines' },
-              { src: '/blog/logo/branches-un-geste.svg', alt: 'K dont les branches sont tracées en un seul geste', caption: 'En un seul geste' },
-              { src: '/blog/logo/branches-detachees.svg', alt: 'K aux branches détachées de la barre', caption: 'Détachées : retenues' },
+              { src: '/blog/logo/branches-pleines.svg', width: 120, height: 120, alt: 'K aux branches pleines, reliées à la barre', caption: 'Branches pleines' },
+              { src: '/blog/logo/branches-un-geste.svg', width: 120, height: 120, alt: 'K dont les branches sont tracées en un seul geste', caption: 'En un seul geste' },
+              { src: '/blog/logo/branches-detachees.svg', width: 120, height: 120, alt: 'K aux branches détachées de la barre', caption: 'Détachées : retenues' },
             ],
           },
           {
@@ -368,10 +368,10 @@ export const ALL_BLOG = [
             h2: 'Une étape, pas une arrivée',
             body: 'Ce logo accompagne un chantier plus gros : la refonte du dashboard. On travaille à simplifier l’usage sans retirer de fonctionnalités. Voici quatre vues d’aujourd’hui, sur notre serveur de démonstration, pour que tu puisses comparer le moment venu',
             media: [
-              { src: '/blog/logo/dashboard-accueil.png', alt: 'Accueil actuel du dashboard : liste des sujets à traiter et chiffres du serveur', caption: 'L’accueil', wide: true },
-              { src: '/blog/logo/dashboard-tickets.png', alt: 'Page Tickets actuelle avec ses onglets et la liste des tickets en cours', caption: 'Les tickets', wide: true },
-              { src: '/blog/logo/dashboard-planning.png', alt: 'Planning actuel en vue semaine avec le panneau Ma journée', caption: 'Le planning', wide: true },
-              { src: '/blog/logo/dashboard-stats.png', alt: 'Page de statistiques actuelle avec activité en direct et courbe des messages', caption: 'Les statistiques', wide: true },
+              { src: '/blog/logo/dashboard-accueil.png', width: 1440, height: 900, alt: 'Accueil actuel du dashboard : liste des sujets à traiter et chiffres du serveur', caption: 'L’accueil', wide: true },
+              { src: '/blog/logo/dashboard-tickets.png', width: 1440, height: 900, alt: 'Page Tickets actuelle avec ses onglets et la liste des tickets en cours', caption: 'Les tickets', wide: true },
+              { src: '/blog/logo/dashboard-planning.png', width: 1440, height: 900, alt: 'Planning actuel en vue semaine avec le panneau Ma journée', caption: 'Le planning', wide: true },
+              { src: '/blog/logo/dashboard-stats.png', width: 1440, height: 900, alt: 'Page de statistiques actuelle avec activité en direct et courbe des messages', caption: 'Les statistiques', wide: true },
             ],
           },
           {
@@ -391,8 +391,8 @@ export const ALL_BLOG = [
             h2: 'It started as an upside-down π',
             body: 'The old logo comes from a shape we like: π. Flipping it and styling it by hand in an SVG file, we saw a K appear. We added a dot, and it became the Kotbo logo. Tilt your head and the π is still there',
             media: [
-              { src: '/blog/logo/ancien.svg', alt: 'Old Kotbo logo: a white K and a dot on a glossy blue square with a cyan outline', caption: 'Before' },
-              { src: '/blog/logo/nouveau.svg', alt: 'New Kotbo logo: a white K with detached arms and a dot on a blue gradient', caption: 'After' },
+              { src: '/blog/logo/ancien.svg', width: 200, height: 200, alt: 'Old Kotbo logo: a white K and a dot on a glossy blue square with a cyan outline', caption: 'Before' },
+              { src: '/blog/logo/nouveau.svg', width: 120, height: 120, alt: 'New Kotbo logo: a white K with detached arms and a dot on a blue gradient', caption: 'After' },
             ],
           },
           {
@@ -403,24 +403,24 @@ export const ALL_BLOG = [
             h2: 'The directions we dropped',
             body: 'The research took a good month. We tried a geometric K on green, a chalk rendering, mirrored and flipped Ks. Green took us right out of our identity, the geometric K was not very pretty, and the flipped Ks were mostly there to explore',
             media: [
-              { src: '/blog/logo/piste-meme-signe.svg', alt: 'Draft: the same sign on night blue with a cyan dot', caption: 'Same sign, flat' },
-              { src: '/blog/logo/piste-k-vert.svg', alt: 'Draft: a black geometric K on green with a white dot', caption: 'The green K' },
-              { src: '/blog/logo/piste-craie.svg', alt: 'Draft: the K drawn in chalk with a yellow dot', caption: 'Chalk' },
-              { src: '/blog/logo/piste-k-retourne.svg', alt: 'Draft: a flipped K on indigo', caption: 'The flipped K' },
+              { src: '/blog/logo/piste-meme-signe.svg', width: 200, height: 200, alt: 'Draft: the same sign on night blue with a cyan dot', caption: 'Same sign, flat' },
+              { src: '/blog/logo/piste-k-vert.svg', width: 200, height: 200, alt: 'Draft: a black geometric K on green with a white dot', caption: 'The green K' },
+              { src: '/blog/logo/piste-craie.svg', width: 200, height: 200, alt: 'Draft: the K drawn in chalk with a yellow dot', caption: 'Chalk' },
+              { src: '/blog/logo/piste-k-retourne.svg', width: 512, height: 512, alt: 'Draft: a flipped K on indigo', caption: 'The flipped K' },
             ],
           },
           {
             h2: 'The long tail we nearly kept',
             body: 'A typeface where the K drops below the letters, then runs under the whole word: we worked on it in Figma and really liked it. The catch is that it had no icon. The K alone did not look good, and the full word became unreadable at small sizes, like any piece of text. A Discord bot logo has to be recognised in a circle a few pixels wide',
-            media: [{ src: '/blog/logo/piste-longue-queue.svg', alt: 'Draft: the word Kotbo with the K extending into a long line under the letters', wide: true }],
+            media: [{ src: '/blog/logo/piste-longue-queue.svg', width: 1040, height: 400, alt: 'Draft: the word Kotbo with the K extending into a long line under the letters', wide: true }],
           },
           {
             h2: 'Detached arms, and still the dot',
             body: 'We compared three drawings of the arms. The detached ones won: more modern, more open, and still a K you recognise. The dot stays because a K on its own says nothing: it is what links back to the old logo. We also like to read an idea in it: where a Discord server piles up bots, a single dot to run everything',
             media: [
-              { src: '/blog/logo/branches-pleines.svg', alt: 'K with solid arms joined to the stem', caption: 'Solid arms' },
-              { src: '/blog/logo/branches-un-geste.svg', alt: 'K whose arms are drawn in one stroke', caption: 'One stroke' },
-              { src: '/blog/logo/branches-detachees.svg', alt: 'K with arms detached from the stem', caption: 'Detached: the pick' },
+              { src: '/blog/logo/branches-pleines.svg', width: 120, height: 120, alt: 'K with solid arms joined to the stem', caption: 'Solid arms' },
+              { src: '/blog/logo/branches-un-geste.svg', width: 120, height: 120, alt: 'K whose arms are drawn in one stroke', caption: 'One stroke' },
+              { src: '/blog/logo/branches-detachees.svg', width: 120, height: 120, alt: 'K with arms detached from the stem', caption: 'Detached: the pick' },
             ],
           },
           {
@@ -441,10 +441,10 @@ export const ALL_BLOG = [
             h2: 'A step, not the finish line',
             body: 'This logo goes with a bigger project: the dashboard redesign. We are working to make it simpler without removing features. Here are four views as they are today, in French, on our demo server, so you can compare when the time comes',
             media: [
-              { src: '/blog/logo/dashboard-accueil.png', alt: 'Current dashboard home: items to handle and server figures', caption: 'Home', wide: true },
-              { src: '/blog/logo/dashboard-tickets.png', alt: 'Current Tickets page with its tabs and the list of open tickets', caption: 'Tickets', wide: true },
-              { src: '/blog/logo/dashboard-planning.png', alt: 'Current planning in week view with the My day panel', caption: 'Planning', wide: true },
-              { src: '/blog/logo/dashboard-stats.png', alt: 'Current statistics page with live activity and the message curve', caption: 'Statistics', wide: true },
+              { src: '/blog/logo/dashboard-accueil.png', width: 1440, height: 900, alt: 'Current dashboard home: items to handle and server figures', caption: 'Home', wide: true },
+              { src: '/blog/logo/dashboard-tickets.png', width: 1440, height: 900, alt: 'Current Tickets page with its tabs and the list of open tickets', caption: 'Tickets', wide: true },
+              { src: '/blog/logo/dashboard-planning.png', width: 1440, height: 900, alt: 'Current planning in week view with the My day panel', caption: 'Planning', wide: true },
+              { src: '/blog/logo/dashboard-stats.png', width: 1440, height: 900, alt: 'Current statistics page with live activity and the message curve', caption: 'Statistics', wide: true },
             ],
           },
           {
