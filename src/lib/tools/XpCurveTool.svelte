@@ -106,7 +106,7 @@
       </div>
     </div>
 
-    <h3 class="mt-8 text-base font-bold text-ink">{t.tierTableTitle}</h3>
+    <h2 class="mt-8 text-base font-bold text-ink">{t.tierTableTitle}</h2>
     <div class="mt-3 overflow-x-auto rounded-2xl border border-line bg-night-3">
       <table class="w-full min-w-[26rem] border-collapse text-left text-sm">
         <thead>
@@ -134,7 +134,7 @@
 
   <div class="tf-card p-5 sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h3 class="font-display text-xl font-extrabold text-ink">{t.cardTitle}</h3>
+      <h2 class="font-display text-xl font-extrabold text-ink">{t.cardTitle}</h2>
       <button type="button" onclick={downloadPng} class="btn btn-primary btn-sm">{t.download}</button>
     </div>
 

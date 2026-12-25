@@ -175,7 +175,9 @@
     border-radius: 1rem;
     padding: 1.1rem 1.25rem;
   }
-  .prose-policy :global(.right-card h4) {
+  .prose-policy :global(.right-card h3) {
+    font-family: inherit;
+    margin-top: 0;
     font-size: 0.95rem;
     font-weight: 700;
     margin-bottom: 0.4rem;

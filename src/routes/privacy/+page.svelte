@@ -1387,14 +1387,14 @@
     <div class="section-badge">09</div>
     <h2>{t.droits.h2}</h2>
     <div class="rights-grid">
-      <div class="right-card"><h4>{t.droits.acces.title} <span class="art">{t.droits.acces.art}</span></h4><p>{t.droits.acces.body}</p></div>
-      <div class="right-card"><h4>{t.droits.rectification.title} <span class="art">{t.droits.rectification.art}</span></h4><p>{t.droits.rectification.body}</p></div>
-      <div class="right-card"><h4>{t.droits.effacement.title} <span class="art">{t.droits.effacement.art}</span></h4><p>{t.droits.effacement.body}</p></div>
-      <div class="right-card"><h4>{t.droits.limitation.title} <span class="art">{t.droits.limitation.art}</span></h4><p>{t.droits.limitation.body}</p></div>
-      <div class="right-card"><h4>{t.droits.portabilite.title} <span class="art">{t.droits.portabilite.art}</span></h4><p>{t.droits.portabilite.body}</p></div>
-      <div class="right-card"><h4>{t.droits.opposition.title} <span class="art">{t.droits.opposition.art}</span></h4><p>{t.droits.opposition.body}</p></div>
-      <div class="right-card"><h4>{t.droits.decision.title} <span class="art">{t.droits.decision.art}</span></h4><p>{t.droits.decision.body}</p></div>
-      <div class="right-card"><h4>{t.droits.reclamation.title} <span class="art">{t.droits.reclamation.art}</span></h4><p>{t.droits.reclamation.body}</p></div>
+      <div class="right-card"><h3>{t.droits.acces.title} <span class="art">{t.droits.acces.art}</span></h3><p>{t.droits.acces.body}</p></div>
+      <div class="right-card"><h3>{t.droits.rectification.title} <span class="art">{t.droits.rectification.art}</span></h3><p>{t.droits.rectification.body}</p></div>
+      <div class="right-card"><h3>{t.droits.effacement.title} <span class="art">{t.droits.effacement.art}</span></h3><p>{t.droits.effacement.body}</p></div>
+      <div class="right-card"><h3>{t.droits.limitation.title} <span class="art">{t.droits.limitation.art}</span></h3><p>{t.droits.limitation.body}</p></div>
+      <div class="right-card"><h3>{t.droits.portabilite.title} <span class="art">{t.droits.portabilite.art}</span></h3><p>{t.droits.portabilite.body}</p></div>
+      <div class="right-card"><h3>{t.droits.opposition.title} <span class="art">{t.droits.opposition.art}</span></h3><p>{t.droits.opposition.body}</p></div>
+      <div class="right-card"><h3>{t.droits.decision.title} <span class="art">{t.droits.decision.art}</span></h3><p>{t.droits.decision.body}</p></div>
+      <div class="right-card"><h3>{t.droits.reclamation.title} <span class="art">{t.droits.reclamation.art}</span></h3><p>{t.droits.reclamation.body}</p></div>
     </div>
     <div class="info-box">
       {t.droits.infoP1} <a href="mailto:privacy@kotbo.fr">privacy@kotbo.fr</a> {t.droits.infoP2a} <strong>{t.droits.infoStrong}</strong>, {t.droits.infoP2b}
