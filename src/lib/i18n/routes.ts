@@ -51,6 +51,9 @@ export const TOOLS_ROUTE: Pair = { fr: '/outils', en: '/en/tools' };
 /** La page À propos (`pages/AboutPage.svelte`). */
 export const ABOUT_ROUTE: Pair = { fr: '/a-propos', en: '/en/about' };
 
+/** La page Contact (`pages/ContactPage.svelte`). */
+export const CONTACT_ROUTE: Pair = { fr: '/contact', en: '/en/contact' };
+
 /** Chemins sans `base` ni barre finale, comme SvelteKit les sert. */
 export const BILINGUAL: Pair[] = [
 	HOME_ROUTE,
@@ -61,6 +64,7 @@ export const BILINGUAL: Pair[] = [
 	COMPARE_ROUTE,
 	TOOLS_ROUTE,
 	ABOUT_ROUTE,
+	CONTACT_ROUTE,
 	...FEATURES.map((f) => ({ fr: featurePath(f.slug, 'fr'), en: featurePath(f.slug, 'en') })),
 	// Slugs seuls, posés au build : importer les billets les enverrait à chaque page.
 	...__ARTICLE_SLUGS__.releases.map((slug) => ({ fr: releasePath(slug, 'fr'), en: releasePath(slug, 'en') })),

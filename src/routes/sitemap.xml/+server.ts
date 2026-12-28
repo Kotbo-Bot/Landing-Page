@@ -3,6 +3,7 @@ import {
 	ABOUT_ROUTE,
 	BLOG_ROUTE,
 	COMPARE_ROUTE,
+	CONTACT_ROUTE,
 	HOME_ROUTE,
 	STAFF_ROUTE,
 	TOOLS_ROUTE,
@@ -57,6 +58,7 @@ function entries(): Entry[] {
 			bilingual({ fr: toolPath(tool.slug, 'fr'), en: toolPath(tool.slug, 'en') }, latestSite, 'monthly', '0.8', '0.8'),
 		),
 		...bilingual(ABOUT_ROUTE, latestSite, 'monthly', '0.6', '0.6'),
+		...bilingual(CONTACT_ROUTE, '2026-12-28', 'yearly', '0.5', '0.5'),
 		...bilingual(UPDATES_ROUTE, latestRelease, 'weekly', '0.8', '0.7'),
 		...RELEASES.flatMap((release) =>
 			bilingual({ fr: releasePath(release.slug, 'fr'), en: releasePath(release.slug, 'en') }, release.date, 'yearly', '0.6', '0.5'),
