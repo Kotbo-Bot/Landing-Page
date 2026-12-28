@@ -1,0 +1,1 @@
+function e(e){let[t,n,r]=[1,3,5].map(t=>{let n=parseInt(e.slice(t,t+2),16)/255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});return .2126*t+.7152*n+.0722*r}function t(t,n){let[r,i]=[e(t),e(n)].sort((e,t)=>t-e);return(r+.05)/(i+.05)}export{t};

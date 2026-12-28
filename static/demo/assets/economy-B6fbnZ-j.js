@@ -1,0 +1,1 @@
+var e=[`COMMON`,`UNCOMMON`,`RARE`,`EPIC`,`LEGENDARY`];export{e as t};

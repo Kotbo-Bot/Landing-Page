@@ -1,1 +1,0 @@
-import{Li as e}from"./vendor-icons-Ds9P-UE6.js";import{t}from"./AnalyticsSkeleton-CR47X484.js";function n(n,r){let i=e(r,`compact`,3,!1),a=e(r,`rows`,3,5);t(n,{get compact(){return i()},get rows(){return a()}})}export{n as t};

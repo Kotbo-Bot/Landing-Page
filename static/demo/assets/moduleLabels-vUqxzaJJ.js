@@ -1,0 +1,1 @@
+import{u as e}from"./toast.svelte-xxFbka3n.js";function t(t,n=``){return t?e(`mod_${t}_name`)??(n||t):n}function n(t,n=``){return t?e(`mod_${t}_desc`)??n:n}export{t as n,n as t};

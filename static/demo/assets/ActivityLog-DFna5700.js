@@ -1,0 +1,1 @@
+import{Ji as e,Mo as t,Oa as n,jo as r}from"./vendor-icons-CGwXwfPR.js";import{n as i}from"./cmp-4-qhdbq5.js";function a(a,o){t(o,!1),n(()=>i.goto(`/logs`,!0)),e(),r()}export{a as default};

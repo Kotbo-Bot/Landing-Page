@@ -1,0 +1,1 @@
+import"./vendor-icons-CGwXwfPR.js";var e=null;function t(t,n){e={guildId:t,dataUrl:n}}function n(t){let n=e?.guildId===t?e.dataUrl:``;return e=null,n}export{n,t};

@@ -1,0 +1,1 @@
+import{Mo as e,Oa as t,jo as n,zi as r}from"./vendor-icons-CGwXwfPR.js";import{et as i}from"./index-EgvjGAqq.js";function a(a,o){e(o,!0);let s=r(o,`code`,3,``),c=new Set([`sources`,`top`,`suspensions`]);t(()=>{s()&&!c.has(s())&&i.show(s())}),n()}export{a as default};

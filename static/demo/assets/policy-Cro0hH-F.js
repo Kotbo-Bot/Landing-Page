@@ -1,0 +1,1 @@
+var e=1e3,t=[15,30,60,180,1440];function n(n){let r=n&&typeof n==`object`?n:{},i=Math.trunc(Number(r.maxEntries)),a=Number(r.reminderMinutes),o=Math.trunc(Number(r.teamSize));return{teamSize:Number.isFinite(o)?Math.min(10,Math.max(1,o)):1,maxEntries:Number.isFinite(i)?Math.min(e,Math.max(0,i)):0,reminderMinutes:t.includes(a)?a:0}}export{t as n,n as r,e as t};

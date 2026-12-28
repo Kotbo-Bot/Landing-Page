@@ -1,1 +1,0 @@
-import{Li as e,vo as t,xa as n,yo as r}from"./vendor-icons-Ds9P-UE6.js";import{B as i}from"./index-DIX8-_Dm.js";function a(a,o){r(o,!0);let s=e(o,`code`,3,``),c=new Set([`sources`,`top`,`suspensions`]);n(()=>{s()&&!c.has(s())&&i.show(s())}),t()}export{a as default};

@@ -1,0 +1,1 @@
+function e(e,t,n){let r=Math.max(1,Math.ceil((e.getTime()-t.getTime())/6e4)),i=new Intl.RelativeTimeFormat(n,{numeric:`always`});if(r<60)return i.format(r,`minute`);let a=Math.round(r/60);return a<48?i.format(a,`hour`):i.format(Math.round(a/24),`day`)}export{e as t};
