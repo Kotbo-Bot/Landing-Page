@@ -1035,6 +1035,7 @@
     <ul>
       <li><strong>Elouan Passereau</strong> — <a href="https://klaynight.fr/" target="_blank" rel="noopener noreferrer">klaynight.fr</a></li>
       <li><strong>Nathan Rontey</strong> — <a href="https://nathaan.me/" target="_blank" rel="noopener noreferrer">nathaan.me</a></li>
+      <li><strong>Victor Godart</strong></li>
     </ul>
     <p>{t.responsable.p3a} <a href="mailto:privacy@kotbo.fr">privacy@kotbo.fr</a> {t.responsable.p3b} <a href="{base}/mentions-legales">{t.responsable.p3link}</a>{t.responsable.p3after}.</p>
     <p>

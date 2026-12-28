@@ -1,0 +1,1 @@
+import{$a as e,bo as t,vo as n}from"./vendor-icons-CGwXwfPR.js";var r=new class{#e=t(!1);get open(){return e(this.#e)}set open(e){n(this.#e,e,!0)}show(){this.open=!0}close(){this.open=!1}toggle(){this.open=!this.open}};export{r as t};

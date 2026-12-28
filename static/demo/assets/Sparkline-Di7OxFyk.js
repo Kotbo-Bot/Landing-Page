@@ -1,1 +1,0 @@
-import{Li as e}from"./vendor-icons-Ds9P-UE6.js";import{n as t}from"./MetricTabs-CWaXM2xd.js";function n(n,r){let i=e(r,`color`,3,`var(--series-1)`),a=e(r,`width`,3,72),o=e(r,`height`,3,22),s=e(r,`fill`,3,!0);t(n,{get values(){return r.values},get color(){return i()},get width(){return a()},get height(){return o()},get fill(){return s()}})}export{n as t};

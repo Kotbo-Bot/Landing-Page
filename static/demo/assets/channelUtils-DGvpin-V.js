@@ -1,1 +1,0 @@
-function e(e){switch(e.type){case`voice`:return`🔊 ${e.name}`;case`forum`:return`💬 ${e.name}`;case`media`:return`📷 ${e.name}`;case`thread`:return`🧵 ${e.name}`;case`announcement`:return`📢 ${e.name}`;default:return`# ${e.name}`}}function t(t,n){return[...n.map(e=>({id:e.id,name:e.name.toUpperCase()})),...t.map(t=>({id:t.id,name:e(t)}))]}export{t as n,e as t};

@@ -290,7 +290,7 @@
     <div class="section-badge">01</div>
     <h2>{t.s01.h2}</h2>
     <p>
-      {t.s01.p1a} <strong>Elouan Passereau</strong> {t.s01.p1b} <strong>Nathan Rontey</strong>{t.s01.p1c}
+      {t.s01.p1a} <strong>Elouan Passereau</strong>, <strong>Nathan Rontey</strong> {t.s01.p1b} <strong>Victor Godart</strong>{t.s01.p1c}
       <a href="{base}/mentions-legales">{t.s01.p1link}</a>{t.s01.p1d}
     </p>
     <p>

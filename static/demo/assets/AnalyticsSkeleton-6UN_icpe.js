@@ -1,0 +1,1 @@
+import{zi as e}from"./vendor-icons-CGwXwfPR.js";import{t}from"./AnalyticsSkeleton-DF6DoW9N.js";function n(n,r){let i=e(r,`compact`,3,!1),a=e(r,`rows`,3,5);t(n,{get compact(){return i()},get rows(){return a()}})}export{n as t};

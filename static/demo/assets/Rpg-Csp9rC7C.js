@@ -1,1 +1,0 @@
-import"./vendor-icons-Ds9P-UE6.js";import{t as e}from"./Economy-Tts9axwK.js";function t(t){e(t,{section:`rpg`})}export{t as default};

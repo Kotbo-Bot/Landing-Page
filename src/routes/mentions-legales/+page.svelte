@@ -241,9 +241,10 @@
     </div>
     <p>
       {t.s01.p2a} <strong>Elouan Passereau</strong>
-      (<a href="https://klaynight.fr/" target="_blank" rel="noopener noreferrer">klaynight.fr</a>) {t.s01.p2b}
+      (<a href="https://klaynight.fr/" target="_blank" rel="noopener noreferrer">klaynight.fr</a>),
       <strong>Nathan Rontey</strong>
-      (<a href="https://nathaan.me/" target="_blank" rel="noopener noreferrer">nathaan.me</a>){t.s01.p2c}
+      (<a href="https://nathaan.me/" target="_blank" rel="noopener noreferrer">nathaan.me</a>) {t.s01.p2b}
+      <strong>Victor Godart</strong>{t.s01.p2c}
     </p>
     <p class="text-sm text-fog">
       {t.s01.p3a}
@@ -254,7 +255,7 @@
   <section id="directeur" class="policy-section">
     <div class="section-badge">02</div>
     <h2>{t.s02.h2}</h2>
-    <p>{t.s02.p1a} <strong>Elouan Passereau</strong> {t.s02.p1b} <strong>Nathan Rontey</strong>{t.s02.p1c}</p>
+    <p>{t.s02.p1a} <strong>Elouan Passereau</strong>, <strong>Nathan Rontey</strong> {t.s02.p1b} <strong>Victor Godart</strong>{t.s02.p1c}</p>
   </section>
 
   <section id="hebergeur" class="policy-section">

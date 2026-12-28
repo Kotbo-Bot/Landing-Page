@@ -1,140 +1,146 @@
 <!doctype html>
 <html lang="fr">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/demo/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Démo du dashboard Kotbo, sans compte ni installation</title>
-  <link rel="manifest" href="/demo/manifest.webmanifest" />
-  <meta name="theme-color" content="#001A33" />
-  <!-- Apercu de lien par defaut.
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/demo/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Démo du dashboard Kotbo, sans compte ni installation</title>
+    <link rel="manifest" href="/demo/manifest.webmanifest" />
+    <meta name="theme-color" content="#001A33" />
+    <!-- Apercu de lien par defaut.
          Les robots sociaux reconnus sont aiguilles par nginx vers
          /api/og/preview de l'API, qui rend les balises reelles de la page
          demandee (cf. apps/dashboard/nginx.conf). Ces balises-ci sont le filet :
          elles servent aux clients hors de cette liste, et aux deploiements ou
          l'aiguillage n'est pas configure. L'icone carree est volontaire - sans
          connaitre la page, une grande banniere ne promettrait rien de juste. -->
-  <meta name="description"
-    content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
-  <link rel="canonical" href="https://kotbo.fr/demo/" />
-  <meta property="og:url" content="https://kotbo.fr/demo/" />
-  <meta property="og:site_name" content="Kotbo" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Démo du dashboard Kotbo, sans compte ni installation" />
-  <meta property="og:description"
-    content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
-  <meta property="og:image" content="https://kotbo.fr/demo/icons/icon-512.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Démo du dashboard Kotbo, sans compte ni installation" />
-  <meta name="twitter:description"
-    content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
-  <link rel="apple-touch-icon" href="/demo/icons/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
-  <link rel="dns-prefetch" href="//cdn.discordapp.com" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kotbo" />
-  <!-- Les polices sont servies localement via @fontsource (cf. src/app.css).
+    <meta name="description" content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
+    <link rel="canonical" href="https://kotbo.fr/demo/" />
+    <meta property="og:url" content="https://kotbo.fr/demo/" />
+    <meta property="og:site_name" content="Kotbo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Démo du dashboard Kotbo, sans compte ni installation" />
+    <meta property="og:description" content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
+    <meta property="og:image" content="/demo/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Démo du dashboard Kotbo, sans compte ni installation" />
+    <meta name="twitter:description" content="Essaie le dashboard du bot Discord Kotbo sur un serveur fictif : modération, AutoMod, tickets, logs, staff et analytics. Aucun compte, rien à installer." />
+    <link rel="apple-touch-icon" href="/demo/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
+    <link rel="dns-prefetch" href="//cdn.discordapp.com" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kotbo" />
+    <!-- Les polices sont servies localement via @fontsource (cf. src/app.css).
          Recharger ces memes polices
          depuis fonts.googleapis.com ajoutait deux requetes bloquantes vers un
          tiers pour un resultat identique. Material Symbols n'etait utilise
          nulle part dans src/. -->
-  <script type="module" crossorigin src="/demo/assets/index-DIX8-_Dm.js"></script>
-  <link rel="modulepreload" crossorigin href="/demo/assets/rolldown-runtime-BWaJ3C7D.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/vendor-icons-Ds9P-UE6.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/config.svelte-D9o2uFoR.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/toast.svelte-DmNy2ZG3.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/mode-BHyte6aW.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/i18n-pgaqo_W6.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/liveLocale.svelte-BUMx8hVq.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/rewards-BeYmqPWs.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/errors-7BpwKxCr.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/platform-jBfl_Yt_.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/transition-BODUPrW4.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Papicon-5ws5bOb4.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Papicon-BH_9zCBj.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/notifications.svelte-CKyir4eg.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/search.svelte-BFefwcyZ.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/pages-Bxiftr-5.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/dashboard.svelte-B9QEWjSy.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/lazyRoutes-D_6X-bkF.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/portal-Cw3JI9lF.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/scrollLock-B-66MwCq.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/discordMedia-CQq5ZEaQ.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/branding.svelte-rYDaGc7f.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/confirmDialog.svelte-CZdoSW85.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/realtime.svelte-J9OemwgR.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/notificationUi-CvJ8zCaq.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Segmented-BsZ4qw-g.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/dialogFocus-BgrUe0dk.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Button-BcDA2CUf.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/permissions.svelte-CqmQXxb-.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/undoRemoval-Tu5IEyPV.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Callout-TsUiT7lE.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/emojiParser-D22uWxYe.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/EmojiText-TNe_wJyX.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Tabs--Go2BNGO.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/FilterPills-D9Au6ycK.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Field-DB3sFVHO.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Menu-DLn73-qI.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/SectionCard-DwmzXQsr.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/ToggleSwitch-CJhB3LfP.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Modal-D2LjuAWV.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/EmptyState-CRsSVuCw.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/ui-QbK_6IPR.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/searchableSelectModel-Da6_jNKn.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/DiscordScope-B3eebLW3.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/MessageTimestamp-CK7s4ZWJ.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/MessageHeader-C-fRyEOq.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/ChannelHeader-ChfDqc_e.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/previewEntities.svelte-Dz1skO14.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/Media-DWGzm0HU.js">
-  <link rel="modulepreload" crossorigin href="/demo/assets/EmojiPanel-PslcBC19.js">
-  <link rel="stylesheet" crossorigin href="/demo/assets/Menu-CbQO5nnb.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/SectionCard-DqNi9UNa.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/ToggleSwitch-DixGNA9q.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/Modal-C-_X6lJJ.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/EmptyState-BT7oQD9X.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/ui-D2II8FwY.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/DiscordScope--3wYqpeu.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/EmojiPanel-BWVPjSJy.css">
-  <link rel="stylesheet" crossorigin href="/demo/assets/index-loQ-IdDJ.css">
-</head>
+    <script type="module" crossorigin src="/demo/assets/index-EgvjGAqq.js"></script>
+    <link rel="modulepreload" crossorigin href="/demo/assets/vendor-icons-CGwXwfPR.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/cmp-4-qhdbq5.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/mode-BHyte6aW.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/toast.svelte-xxFbka3n.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/liveLocale.svelte-CHBJ8Ssd.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/portal-Cw3JI9lF.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/dialogFocus-BgrUe0dk.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/media-CxhNNYgy.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/scrollLock-B-66MwCq.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Papicon-dOuTVlCM.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/BottomSheet-D5J-ZaYV.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/transition-BUsdlmik.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/wrapped-DyqlfMOL.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Papicon-VsRdOVap.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/discordMedia-CQq5ZEaQ.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/media.svelte-DIac8etj.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/ServerSwitcherModal-St0a6Q5t.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/rewards-BeYmqPWs.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/WrappedSticker-DFFHDsjt.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/unsavedChanges.svelte-CZR-DGkg.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/platform-jBfl_Yt_.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/search.svelte-B_jF0Zep.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/pages-BxLesXW5.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/dashboard.svelte-CqWsH0wa.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/lazyRoutes-fhI1bpge.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/branding.svelte-ByMtuKvI.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/confirmDialog.svelte-D3WWYPFP.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/realtime.svelte-B03PXEis.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/notificationUi-CYl2x7Xl.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Segmented-BN9U5X_s.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Button-urTzdnNP.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Button-0O1QxQbF.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Callout-Cv0BMVeh.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/permissions.svelte-B3PTjKVB.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Skeleton-CHjWIHHA.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/emojiParser-D22uWxYe.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/EmojiText-BV-Wszzr.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Tabs-DZBjS1mY.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/FilterPills-BO4I7Sit.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Field-CADBPIGA.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Menu-DvlTDNI0.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/SectionCard-CY1N8tmA.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/ToggleSwitch-Dxj42VbT.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Modal-BXP3RPbs.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Modal-9bf8s_T8.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/EmptyState-BnRi5sAa.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/ui-1Xu3UFKx.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/searchableSelectModel-Da6_jNKn.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/DiscordScope-D6SbUq6w.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/MessageTimestamp-ZP5G9PmG.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/MessageHeader-B4xLq8b-.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/ChannelHeader-DajYgTWT.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/previewEntities.svelte-BQ3jpd0w.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/Media-CeSrd6rM.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/floatingPanel-BmUG-mVI.js">
+    <link rel="modulepreload" crossorigin href="/demo/assets/EmojiPanel-CuHO8Q2j.js">
+    <link rel="stylesheet" crossorigin href="/demo/assets/BottomSheet-vgdVh5jS.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/WrappedSticker-C9W7IrRb.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/Skeleton-DecpyX_C.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/Menu-CbQO5nnb.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/SectionCard-DqNi9UNa.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/ToggleSwitch-DixGNA9q.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/Modal-C-_X6lJJ.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/EmptyState-BT7oQD9X.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/ui-D2II8FwY.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/DiscordScope--3wYqpeu.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/EmojiPanel-tR_Z0Nai.css">
+    <link rel="stylesheet" crossorigin href="/demo/assets/index-B1flV0Om.css">
+  </head>
+  <body>
+    <script>
+      /*
+       * Le theme est applique par le store, donc apres le premier rendu : entre
+       * la peinture de la feuille de style et l'execution du bundle, une page
+       * sombre s'affichait en clair. Sur un rechargement - changer de langue en
+       * declenche un - cela donnait un eclair blanc. Ce script est volontairement
+       * en ligne et bloquant : il doit passer avant la premiere peinture.
+       */
+      (function () {
+        // Sert à plafonner la marge basse sur Android (cf. src/app.css). Garder viewport-fit=cover :
+        // sans lui, Chrome ajoute sous la page une bande qui ne disparaît qu'au défilement.
+        if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
+        try {
+          // Doit rester aligne sur les presets de mode 'light' de
+          // src/lib/stores/theme.svelte.ts : un preset clair oublie ici
+          // reprendrait un eclair sombre au chargement.
+          var LIGHT = { light: 1, lavender: 1, ocean: 1 };
+          var id = localStorage.getItem('kotbo_theme') || 'dark';
+          var light = id === 'custom'
+            ? JSON.parse(localStorage.getItem('kotbo_custom_theme') || '{}').mode === 'light'
+            : LIGHT[id] === 1;
+          if (!light) document.documentElement.classList.add('dark');
 
-<body>
-  <script>
-    /*
-     * Le theme est applique par le store, donc apres le premier rendu : entre
-     * la peinture de la feuille de style et l'execution du bundle, une page
-     * sombre s'affichait en clair. Sur un rechargement - changer de langue en
-     * declenche un - cela donnait un eclair blanc. Ce script est volontairement
-     * en ligne et bloquant : il doit passer avant la premiere peinture.
-     */
-    (function () {
-      try {
-        // Doit rester aligne sur les presets de mode 'light' de
-        // src/lib/stores/theme.svelte.ts : un preset clair oublie ici
-        // reprendrait un eclair sombre au chargement.
-        var LIGHT = { light: 1, lavender: 1, ocean: 1 };
-        var id = localStorage.getItem('kotbo_theme') || 'dark';
-        var light = id === 'custom'
-          ? JSON.parse(localStorage.getItem('kotbo_custom_theme') || '{}').mode === 'light'
-          : LIGHT[id] === 1;
-        if (!light) document.documentElement.classList.add('dark');
-
-        // Mode démo : présélectionne le serveur Atelier Nova avant que l'App ne monte
-        if (location.pathname.startsWith('/demo') || location.port === '5199') {
-          localStorage.setItem('kotbo_guild_id', '900000000000000001');
+          // Mode démo : présélectionne le serveur Atelier Nova avant que l'App ne monte
+          if (location.pathname.startsWith('/demo') || location.port === '5199') {
+            localStorage.setItem('kotbo_guild_id', '900000000000000001');
+          }
+        } catch (err) {
+          document.documentElement.classList.add('dark');
         }
-      } catch (err) {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
-  <div id="app"></div>
-
-</body>
-
+      })();
+    </script>
+    <div id="app"></div>
+  </body>
 </html>
