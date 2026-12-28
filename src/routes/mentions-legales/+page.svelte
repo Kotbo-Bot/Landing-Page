@@ -22,7 +22,7 @@
   const TEXT = {
     fr: {
       title: 'Mentions légales',
-      subtitle: 'Dernière mise à jour : 14 octobre 2026',
+      subtitle: 'Dernière mise à jour : 28 décembre 2026',
       metaDescription: "Mentions légales du service Kotbo : éditeur, immatriculation, directeur de publication, hébergeur et contact.",
       sections: {
         editeur: "Éditeur du site",
@@ -46,7 +46,7 @@
           siret: 'SIRET (siège)',
           tva: 'N° de TVA intracommunautaire',
           adresse: 'Adresse professionnelle',
-          adresseValue: 'Bordeaux (Gironde), France',
+          adresseValue: '173 rue de Courcelles, 75017 Paris, France',
           email: 'E-mail',
         },
         p2a: 'Le service est conçu et développé par',
@@ -111,7 +111,7 @@
     },
     en: {
       title: 'Legal Notice',
-      subtitle: 'Last updated: October 14, 2026',
+      subtitle: 'Last updated: December 28, 2026',
       metaDescription: 'Legal notice for the Kotbo service: publisher, registration, publication director, host, and contact.',
       sections: {
         editeur: 'Website publisher',
@@ -135,7 +135,7 @@
           siret: 'SIRET (registered office)',
           tva: 'Intra-Community VAT number',
           adresse: 'Business address',
-          adresseValue: 'Bordeaux (Gironde), France',
+          adresseValue: '173 rue de Courcelles, 75017 Paris, France',
           email: 'Email',
         },
         p2a: 'The service is designed and developed by',
