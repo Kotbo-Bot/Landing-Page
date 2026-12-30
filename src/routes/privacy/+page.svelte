@@ -7,7 +7,7 @@
   const TEXT = {
     fr: {
       title: 'Politique de Confidentialité',
-      subtitle: 'Dernière mise à jour : 22 novembre 2026 · Bot Discord Kotbo et Dashboard associé',
+      subtitle: 'Dernière mise à jour : 30 décembre 2026 · Bot Discord Kotbo et Dashboard associé',
       sections: {
         responsable: 'Responsable & rôles',
         collecte: 'Données collectées',
@@ -182,6 +182,9 @@
         v3: "Les icônes des communautés affichées sur l'accueil sont servies par l'API de Kotbo : votre navigateur ne contacte pas Discord.",
         v4a: 'Do Not Track et Global Privacy Control coupent la mesure. Vous pouvez aussi la refuser sur la',
         v4link: 'page cookies',
+        h3_11: 'Paiements HelloAsso (extension, activée par l’administrateur)',
+        ha1: 'Quand une association connecte son compte HelloAsso, Kotbo enregistre pour chaque commande payée le nom et l’e-mail du payeur, le montant, la campagne, le numéro de commande et, une fois la liaison faite, le compte Discord. Le nom et l’e-mail sont visibles des administrateurs du dashboard, qui peuvent les exporter ; une empreinte de l’e-mail permet au membre de relier lui-même sa commande.',
+        ha2: 'L’association est responsable de ce traitement et doit en informer ses adhérents et donateurs, y compris ceux qui ne sont pas membres du serveur Discord.',
       },
       messages: {
         h2: 'Journalisation complète des messages',
@@ -349,6 +352,8 @@
         s7data: "IP et en-têtes techniques, à l'ouverture de l'IDE uniquement",
         s8role: "Analyse de toxicité et d'émotion des messages (module AegisAI, activé par l'administrateur)",
         s8data: "Texte du message, sans mentions, liens ni emojis — jamais les pièces jointes ni l'identité du membre. Conservé pour l'entraînement du modèle uniquement si l'administrateur y consent ; sinon noté puis oublié",
+        s9role: 'Source des paiements, uniquement si l’association connecte son compte',
+        s9data: 'Clés API de l’association et numéro de commande ; Kotbo en reçoit le nom, l’e-mail, le montant et la campagne',
         p3: 'Kotbo ne vend, ne loue et ne partage pas vos données à des fins commerciales ou publicitaires.',
       },
       retention: {
@@ -400,6 +405,10 @@
         r10b: 'Jusqu\'à suppression manuelle (quota)',
         r10c: 'Sur instruction admin',
         r10d: '—',
+        r11a: 'Paiements HelloAsso (§2.11)',
+        r11b: 'Nom et e-mail du payeur : 13 mois ; montant, campagne et numéro de commande : durée de vie du serveur',
+        r11c: 'Nom et e-mail effacés à la déconnexion de HelloAsso ; le reste au départ du bot ou sur demande',
+        r11d: 'Expiration selon cycle',
         infoP1: 'Certaines durées de purge automatique sont en cours de déploiement complet côté infrastructure. Toute demande adressée à',
         infoP2: 'reçoit une réponse dans le délai RGPD applicable (en principe un mois). Certaines données peuvent être conservées si nécessaire au respect d\'une obligation légale ou à la constatation/défense d\'un droit en justice.',
       },
@@ -497,7 +506,7 @@
     },
     en: {
       title: 'Privacy Policy',
-      subtitle: 'Last updated: 22 November 2026 · Kotbo Discord bot and associated Dashboard',
+      subtitle: 'Last updated: 30 December 2026 · Kotbo Discord bot and associated Dashboard',
       sections: {
         responsable: 'Controller & roles',
         collecte: 'Data collected',
@@ -672,6 +681,9 @@
         v3: 'The community icons shown on the home page are served by the Kotbo API: your browser does not contact Discord.',
         v4a: 'Do Not Track and Global Privacy Control switch measurement off. You can also refuse it on the',
         v4link: 'cookies page',
+        h3_11: 'HelloAsso payments (extension, enabled by the administrator)',
+        ha1: 'When an association connects its HelloAsso account, Kotbo stores for each paid order the payer’s name and email, the amount, the campaign, the order number and, once linked, the Discord account. Name and email are visible to dashboard administrators, who can export them; a hash of the email lets members link their own order.',
+        ha2: 'The association is the controller of this processing and must inform its members and donors, including those who are not on the Discord server.',
       },
       messages: {
         h2: 'Full message logging',
@@ -839,6 +851,8 @@
         s7data: 'IP and technical headers, only when the IDE is opened',
         s8role: 'Message toxicity and emotion analysis (AegisAI module, enabled by the administrator)',
         s8data: "Message text, without mentions, links or emojis — never attachments or the member's identity. Kept to train the model only if the administrator consents; otherwise scored then discarded",
+        s9role: 'Payment source, only if the association connects its account',
+        s9data: 'The association’s API keys and the order number; Kotbo receives name, email, amount and campaign',
         p3: 'Kotbo does not sell, rent, or share your data for commercial or advertising purposes.',
       },
       retention: {
@@ -890,6 +904,10 @@
         r10b: 'Until manually deleted (quota)',
         r10c: "On administrator's instruction",
         r10d: '—',
+        r11a: 'HelloAsso payments (§2.11)',
+        r11b: 'Payer name and email: 13 months; amount, campaign and order number: lifetime of the server',
+        r11c: 'Name and email erased when HelloAsso is disconnected; the rest when the bot leaves or on request',
+        r11d: 'Expiry according to backup cycle',
         infoP1: 'Certain automatic purge periods are still being fully rolled out at the infrastructure level. Any request sent to',
         infoP2: 'receives a response within the applicable GDPR deadline (in principle one month). Certain data may be retained where necessary to comply with a legal obligation or to establish/defend a legal claim.',
       },
@@ -1197,6 +1215,10 @@
     <p>{t.collecte.v2}</p>
     <p>{t.collecte.v3}</p>
     <p>{t.collecte.v4a} <a href="{base}/cookies">{t.collecte.v4link}</a>.</p>
+
+    <h3 id="helloasso">2.11 {t.collecte.h3_11}</h3>
+    <p>{t.collecte.ha1}</p>
+    <p>{t.collecte.ha2}</p>
   </section>
 
   <!-- Section 3 : Journalisation complète des messages -->
@@ -1331,6 +1353,7 @@
           <tr><td><strong>YouTube Data API / Twitch API</strong></td><td>{t.destinataires.s5role}</td><td>{t.destinataires.s5data}</td></tr>
           <tr><td><strong>LibreTranslate</strong></td><td>{t.destinataires.s6role}</td><td>{t.destinataires.s6data}</td></tr>
           <tr><td><strong>AegisAI</strong> (aegisai.kotbo.fr)</td><td>{t.destinataires.s8role}</td><td>{t.destinataires.s8data}</td></tr>
+          <tr><td><strong>HelloAsso</strong></td><td>{t.destinataires.s9role}</td><td>{t.destinataires.s9data}</td></tr>
           <tr><td><strong>jsDelivr / GitHub</strong></td><td>{t.destinataires.s7role}</td><td>{t.destinataires.s7data}</td></tr>
         </tbody>
       </table>
@@ -1359,6 +1382,7 @@
           <tr><td>{t.retention.r8a}</td><td>{t.retention.r8b}</td><td>{t.retention.r8c}</td><td>{t.retention.r8d}</td></tr>
           <tr><td>{t.retention.r9a}</td><td>{t.retention.r9b}</td><td>{t.retention.r9c}</td><td>{t.retention.r9d}</td></tr>
           <tr><td>{t.retention.r10a}</td><td>{t.retention.r10b}</td><td>{t.retention.r10c}</td><td>{t.retention.r10d}</td></tr>
+          <tr><td>{t.retention.r11a}</td><td>{t.retention.r11b}</td><td>{t.retention.r11c}</td><td>{t.retention.r11d}</td></tr>
         </tbody>
       </table>
     </div>
