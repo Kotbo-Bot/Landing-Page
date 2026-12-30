@@ -71,7 +71,8 @@
         li3: 'contenu des messages lorsque la journalisation est activée par le Responsable ;',
         li4: 'données de vérification de sécurité (IP, appareil, e-mail, connexions, serveurs, preuves de doublon) ;',
         li5: 'contenus des formulaires, candidatures et tickets ;',
-        li6: "sanctions, données staff, sauvegardes et journaux d'audit.",
+        li6: "sanctions, données staff, sauvegardes et journaux d'audit ;",
+        li7: 'paiements HelloAsso, si l’extension est activée : nom, e-mail, montant, campagne et numéro de commande.',
         p1a: 'Le détail complet est publié dans la',
         link: 'politique de confidentialité',
         p1b: '(§2 à §4).',
@@ -261,7 +262,8 @@
         li3: 'message content when logging is enabled by the Controller;',
         li4: 'security verification data (IP address, device, email, connections, servers, duplicate-account evidence);',
         li5: 'form, application, and ticket content;',
-        li6: 'sanctions, staff data, backups, and audit logs.',
+        li6: 'sanctions, staff data, backups, and audit logs;',
+        li7: 'HelloAsso payments, if the extension is enabled: name, email, amount, campaign and order number.',
         p1a: 'Full details are published in the',
         link: 'Privacy Policy',
         p1b: '(§2 to §4).',
@@ -471,6 +473,7 @@
       <li>{t.s04.li4}</li>
       <li>{t.s04.li5}</li>
       <li>{t.s04.li6}</li>
+      <li>{t.s04.li7}</li>
     </ul>
     <p>{t.s04.p1a} <a href="{base}/privacy">{t.s04.link}</a>{t.s04.p1b}</p>
   </section>
